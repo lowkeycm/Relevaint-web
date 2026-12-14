@@ -1,0 +1,22 @@
+{
+  "house.mp4": {
+    "size": 3774350,
+    "sha": "bd16dbcdc4ebe3c02be118c72af51b616256adf2e62dd344b68179e3ce9b32b2"
+  },
+  "auto.mp4": {
+    "size": 3974932,
+    "sha": "5e1de9dadc72ca2e14a3a79eda38ce7584a0c359f354594913985c796a550ed7"
+  },
+  "six-words.mp4": {
+    "size": 11617964,
+    "sha": "e1d4cce93e055ed5b2f398a9bd7d20ed184e9c343753263122a3bc3fb2d1b1a2"
+  },
+  "gym.mp4": {
+    "size": 2488949,
+    "sha": "2d878f8a4df6958a3c919192ea1b803d854cfc4927d7cea0c268af8cda99ab2d"
+  },
+  "coach.mp4": {
+    "size": 10954767,
+    "sha": "e872813a185425ded3cab545307783c6502c9bc96fce0b6839c9cf89d60e2a08"
+  }
+}

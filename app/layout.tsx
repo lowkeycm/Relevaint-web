@@ -1,34 +1,15 @@
-import type { Metadata } from "next";
-import {siteUrl} from "@/lib/site-url";
-import "./globals.css";
-import "./redesign.css";
-import "./service-world.css";
-import "./service-media.css";
-import "./purposeful-depth.css";
-import "./copy-review.css";
-import "./journey-interactions.css";
-
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  ...(process.env.RELEVAINT_REVIEW === "1" ? {robots:{index:false,follow:false}} : {}),
-  openGraph:{type:"website",siteName:"Relevaint",locale:"en_US",images:[{url:"/media/business-neighborhood.webp",width:1536,height:1024,alt:"Relevaint: your business, improved"}]},
-  title: "Relevaint | Video ads, websites, CRM & follow-up",
-  description: "Relevaint creates video ads, builds websites, and sets up customer management and follow-up systems for small businesses. One project or a connected system.",
-  icons: {
-    icon: [{url:"/favicon-relevaint.png",type:"image/png",sizes:"48x48"},{url:"/favicon.ico?v=2",sizes:"16x16 32x32 48x48"}],
-    shortcut: "/favicon.ico?v=2",
-    apple: "/apple-touch-icon.png",
-  },
+import type {Metadata,Viewport} from 'next';
+import {live,base} from '@/studio/config';
+export const viewport:Viewport={themeColor:'#050909'};
+export const metadata:Metadata={
+ metadataBase:new URL(base),icons:{icon:'/media/logo.png'},
+ robots:{index:live,follow:live},referrer:'no-referrer',
+ ...(live&&process.env.GOOGLE_SITE_VERIFICATION?{verification:{google:process.env.GOOGLE_SITE_VERIFICATION}}:{})
 };
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en">
-      <body className="antialiased">{children}</body>
-    </html>
-  );
+export default function Layout({children}:{children:React.ReactNode}){
+ return <html lang="en"><head>
+ <link rel="preload" href="/media/dm.woff" as="font" type="font/woff" crossOrigin="anonymous"/>
+ <link rel="preload" href="/media/is.woff" as="font" type="font/woff" crossOrigin="anonymous"/>
+ <link rel="stylesheet" href="/main.css"/><link rel="stylesheet" href="/studio.css"/><link rel="stylesheet" href="/experience.css"/>
+ </head><body className={live?'launch':'preview'}>{children}</body></html>
 }

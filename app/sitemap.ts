@@ -1,4 +1,4 @@
 import type {MetadataRoute} from 'next';
-import {capabilities} from '@/lib/services';
-import {siteUrl} from '@/lib/site-url';
-export default function sitemap():MetadataRoute.Sitemap{return [{url:siteUrl,changeFrequency:'monthly',priority:1},...capabilities.map(s=>({url:`${siteUrl}/services/${s.slug}`,changeFrequency:'monthly' as const,priority:0.8}))];}
+import {base} from '@/studio/config';
+import pages from '@/studio/content.json';
+export default function sitemap():MetadataRoute.Sitemap{return Object.keys(pages).map(p=>({url:base+'/'+p,priority:p?0.75:1}))}

@@ -10,3 +10,4 @@ export async function saveInquiry(value:Inquiry):Promise<'saved'|'rate_limited'>
  if(result!=='saved'&&result!=='rate_limited')throw new Error('Unexpected inquiry response');
  return result;
 }
+

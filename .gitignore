@@ -50,3 +50,8 @@ next-env.d.ts
 /public/media/creative/rtv-studio.mp4
 /public/media/creative/cars-commercial.mp4
 *.tsbuildinfo
+
+# Compiled website films
+/public/media/*.mp4
+/release/
+/owner-check.receipt

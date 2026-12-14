@@ -1,3 +1,5 @@
 import type {MetadataRoute} from 'next';
-import {siteUrl} from '@/lib/site-url';
-export default function robots():MetadataRoute.Robots{return {rules:{userAgent:'*',allow:'/',disallow:['/api/','/inquiries']},sitemap:`${siteUrl}/sitemap.xml`};}
+import {base,live} from '@/studio/config';
+export default function robots():MetadataRoute.Robots{
+ return live?{rules:{userAgent:'*',allow:'/',disallow:['/api/','/inquiries','/review']},sitemap:base+'/sitemap.xml'}:{rules:{userAgent:'*',disallow:'/'}};
+}

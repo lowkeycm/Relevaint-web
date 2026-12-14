@@ -1,36 +1,27 @@
-# Relevaint website
+# RelevAInt website
 
-Next.js App Router, TypeScript, Tailwind and shadcn UI. GitHub `lowkeycm/Relevaint-web` is connected to the existing Vercel project `relevaint-web` in the Pride Family Realty team.
+The Next.js App Router site in this repository deploys to the Vercel project relevaint-web. The canonical origin is https://www.relevaint.io. Keep real credentials and inquiry data out of Git.
 
-## Develop and build
+## Local development
 
-Use Node 24, then `npm ci`, `npm run dev`, or `npm run build` followed by `npm start`.
+Use Node 24 and the included package lock. Run `npm ci` and `npm run dev`. For a clean build run `npm run build`, then `npm start`. Preview and local builds disallow indexing. The form needs its own isolated review connection for submission tests.
 
-Two larger films live in `assets/video` as binary parts to accommodate the source-transfer API's request-size limit. The build reconstructs and SHA-256 checks the original MP4 files; there is no re-encoding or quality loss. All other media is in `public/media`. No dependency on the old Sites host for public website media.
+The build reassembles media from studio/media and preserves the older campaign URLs in assets/video. File sizes and SHA-256 digests are checked before deployment. The build also validates the pages, internal links, media, captions, browser scripts and offline delivery tests.
 
-## Rendering and search
+## Website and portfolio
 
-The homepage is server-rendered. All five service pages are generated as HTML during the build. Client components hydrate those existing pages for the 3D interactions. Titles, descriptions, canonical links, robots.txt, and sitemap.xml are included.
-
-`SITE_URL` controls the canonical origin; otherwise Vercel's production domain is used. Set it to `https://relevaint.io` when that domain is attached. Deployment authentication blocks public crawlers regardless of the HTML. Domain cutover and access policy are separate deployment settings.
+Edit studio/content.json alongside the app routes. Shared metadata and page rendering live in studio/render.tsx. Interactions are in public. The three guided examples pass the visitor’s selections to /contact. The demos themselves cannot make a purchase or reserve an appointment. The calendar link opens the owner’s real calendar.
 
 ## Inquiries
 
-Production submissions go to the dedicated `public.relevaint_inquiries` table in RelevAInt → RelevAInt AIOS (`ohqsziwcvvzxryfgzkvx`). Existing AIOS tables and earlier Site records are unchanged. Authorized project members can review new records in the Supabase dashboard; `/inquiries` links there and to the original owner-protected Site inbox for earlier records. No notification email or follow-up automation is configured.
+The current form posts to /api/studio. Its server-side gateway uses STUDIO_INGRESS_URL and STUDIO_INGRESS_KEY in Production. One transaction records the original inbox entry, the detailed brief and the delivery jobs. A retried submission with the same request ID and brief does not create a second inquiry. The old /api/inquiries endpoint remains available through INQUIRY_INGRESS_URL and INQUIRY_INGRESS_TOKEN. Leave existing database records and migrations intact.
 
-The Next.js route validates the form, origin and honeypot. A dedicated Supabase Edge Function authenticates Vercel using a random 384-bit token, validates again, and invokes a service-only database function. The function enforces idempotency and a maximum of three submissions per email in five minutes. This is basic abuse protection, not a complete anti-spam service. Table RLS is enabled with no public policies; anonymous and authenticated API roles have no table or RPC access. Project administrators retain dashboard access.
+STUDIO_SEND=enabled enables delivery only in Production. Configure STUDIO_OWNER, STUDIO_FROM, STUDIO_RESEND_KEY, STUDIO_CLICKUP_TOKEN, STUDIO_LIST_ID and STUDIO_ASSIGNEE in Vercel. An inquiry starts processing after the response. The authenticated /api/studio/dispatch schedule uses CRON_SECRET to retry pending work. Inspect needs_review before resuming ambiguous task attempts to avoid duplicate tasks.
 
-Production-only Vercel variables:
+Keep STUDIO_SIGNALS_READY unset until approved mailbox and calendar integrations have been tested with STUDIO_EVENT_SECRET. No delayed owner reminder is sent while this flag is off. Reconcile earlier pending reminders before enabling the flag. A link click is never treated as a booking.
 
-- `INQUIRY_INGRESS_URL`: the deployed `relevaint-web-inquiry` endpoint.
-- `INQUIRY_INGRESS_TOKEN`: encrypted Secret, never `NEXT_PUBLIC_`.
+Preview builds use STUDIO_REVIEW_KEY for a separate test inbox. STUDIO_LAUNCH_CHECK is restricted to a health check. /review is unavailable in Production. The Apps Script example is optional and is never installed by building the website. Files in studio/backend document separate operations. Do not run the empty-inbox smoke script against a populated inbox.
 
-The website has no project-wide Supabase key. Only the token's SHA-256 digest is in Edge Function source. The Edge Function uses Supabase's automatically supplied server key internally (new secret-key format when available, with legacy runtime fallback). Neither that key nor the plaintext ingress token belongs in Git. Preview environments fall back to email and booking while these variables are absent.
+## Deployment checks
 
-`db/inquiries-setup.sql` records the applied initial schema migration. Do not rerun it as a seed. `supabase/functions/relevaint-web-inquiry/index.js` and `supabase/config.toml` contain the deployed function and its custom-auth configuration.
-
-To rotate the ingress token, generate a fresh cryptographically random 48-byte token, replace the expected SHA-256 digest in the Edge Function, deploy it, then replace the encrypted Vercel Production secret and redeploy the website. Schedule this together: submissions during the short transition receive a retry message and keep their form input. Never place the plaintext token in a commit or build log.
-
-## Current migration
-
-See `docs/migration.md`. The source Site remains available separately; this repository is now the Vercel deployment source.
+Verify the canonical host, robots policy, sitemap, service routes, project media and accessibility of the three interactive examples. Use a single approved owner test when testing production delivery. Verify the database receipt, both messages and the assigned task. If needed, restore the previous Vercel deployment while retaining new inquiry records for reconciliation.
