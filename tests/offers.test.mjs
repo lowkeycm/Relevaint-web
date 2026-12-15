@@ -123,3 +123,20 @@ test('The main site connects a business problem to a service, a scope and the ri
     for(const payment of ['build','managed'])assert.ok(scope.includes(`href="/contact?service=web&amp;offer=${id}-${payment}"`))
   }
 })
+
+test('Each website recommendation leads to both purchase options for that plan',()=>{
+  const guide=html('websites')
+  for(const id of ['presence','visibility','intake']){
+    assert.ok(guide.includes(`href="/pricing#${id}"`))
+    const plan=pages.pricing.html.split(`<article id="${id}"`)[1].split('</article>')[0]
+    for(const choice of ['managed','build'])assert.ok(plan.includes(`offer=${id}-${choice}"`))
+  }
+  assert.ok(guide.includes('href="/work/total-detailing"'))
+  assert.ok(guide.includes('<th scope="col">What changes for you</th>'))
+  assert.equal(guide.match(/<th scope="row">/g).length,4)
+})
+test('Sales inquiries retain their topic and the follow-up example links to the existing film',()=>{
+  for(const slug of ['crm','follow-up'])assert.ok(html(slug).includes('/contact?service=sales&amp;offer=sales-setup'))
+  assert.ok(html('follow-up').includes('/services/creative#six-words'))
+  assert.ok(html('creative').includes('id="six-words"'))
+})

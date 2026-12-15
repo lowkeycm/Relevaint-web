@@ -3,15 +3,15 @@ const money = amount => '$' + amount.toLocaleString('en-US')
 export const sites = [
   {id:'presence',name:'Online Presence',pages:5,buy:1995,setup:499,monthly:199,
     goal:'Give referrals a reason to call.',
-    why:'If most of your work comes from referrals, a simple site may be enough. We show your work and reviews and make it easy to call or send a message.',
+    why:'Most people know your name. They want to check your work and reach you.',
     benefit:'Your services, photos and reviews, with tap-to-call links and a form that sends requests to your inbox.'},
   {id:'visibility',name:'Local Visibility',pages:10,buy:3995,setup:1000,monthly:299,
     goal:'Reach people who don’t know your name.',
-    why:'We add service and location pages so people can find you by what you do and where you work. We track which pages lead to inquiries.',
+    why:'Dedicated pages help local buyers find you. Tracking shows which pages bring inquiries.',
     benefit:'Online Presence plus service and location pages, Google Search Console and Analytics. Get requests by email or in one compatible customer management system (CRM).'},
   {id:'intake',name:'Project Intake',pages:20,buy:7500,setup:3500,monthly:599,
     goal:'Get the details you need to quote.',
-    why:'We ask about the job, budget and timing on the site. The right person gets those details up front and can spend the first call discussing options.',
+    why:'Customers share job details, timing and budget before your first call.',
     benefit:'Local Visibility plus a guided form for job details, timing and budget. Requests go to the right person based on service or area.'}
 ]
 const priceLink = (url, label, price, note, accessible) =>
@@ -36,8 +36,8 @@ export function priceGuide({inquiry,link,book}){
     const total = money(t.setup+12*t.monthly)
     const handoff = `${t.name} · ${once} one-time build`
     const managed = `${t.name} · ${setup} + ${amount} for 12 months`
-    return `<article class="scope"><h3>${t.name}</h3><span>Up to ${t.pages} pages</span><p><strong>${t.goal}</strong> ${t.benefit}</p><div class="picks">${priceLink(inquiry(t.id+'-build','web',handoff),'One-time build',once,'You manage it after launch',handoff)}
-      ${priceLink(inquiry(t.id+'-managed','web',managed),'Managed plan',amount,`${setup}<br>${total} in year one`,managed)}</div></article>`
+    return `<article id="${t.id}" class="scope"><h3>${t.name}</h3><span>Up to ${t.pages} pages</span><p><strong>${t.goal}</strong> ${t.benefit}</p><div class="picks">${priceLink(inquiry(t.id+'-build','web',handoff),'One-time build',once,'You manage it after launch',handoff)}
+      ${priceLink(inquiry(t.id+'-managed','web',managed),'Managed plan · 12 months',amount,`${setup}<br>${total} in year one`,managed)}</div></article>`
   }
   function rateTable(video,rtv=false) {
     const count = video.id==='episode'?4:6
@@ -71,7 +71,7 @@ export function priceGuide({inquiry,link,book}){
     ['review','operations','Process review','$795','One workflow, with a prioritized list of fixes.'],
     ['workshop','operations','Team AI workshop','From $5,000','Preparation, hands-on training, a playbook and a follow-up session.'],
     ['partnership','partner','Ongoing partnership','By quote','Regular help with agreed priorities and a defined scope.'],
-    ['automation','operations','Workflow automation and integrations','By quote','We review the tools, steps and approvals your team needs.'],
+    ['automation','operations','Workflow automation and integrations','By quote','Connect the tools you use and keep the approvals you need.'],
     ['sales-setup','sales','CRM and sales follow-up','By quote','Set up customer records, assignments and reminders.']
   ]
   const consultation=consultRates.map(([id,service,name,rate,scope])=>{
@@ -96,7 +96,7 @@ export function priceGuide({inquiry,link,book}){
         ${link(inquiry('website-care','care','Website care · $149/month'),'Ask about website care')}</div>
         <div><h3>With a managed plan</h3><p>The same website care is included in your monthly payment. Local Visibility and Project Intake add monthly traffic and inquiry reports. Project Intake also includes one page or form improvement each month.</p></div>
       </div>
-      <p class="guideNote">An intake form collects information for your quote. We price instant estimates, booking systems and online stores separately.</p>
+      <p class="guideNote">An intake form collects information for your quote. Instant estimates, booking systems and online stores require a separate quote.</p>
       ${link('/contact?service=web','Ask about a new or existing website')}
     </div></section>
     <section class="paper sales priceGroup" id="video"><div class="wrap">
@@ -122,7 +122,7 @@ export function priceGuide({inquiry,link,book}){
       </div>
     </div></section>
     <section class="paper sales priceGroup" id="consulting"><div class="wrap pricePair">
-      <div><h2>Consulting <em>&amp; automation</em></h2><p>Start with a free 30-minute conversation. For custom work, we agree on the scope and price before we start.</p>
+      <div><h2>Consulting <em>&amp; automation</em></h2><p>Start with a free 30-minute conversation. You’ll know the scope and price before custom work starts.</p>
         <div class="actions">${book.replace('class="book"','class="btn"').replace('Book a call','Book a free call')}</div></div>
       <div class="picks">${consultation}</div>
     </div></section>`
