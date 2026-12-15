@@ -6,7 +6,7 @@ import pages from '../studio/pages.mjs'
 const html = path => pages['services/'+path].html
 const pickJSON = pages.contact.html.match(/id="offers">([^<]+)<\/script>/)[1]
 const offers = JSON.parse(pickJSON)
-test('Every public package opens the matching form topic and is reachable from Services',()=>{
+test('Every public package opens the matching form topic and links to the matching pricing section',()=>{
   const seen=new Set()
   for (const {html:markup} of Object.values(pages)) {
     for (const [,service,id] of markup.matchAll(/href="\/contact\?service=(\w+)&amp;offer=([\w-]+)"/g)){
@@ -17,12 +17,12 @@ test('Every public package opens the matching form topic and is reachable from S
   }
   assert.deepEqual([...seen].sort(),Object.keys(offers).sort())
   for(const slug of ['websites','creative','animated-promo-explainer','cinematic-commercials','monthly-content','consulting']){
-    assert.ok(pages.services.html.includes('href="/services/'+slug+'"'),slug)
-    assert.match(html(slug),/id="pricing"/)
+    assert.ok((pages.services.html+html('creative')).includes('href="/services/'+slug+'"'),slug)
+    assert.ok(html(slug).includes('href="/pricing#'),slug)
   }
 })
 test('Website commitments, one-time builds and optional care match the menu',()=>{
-  const web=html('websites')
+  const web=pages.pricing.html
   for(const rate of ['$1,995','$3,995','$7,500','$149/month','$2,887','$4,588','$10,688','12-month commitment']){
     assert.ok(web.includes(rate),rate)
   }
@@ -41,7 +41,7 @@ test('Copy and selected amounts agree for singles, sets, cast discounts and mont
       else assert.equal(offers[id+'-'+key],undefined)
     }
   }
-  for (const rate of ['$1,750/mo','$1,575/mo','$5,250','$4,725','Three-month minimum'])assert.ok(html('monthly-content').includes(rate))
+  for (const rate of ['$1,750/mo','$1,575/mo','$5,250','$4,725','Three-month minimum'])assert.ok(pages.pricing.html.includes(rate))
 })
 test('The inquiry carries the selected offer, ignores invalid ids and clears a stale selection',async()=>{
   const source=readFileSync('public/contact.js','utf8')
@@ -71,25 +71,35 @@ test('Every header exposes direct service links and keeps the footer overview',(
     const header=page.html.match(/<header>[\s\S]*?<\/header>/)[0]
     const links=header.match(/<details class="svcNav">([\s\S]+?)<\/details>/)
     assert.ok(links, key)
+    assert.ok(header.includes('href="/pricing"'),key)
+    assert.match(page.html,/<footer>[\s\S]*href="\/pricing"/)
     for(const path of ['','/websites','/creative','/consulting','/automation','/follow-up','/crm']){
       assert.ok(links[1].includes(`href="/services${path}"`),key+path)
     }
     assert.match(page.html,/<footer>[\s\S]*href="\/services"/)
   }
 })
-test('Three visible needs lead to inline answers, prices and a direct inquiry',()=>{
+
+test('Service pages explain business uses and keep prices on Pricing',()=>{
   const main=pages.services.html.split('<main id="main">')[1].split('</main>')[0]
-  assert.doesNotMatch(main,/What can we|guideLinks|Browse services|Explore the <em>details/)
-  for(const [id,label,price] of [['attract','Attract more customers','$1,995'],['close','Close more sales','$7,500'],['simplify','Simplify operations','$795']]){
+  for(const [id,label] of [['attract','Attract more customers'],['close','Close more sales'],['simplify','Simplify operations']]){
     assert.ok(main.includes(`href="#${id}"`))
     const area=main.split(`<section id="${id}"`)[1].split('</section>')[0]
     assert.ok(area.includes(label))
-    assert.ok(area.includes(price))
     assert.ok(area.includes(`href="/contact?service=${id}"`))
-    for(const row of area.split('<article ').slice(1))assert.match(row,/<h3>[^<]+<\/h3><p>[^<]+<\/p><p class="budget">/)
   }
-  for(const plan of ['presence-managed','visibility-managed','intake-managed','promo-30-6','film-60-6-cast','monthly-cast']){
-    assert.ok(main.includes('offer='+plan+'"'),plan)
+  for(const topic of ['Service pages','Location pages','Lead capture pages','Website care']){
+    assert.ok(main.includes(topic))
+    assert.ok(html('websites').includes(topic))
+  }
+  for(const [key,page] of Object.entries(pages)){
+    if(key==='services'||key.startsWith('services/'))assert.doesNotMatch(page.html,/\$\d|class="rates"|class="pricePick"/,key)
+    for(const [,section] of page.html.matchAll(/href="\/pricing#([\w-]+)"/g)){
+      assert.ok(pages.pricing.html.includes(`id="${section}"`))
+    }
+  }
+  for(const [id,offer] of Object.entries(offers)){
+    if(offer.title.includes('$'))assert.ok(pages.pricing.html.includes(`offer=${id}"`),id)
   }
   assert.match(html('automation'),/offer=automation"/)
 })

@@ -27,9 +27,7 @@ button:disabled{opacity:.55;cursor:wait}.launch .staging{display:none!important}
 .sales .rowlist p { margin-top:12px }
 .sales .rowlist .line { margin-top:10px }
 .sales .rowlist > div+div { padding-top:38px; margin-top:38px }
-.sales .rowlist > div:has(.picks)+div { border-top:0; padding-top:8px }
 .sales .picks { border-top:1px solid #143c3e47; font-variant-numeric:tabular-nums }
-.sales .rowlist .picks { margin-top:20px }
 .sales .pricePick {
   display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center;
   gap:15px; padding:18px 0; border-bottom:1px solid #143c3e47; font-size:var(--f);
@@ -112,20 +110,9 @@ details .rates { margin-top:26px }
 .goalProof:is(:hover,:focus-visible)>span:last-child {text-decoration:underline;text-underline-offset:5px}
 .goalBody article+article {margin-top:36px;border-top:1px solid #18494338;padding-top:36px}
 .ribbon .goalBody article+article {border-color:var(--edge)}
-.goalBody p,.goalBody .budget {margin-top:14px}
-.goalBody .budget,.sales .rowlist .budget {font-size:clamp(1rem,1.14vw,1.22rem);line-height:1.5}
-.goalBody .budget strong,.sales .rowlist .budget strong {color:#076460;font-weight:650}
+.goalBody p {margin-top:14px}
 .ribbon .goalBody strong {color:var(--aqua)}
-.goalBlock details,.goalBlock details:last-child {padding:0;margin-top:6px;border:0}
-.goalBlock summary {padding-right:6px;color:#056460;min-height:46px;font-size:1rem;font-weight:630;letter-spacing:-.015em;justify-content:start;gap:9px}
-.goalBlock summary svg {width:20px}
-.goalBlock details[open] {margin-bottom:24px}
-.goalBlock details[open] summary {border-bottom:1px solid #143c3e47}
-.goalBlock .miniPlan {margin:22px 0;padding-bottom:15px;border-bottom:1px solid #143c3e47}
 .miniPlan h4 {font-size:1.25rem;line-height:1.25}
-.goalBlock .miniPlan p {margin-top:8px;font-size:1rem}
-.goalBlock .rateJump,.goalBlock .rates .rateExample {color:#075e5b;font-size:1rem;padding:11px 0;line-height:1.36;display:block;width:fit-content;text-decoration:underline;text-underline-offset:4px}
-.goalBlock .rates .rateExample {font-size:1.28rem;padding-bottom:0}
 .goalBlock .goalHead {position:sticky;top:105px}
 .goalBlock .goalBody>.actions {margin-top:28px}
 .paper.goalBlock .btn {background:#073d3d;color:#efffff;box-shadow:0 6px 18px #062e291a}
@@ -158,3 +145,60 @@ details .rates { margin-top:26px }
 }
 @media(max-height:680px) { .goalBlock .split > .goalHead {position:static} }
 .still .goalPath img,.still .goalProof img,.still .goalPath .orb {transition:none;transform:none;scale:1}
+
+.goalBody article .line {margin-top:8px}
+.ribbon .goalProof span[aria-hidden] {color:var(--aqua)}
+@media(min-width:961px) and (max-width:1180px){
+  header #nav,footer nav {gap:12px;font-size:.88rem}
+  header .bar,footer .bar {gap:10px}
+}
+
+/* Pricing */
+.guideTop {padding:clamp(118px,10.8vw,198px) 0 clamp(42px,4vw,78px);background:radial-gradient(ellipse at 78% 0,#124447,transparent 64%)}
+.guideTop h1 {font-size:clamp(3.15rem,6.2vw,7rem);line-height:1.04}
+.guideTop p,.priceGroup p {margin-top:16px;max-width:56em}
+.priceShortcuts {display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.priceJump {border:1px solid #bfede96b;border-radius:100px;padding:13px 21px;font-weight:540;line-height:1.25}
+.priceJump:is(:hover,:focus-visible) {color:var(--ink);background:var(--aqua)}
+.priceGroup {padding-block:clamp(52px,5vw,104px)}
+.priceGroup+.priceGroup {border-top:1px solid #12333340}
+.priceGroup :is(h2,h3) {overflow-wrap:anywhere;text-wrap:balance}
+.priceGroup h2 {font-size:clamp(2.4rem,4.6vw,5.25rem)}
+.priceGroup h3 {font-size:clamp(1.54rem,2vw,2.24rem)}
+.priceGroup [id],.priceGroup {scroll-margin-top:15px}
+.scopeGrid,.pricePair,.aftercare {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5vw,95px);margin-top:42px}
+.scopeGrid {grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,1.5vw,30px)}
+.scope {background:#fbfdfc;border:1px solid #1b4a4a2b;box-shadow:0 10px 25px #0e29290a;border-radius:var(--r);display:flex;flex-direction:column;padding:clamp(18px,1.68vw,34px)}
+.scope h3+span {color:#066967;display:block;margin-top:9px;font-weight:600}
+.scope p {margin:16px 0 24px;font-size:clamp(1rem,1.17vw,1.25rem)}
+.scope .picks {margin-top:auto}
+.scope .pricePick {gap:8px;font-size:clamp(1rem,1.12vw,1.2rem)}
+.scope .pricePick strong {font-size:clamp(1.2rem,1.55vw,1.8rem)}
+.scope .pricePick:last-child {border:0;padding-bottom:4px}
+.priceGroup .guideNote {border-left:3px solid #087371;padding-left:18px;margin-top:32px}
+.pricePair .rates {margin-top:24px}
+.pricePair .rates caption {font-size:var(--f);margin-bottom:4px}
+.rateSection {padding-top:46px;border-top:1px solid #143c3e47}
+.priceGroup>.pricePair {margin-top:0}
+.pricePair p+.picks {margin-top:24px}
+.priceGroup .actions .btn {color:white;background:#073d3d}
+.priceGroup .actions .btn:hover {background:#08625f}
+@media(max-width:1060px){
+ .scopeGrid {grid-template-columns:1fr}
+ .scope {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:38px;align-content:center;padding:24px}
+ .scope .picks {grid-column:2;grid-row:1/4;margin:auto 0;border:0}
+ .scope p {margin-bottom:0}
+ .scope .pricePick:first-child {padding-top:0}
+}
+@media(max-width:780px){
+ .scope,.pricePair,.aftercare {display:flex;flex-direction:column;gap:28px}
+ .scope {padding:20px;gap:0}
+ .scope .picks {margin-top:22px;border-top:1px solid #143c3e47}
+ .scope .pricePick:first-child {padding-top:17px}
+ .priceGroup {padding-block:42px}
+ .guideTop {padding-top:104px}
+ .priceJump {font-size:.96rem;padding:12px 16px}
+ .priceShortcuts {gap:8px}
+ .scopeGrid,.pricePair,.aftercare {margin-top:28px}
+ .rateSection {padding-top:32px}
+}
