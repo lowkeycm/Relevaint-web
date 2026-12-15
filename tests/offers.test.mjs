@@ -65,3 +65,31 @@ test('The inquiry carries the selected offer, ignores invalid ids and clears a s
   assert.equal(await render('monthly','web'),'')
   for(const action of ['clear','change'])assert.equal(await render('monthly','creative',action),'')
 })
+
+test('Every header exposes direct service links and keeps the footer overview',()=>{
+  for(const [key,page] of Object.entries(pages)){
+    const header=page.html.match(/<header>[\s\S]*?<\/header>/)[0]
+    const links=header.match(/<details class="svcNav">([\s\S]+?)<\/details>/)
+    assert.ok(links, key)
+    for(const path of ['','/websites','/creative','/consulting','/automation','/follow-up','/crm']){
+      assert.ok(links[1].includes(`href="/services${path}"`),key+path)
+    }
+    assert.match(page.html,/<footer>[\s\S]*href="\/services"/)
+  }
+})
+test('Three visible needs lead to inline answers, prices and a direct inquiry',()=>{
+  const main=pages.services.html.split('<main id="main">')[1].split('</main>')[0]
+  assert.doesNotMatch(main,/What can we|guideLinks|Browse services|Explore the <em>details/)
+  for(const [id,label,price] of [['attract','Attract more customers','$1,995'],['close','Close more sales','$7,500'],['simplify','Simplify operations','$795']]){
+    assert.ok(main.includes(`href="#${id}"`))
+    const area=main.split(`<section id="${id}"`)[1].split('</section>')[0]
+    assert.ok(area.includes(label))
+    assert.ok(area.includes(price))
+    assert.ok(area.includes(`href="/contact?service=${id}"`))
+    for(const row of area.split('<article ').slice(1))assert.match(row,/<h3>[^<]+<\/h3><p>[^<]+<\/p><p class="budget">/)
+  }
+  for(const plan of ['presence-managed','visibility-managed','intake-managed','promo-30-6','film-60-6-cast','monthly-cast']){
+    assert.ok(main.includes('offer='+plan+'"'),plan)
+  }
+  assert.match(html('automation'),/offer=automation"/)
+})

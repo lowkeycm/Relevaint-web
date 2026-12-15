@@ -20,7 +20,7 @@ const urls = {
 
 // Use the same label for a selected price and the brief. No arbitrary query text enters the form.
 function inquiry(id, service, title) {
-  if (Object.hasOwn(choices,id)) throw Error('Duplicate offer '+id)
+  if (Object.hasOwn(choices,id) && (choices[id].service!==service || choices[id].title!==title)) throw Error('Conflicting offer '+id)
   choices[id] = { service, title }
   return `/contact?service=${service}&amp;offer=${id}`
 }
@@ -52,11 +52,11 @@ function page({title,description,service='creative',label,headline,opening,image
 
 const sites = [
   {id:'presence',name:'Online Presence',pages:5,buy:1995,setup:499,monthly:199,
-    benefit:'Give referrals a reason to call. Show your services, photos and reviews, with tap-to-call links and an inquiry form that goes to your inbox.'},
+    benefit:'Show your services, photos and reviews, with tap-to-call links and an inquiry form that goes to your inbox.'},
   {id:'visibility',name:'Local Visibility',pages:10,buy:3995,setup:1000,monthly:299,
-    benefit:'Help nearby customers find the right service. Add pages for the work you do and the towns you serve, Google Search Console and Analytics. Send inquiries to your inbox or one compatible CRM.'},
+    benefit:'Add pages for the work you do and the towns you serve, Google Search Console and Analytics. Send inquiries to your inbox or one compatible CRM.'},
   {id:'intake',name:'Project Intake',pages:20,buy:7500,setup:3500,monthly:599,
-    benefit:'Get the details you need to quote. Includes Local Visibility plus a guided form for budget, timing and job details. Route requests by service or area. Your team sets the price.'}
+    benefit:'Includes Local Visibility plus a guided form for budget, timing and job details. Route requests by service or area. Your team sets the price.'}
 ]
 const care = 'Hosting, monthly form testing and up to 30 minutes of text or photo updates each month.'
 const priceLink = (url, label, price, note, accessible) =>
@@ -70,7 +70,8 @@ function websiteTier(t) {
   const total = money(t.setup+12*t.monthly)
   const handoff = `${t.name} · ${once} one-time build`
   const managed = `${t.name} · ${setup} + ${amount} for 12 months`
-  return entry(t.name,`<strong>Up to ${t.pages} pages.</strong> ${t.benefit}`,
+  const need={presence:'Help referrals choose you.',visibility:'Reach nearby customers.',intake:'Get the details you need for a quote.'}
+  return entry(need[t.id],`${t.benefit} <strong>${t.name} · Up to ${t.pages} pages.</strong>`,
     `<div class="picks">${priceLink(inquiry(t.id+'-build','web',handoff),'One-time build',once,'Build and handoff',handoff)}
     ${priceLink(inquiry(t.id+'-managed','web',managed),'Managed plan',amount,`${setup} · ${total} in year one`,managed)}</div>`)
 }
@@ -112,13 +113,15 @@ function videoIndex(skip) {
   return list(...videos.filter(v=>v.id!==skip).map(v=>{
     const price = v.rate ? `${money(v.rate)}/month or ${money(cast(v.rate))} with RTV cast` :
       `From ${money(v.rates[0][1])}${v===commercial?' or '+money(cast(v.rates[0][1]))+' with RTV cast':''}`
-    return entry(v.name,v.tagline,link(urls[v.id],price))
+    const purpose = {promo:'People ask the same question before they buy.',film:'Customers need to see it in action.',monthly:'You’re always scrambling for something to post.'}
+    const detail = {promo:'Show what’s included or how a product works with animated graphics and narration.',film:'Put your product in a familiar situation so the viewer can picture using it.',monthly:'We plan and produce four animated promos or explainers and two commercials a month. Each runs up to 30 seconds. Three-month minimum.'}
+    return entry(purpose[v.id],detail[v.id],`<p class="budget"><strong>${v.name}</strong> · ${price}</p>`+link(urls[v.id],v.rate?'See a sample month':'Watch an example and compare prices'))
   }))
 }
 const options = skip => panel('More ways to <em>tell the story.</em>',studio,videoIndex(skip),'formats',link('/work/rtv-ai-studios','Meet RTV AI Studios'))
-function rateTable(video,rtv=false) {
+function rateTable(video,rtv=false,example=null) {
   const count = video.id==='episode'?4:6
-  const label = rtv?'With RTV cast':video.id==='promo'?'Animated Promo/Explainer':'Standard production'
+  const label = rtv?'With RTV cast':video.id==='promo'?'Animated Promo/Explainer':example?'Cinematic Commercial':'Standard production'
   const rows = video.rates.map(([length,one,pack])=>{
     const duration = length===90?'90+ sec':`Up to ${length} sec`
     const cells=[one,pack].map((basePrice,i)=>{
@@ -130,7 +133,7 @@ function rateTable(video,rtv=false) {
     }).join('')
     return `<tr><th scope="row">${duration}</th>${cells}</tr>`
   }).join('')
-  return `<table class="rates"><caption>${label}</caption>
+  return `<table class="rates"><caption>${example?link(example,label+' ↗','rateExample'):label}</caption>
     <thead><tr><th scope="col">Length</th><th scope="col">One video</th><th scope="col">${count===6?'Six':'Four'} videos</th></tr></thead>
     <tbody>${rows}</tbody></table>`
 }
@@ -212,49 +215,154 @@ const consulting = page({
   primary:'See consulting options',secondary:book.replace('Book a call','Book a free call'),
   body:panel('Start with <em>one decision.</em>','Bring a sales question, a process that keeps stalling or a task your team wants to try with AI.',
     list(
-      entry('Consulting · $165/hour','Work through a sales, operations or AI decision together and leave with a clear next step.',link(inquiry('hourly','other','Business and AI consulting · $165/hour'),'Discuss a decision')),
-      entry('Process review · $795','We trace one workflow from start to finish. You get a short list of bottlenecks and fixes in priority order.',link(inquiry('review','operations','Process review · $795'),'Review a process')),
-      entry('Team AI workshop','<strong>From $5,000.</strong> We prepare examples from your business, lead hands-on training and deliver a reusable playbook and a follow-up session.',link(inquiry('workshop','operations','Team AI workshop · From $5,000'),'Plan a workshop')),
+      entry('Which option makes sense for your business?','Talk through a sales, operations or AI decision and leave with a clear next step. <strong>Consulting is $165/hour.</strong>',link(inquiry('hourly','other','Business and AI consulting · $165/hour'),'Discuss a decision')),
+      entry('Where does the work stall?','We trace one workflow from start to finish. You get a short list of bottlenecks and fixes in priority order. <strong>A process review is $795.</strong>',link(inquiry('review','operations','Process review · $795'),'Review a process')),
+      entry('How can the team use AI in its daily work?','We prepare examples from your business, lead hands-on training and provide a reusable playbook and a follow-up session. <strong>Team AI workshops start at $5,000.</strong>',link(inquiry('workshop','operations','Team AI workshop · From $5,000'),'Plan a workshop')),
       entry('Ongoing partnership','For regular help, agree on a business goal and choose hourly consulting or a proposal tailored to the work.',link(inquiry('partnership','partner','Ongoing partnership · By quote'),'Discuss a partnership'))
     ),'pricing',link('#automation','Explore automation'))+
-    strip('Workflow automation · By quote','Still copying <em>the same details?</em>','A website inquiry can update your CRM, assign a follow-up and prepare a reply for review. Show us the tools you use and where a person should step in. We’ll quote the work after that conversation.',
-      [link(inquiry('automation','operations','Workflow automation and integrations · By quote'),'Discuss an automation','btn'),link('/services/follow-up','Explore follow-up')],'automation')+
+    strip('Workflow automation','Still copying <em>the same details?</em>','A website inquiry can update your CRM, assign a follow-up and prepare a reply for review. Show us the tools you use and where a person should step in. We’ll quote the work after that conversation.',
+      [link(inquiry('automation','operations','Workflow automation and integrations · By quote'),'Discuss an automation','btn'),link('/services/automation','See a workflow example')],'automation')+
     ending('Bring one example <em>from this week.</em>','Start with a free 30-minute conversation. We’ll talk through what happened and what a better outcome would look like.',inquiry('consultation','other','Introductory consultation · Free 30-minute call'),'Ask a question')
 })
 
-// Keep existing service bookmarks, capabilities, project links, calendar and footer.
-const guide = panel('What do you <em>need next?</em>','Compare the work, see examples and choose a starting point. You can ask about a specific price or talk it through on a free 30-minute call.',
-  `<div class="guideLinks">${[
-    [urls.site,'Website design','Three builds · One-time or managed'],
-    [urls.promo,animated.name,'From $250'],
-    [urls.film,'Cinematic Commercials','From $650 · $585 with RTV cast'],
-    [urls.monthly,subscription.name,'Six videos per month'],
-    [urls.consult,'Business and AI consulting','Hourly, process review or workshop'],
-    [urls.consult+'#automation','Workflow automation','By quote']
-  ].map(([href,name,note])=>`<a href="${href}"><span>${name}<small>${note}</small></span><span aria-hidden="true">↗</span></a>`).join('')}</div>`,'pricing',
-  link(urls.creative,'Compare all video services'))
-const index = {...base.services,
+
+function offerLink(id, label, style='line') {
+  return link(`/contact?service=${choices[id].service}&amp;offer=${id}`,label,style)
+}
+
+const automation = page({
+  label:'Workflow automation',service:'operations',title:'Workflow automation and integrations for small businesses',
+  description:'See how a website inquiry can become a work order without typing the same details twice. Bring your existing tools to a free introductory call for a custom quote.',
+  headline:'How many times do you <em>type that address?</em>',image:'sector3.webp',
+  opening:'Your customer already filled out the form. We connect the tools you use so their details follow the job from the first request to the crew’s work order.',
+  primary:'See how it works',secondary:offerLink('automation','Discuss my workflow'),
+  body:panel('One request. <em>One set of details.</em>','Say a homeowner asks about outdoor lighting. Here’s how the request could move through your business.',
+    list(entry('The office gets the request','The form sends the address, photos and preferred timing to the customer record. The person preparing the estimate gets a task.'),
+      entry('Someone checks the details','If a photo is missing, the system can draft a request for it. Your team reviews the message before it goes out.'),
+      entry('The crew gets the approved job','Once the customer accepts the estimate, the address and approved work carry over to the work order. The crew can see what was promised.')))+
+    strip('Pricing by quote','What would it cost <em>for your team?</em>','On a free 30-minute call, show us where you copy information, what tools you use and what needs a person’s approval. We check compatibility and quote the work before you commit.',
+      [offerLink('automation','Request an automation quote','btn'),book],'quote')
+})
+
+const down = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>'
+const goals=[
+  ['attract','Attract more customers','Your best work is hard to find online.','sector0.webp'],
+  ['close','Close more sales','The estimate went out. Who’s following up?','sector2.webp'],
+  ['simplify','Simplify operations','Your team keeps typing the same details twice.','sector3.webp']
+]
+const intro=`<section class="goalIntro" data-sc-act="flow"><div class="wrap">
+  <span class="k teal">Services</span><h1>Where could you use <em>the most help?</em></h1>
+  <div class="goalPaths">${goals.map(([id,label,problem,photo])=>`<a class="goalPath" href="#${id}">
+    <img class="rise" src="/media/${photo}" alt="" fetchpriority="high">
+    <span class="orb">${down}</span><span><strong>${label}</strong><span>${problem}</span></span></a>`).join('')}</div>
+</div></section>`
+
+function goalSection(i, title, body, example, cta) {
+  const [id,label]=goals[i]
+  return `<section id="${id}" class="goalBlock sales ${i===1?'ribbon':'paper'}" data-sc-act="flow">
+    <div class="wrap split"><div class="goalHead"><span class="k">${label}</span><h2>${title}</h2>${example}</div>
+    <div class="goalBody">${body}<div class="actions">${link('/contact?service='+id,cta,'btn')}</div></div></div>
+  </section>`
+}
+function situation(id,headline,body,price,extra=''){
+  return `<article id="${id}"><h3>${headline}</h3><p>${body}</p><p class="budget">${price}</p>${extra}</article>`
+}
+function proof(to,img,label) {
+  return `<a href="${to}" class="goalProof"><span><img src="/media/${img}" class="rise" alt="" loading="lazy"></span>
+    <span>${label} <span aria-hidden="true">↗</span></span></a>`
+}
+const webOptions = fold('Compare all three website plans',
+  `<p>Each site includes mobile design, page titles, a sitemap and a contact form. Choose a one-time handoff or a managed plan with hosting and care for 12 months. Select a price to ask about that plan.</p>`+
+  sites.map(t=>`<div class="miniPlan"><h4>${t.name} · Up to ${t.pages} pages</h4>
+    <p>${t.benefit}</p>
+    ${offerLink(t.id+'-build',money(t.buy)+' one time','rateJump')}
+    ${offerLink(t.id+'-managed',`${money(t.setup)} setup + ${money(t.monthly)}/month for 12 months`,'rateJump')}
+    <small>${money(t.setup+t.monthly*12)} total in year one on the managed plan</small></div>`).join('')+
+  `<p id="care">With a one-time build you arrange hosting or add care for $149/month. Care includes hosting, monthly form testing and up to 30 minutes of text or photo updates each month.</p>`+
+  link(urls.site,'Website examples and care details'))
+const videoOptions=fold('Compare video prices',
+  `<p>Choose an animated promo or explainer for a quick answer to a common question. Choose a commercial for a story with actors. Select a price to ask about a video or a set.</p>`+
+  rateTable(animated,false,urls.promo)+rateTable(commercial,false,urls.film)+rateTable(commercial,true)+
+  `<p>Feature an existing RTV character in each commercial for the cast rate. The 10% savings are included.</p>
+   <p><strong>Need something to post every week?</strong> Get four animated videos and two commercials each month, up to 30 seconds each. Three-month minimum.</p>
+   ${planOption(false)}${planOption(true)}
+   <p>Use RTV characters in both commercials for the reduced monthly rate.</p>`+
+  link(urls.monthly,'See a sample month'))
+
+const attract=goalSection(0,'Give the right customer <em>a reason to call.</em>',
+  situation('web','People look you up but still aren’t sure you’re a fit.',
+    'We put your services, photos and reviews together so a customer can see a job like theirs and ask for an estimate. Need to reach nearby buyers? Add pages for the towns you serve.',
+    `<strong>Websites start at ${money(sites[0].buy)}</strong> once or ${money(sites[0].setup)} setup + ${money(sites[0].monthly)}/month for 12 months. Service and location pages are included with Local Visibility and Project Intake.`,
+    webOptions)+
+  situation('creative','Customers only see the difference in person.',
+    'If people ask why one option costs more, show them. A short video can put two finishes side by side or walk through what’s included in your premium service.',
+    `<strong>Animated promos and explainers</strong> from ${money(animated.rates[0][1])}. Commercials from ${money(commercial.rates[0][1])}, or ${money(cast(commercial.rates[0][1]))} with the RTV cast.`,
+    videoOptions),
+  proof('/work/total-detailing','detail.jpg','See how Total Detailing shows its work'),'Talk about attracting customers')
+
+const close=goalSection(1,'Keep the sale moving <em>after the first call.</em>',
+  situation('intake','You need three calls just to price a job.',
+    'A guided form collects the scope, budget and timing up front. The request goes to the right person by service or area. Your team sets the price.',
+    `<strong>Project Intake website</strong> · ${money(sites[2].buy)} once or ${money(sites[2].setup)} setup + ${money(sites[2].monthly)}/month for 12 months.`)+
+  situation('sales','Estimates sit in someone’s inbox.',
+    'We set up your sales system so every open estimate has an owner, a follow-up date and the conversation so far. When the customer replies, reminders stop and your team takes over.',
+    '<strong>CRM setup and follow-up</strong> · Quoted after we review your sales process.'),
+  proof('/services/creative#six-words','house2.webp','Watch a lighting estimate play out'),'Talk about my sales process')
+
+const simplify=goalSection(2,'Give your team <em>time back.</em>',
+  situation('operations','A customer fills out a form. Then you fill it out again.',
+    'We connect your website, customer records and work orders so the details travel with the job. Your team checks exceptions instead of copying every line.',
+    '<strong>Workflow automation</strong> · We quote the work after checking which tools you use.',
+    link('/services/automation','See a work order example'))+
+  situation('advice','You know a task takes too long. Where do you start?',
+    'Walk through one recent job with us. We’ll help you decide which step to simplify first and where AI could help. For a full process review, you get the fixes in priority order.',
+    '<strong>Consulting</strong> · $165/hour. A review of one process is $795.',
+    fold('What if the whole team needs help?',`<p>We use examples from your business to teach your team how to do the work. A hands-on AI workshop includes preparation, a reusable playbook and a follow-up session.</p>
+      <p><strong>Team workshops start at $5,000.</strong> Ongoing consulting is quoted separately.</p>${link(urls.consult,'See consulting options')}`)),
+  proof('/work/relevaint-os','sector1.webp','See how we organize our own work'),'Talk through a task')
+
+const index={...base.services,pic:'/media/sector0.webp',
   title:'Services and pricing | RelevAInt',
-  description:'Compare website builds, monthly website care, video production and consulting. Explore examples and discuss automation, sales systems and follow-up.',
-  html:base.services.html
-    .replace('href="#capabilities" class="btn" >Browse services','href="#pricing" class="btn" >See services and prices')
-    .replace('<section class="paper" id="capabilities"',guide+'<section class="paper" id="capabilities"')
-    .replace('Choose a <em>starting point.</em>','Explore the <em>details.</em>')
-    .replace('Keep an eye on what matters after launch. We agree on what to monitor, when to report it and how much time to reserve for changes.','Care is included with managed websites or available for $149/month after a one-time build.')
-    .replace('Hosting, form and checkout checks, inquiry reports and a defined improvement allowance.',care)
-    .replace('href="/how-we-work" class="line" >Compare engagements','href="/services/websites#care" class="line" >Compare care options')
+  description:'Attract more customers, close more sales or simplify operations. See how websites, video, sales follow-up and automation help, with prices and examples.',
+  html:`${before}<main id="main">${intro}<div id="capabilities"><div id="pricing">${attract}${close}<div id="custom">${simplify}</div></div></div>
+    ${ending('Not sure where <em>to start?</em>','Bring one missed inquiry, one stalled estimate or one task you keep putting off. We’ll work through it with you on a free 30-minute call.','/contact','Tell us what happened')}</main>${after}`
 }
 const contact = {...base.contact,html:base.contact.html
   .replace('aria-label="Clear example"','aria-label="Clear selection"')
   .replace('<script defer src="/contact.js">',`<script type="application/json" id="offers">${JSON.stringify(choices).replace(/</g,'\\u003c')}</script><script defer src="/contact.js">`)}
 
 
-export default {
+const pages = {
   ...base, services:index, contact,
   'services/websites':websites,
   'services/creative':creative,
   'services/animated-promo-explainer':promo,
   'services/cinematic-commercials':commercials,
   'services/monthly-content':monthly,
-  'services/consulting':consulting
+  'services/consulting':consulting,
+  'services/automation':automation
 }
+
+// Render the same disclosure in every public header, including the three demos.
+// The footer and old deep links keep their direct overview destination.
+const menuItems = [
+  ['/services','All services'],
+  [urls.site,'Websites'],
+  [urls.creative,'Video production'],
+  [urls.consult,'Consulting &amp; training'],
+  ['/services/automation','Automation'],
+  ['/services/follow-up','Sales follow-up'],
+  ['/services/crm','CRM &amp; sales systems']
+]
+function menuFor(route) {
+  const current='/'+route
+  const items=menuItems.map(([href,label])=>`<a href="${href}"${href===current?' aria-current="page"':''}>${label}</a>`).join('')
+  return `<details class="svcNav"><summary class="${current.startsWith('/services')?'active':''}">Services<svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="m4 7 6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></svg></summary>
+    <div class="svcLinks">${items}</div></details>`
+}
+for(const [route,item] of Object.entries(pages)){
+  const html=item.html.replace(/<a href="\/services"[^>]*>Services<\/a>/,()=>menuFor(route))
+  pages[route]={...item,html}
+}
+
+export default pages

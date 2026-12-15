@@ -13,11 +13,61 @@ let pref;try{pref=sessionStorage.getItem("motion")}catch{}
 motion(pref==='off'||reduced.matches);
 reduced.addEventListener('change',e=>motion(e.matches));
 $('#motion').onclick=()=>{let off=!document.documentElement.classList.contains('still');motion(off);try{sessionStorage.setItem("motion",off?'off':'on')}catch{}};
-function menuState(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));if(open)nav.querySelector('a').focus()}
-menu.onclick=()=>menuState(!nav.classList.contains('open'));
-document.addEventListener('click',e=>{if(!menu.contains(e.target))menuState(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menuState(false);menu.focus()}});
-document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&e.target!==menu)menuState(false)});
+
+// A native disclosure keeps every destination available with or without scripting.
+const serviceNav=nav.querySelector('.svcNav')
+const trigger=serviceNav?.querySelector('summary')
+const desktopNav=matchMedia('(min-width:961px) and (hover:hover)')
+let hoverOnly=false
+function dismissServices(){
+ if(serviceNav)serviceNav.open=false
+ hoverOnly=false
+}
+function menuState(open){
+ nav.classList.toggle('open',open)
+ menu.setAttribute('aria-expanded',String(open))
+ if(open)nav.querySelector('a').focus()
+ else dismissServices()
+}
+menu.onclick=()=>menuState(!nav.classList.contains('open'))
+if(trigger){
+ serviceNav.addEventListener('pointerenter',e=>{
+  if(e.pointerType==='mouse'&&desktopNav.matches&&!serviceNav.open){
+   hoverOnly=true
+   serviceNav.open=true
+  }
+ })
+ serviceNav.addEventListener('pointerleave',e=>{
+  if(e.pointerType==='mouse'&&desktopNav.matches&&!serviceNav.querySelector('a:focus'))dismissServices()
+ })
+ trigger.addEventListener('click',e=>{
+  if(hoverOnly&&serviceNav.open)e.preventDefault()
+  hoverOnly=false
+ })
+ trigger.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){
+   e.preventDefault()
+   serviceNav.open=true
+   hoverOnly=false
+   serviceNav.querySelector('a').focus()
+  }
+ })
+}
+document.addEventListener('click',e=>{
+ if(menu.contains(e.target))return
+ if(!serviceNav?.contains(e.target))dismissServices()
+ if(!nav.contains(e.target)||e.target.closest('a'))menuState(false)
+})
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return
+ if(serviceNav?.open){dismissServices();trigger.focus()}
+ else if(nav.classList.contains('open')){menuState(false);menu.focus()}
+})
+document.addEventListener('focusin',e=>{
+ if(!serviceNav?.contains(e.target))dismissServices()
+ if(!nav.contains(e.target)&&!menu.contains(e.target))menuState(false)
+})
+matchMedia('(max-width:960px)').addEventListener('change',()=>menuState(false))
 function header(){ $('header').classList.toggle('past',scrollY>20) }
 window.addEventListener('scroll',header,{passive:true});header();
 const topics={web:'Website project',creative:'Creative and video',shop:'Online store',sales:'Sales follow-up',operations:'AI and automation',custom:'Custom software',care:'Website care',system:'Connected project',partner:'Ongoing partnership',attract:'Attract more customers',close:'Close more sales',simplify:'Simplify operations',other:'Project conversation'};

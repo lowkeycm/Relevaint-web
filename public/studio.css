@@ -23,26 +23,23 @@ button:disabled{opacity:.55;cursor:wait}.launch .staging{display:none!important}
 .sales .actions .line, .sales .actions p { margin:0 }
 .sales .actions { gap:16px 26px }
 .sales .split > div > p, .sales details p { margin-top:18px }
-.sales + #capabilities { padding-top:0 }
-.sales + #capabilities .wrap { border-top:1px solid #143c3e47; padding-top:var(--gap) }
 .sales .rowlist h3, .sales summary { overflow-wrap:anywhere }
 .sales .rowlist p { margin-top:12px }
 .sales .rowlist .line { margin-top:10px }
 .sales .rowlist > div+div { padding-top:38px; margin-top:38px }
 .sales .rowlist > div:has(.picks)+div { border-top:0; padding-top:8px }
-.sales .picks, .sales .guideLinks { border-top:1px solid #143c3e47; font-variant-numeric:tabular-nums }
+.sales .picks { border-top:1px solid #143c3e47; font-variant-numeric:tabular-nums }
 .sales .rowlist .picks { margin-top:20px }
-.sales .guideLinks a,.sales .pricePick {
+.sales .pricePick {
   display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center;
   gap:15px; padding:18px 0; border-bottom:1px solid #143c3e47; font-size:var(--f);
   line-height:1.25; font-weight:570; letter-spacing:-.02em
 }
-.sales .guideLinks a { grid-template-columns:minmax(0,1fr) auto; font-size:clamp(1.38rem,2.05vw,2.25rem); padding:23px 0; overflow-wrap:anywhere }
 .sales small { display:block; margin-top:6px; color:#405758; font-size:clamp(.91rem,1.1vw,1.05rem); letter-spacing:0; font-weight:430; line-height:1.43 }
 .sales .pricePick strong { font-size:clamp(1.33rem,2vw,2.25rem); color:#066967; letter-spacing:-.035em; font-weight:560 }
 .sales [aria-hidden="true"]:is(span) { font-size:1.23em; color:#087371; transition:transform .2s }
-.sales :is(.pricePick,.guideLinks a):hover { color:#00635f; background:#086e6e09 }
-.sales :is(.pricePick,.guideLinks a):hover span[aria-hidden] { transform:translate(2px,-2px) }
+.sales .pricePick:hover { color:#00635f; background:#086e6e09 }
+.sales .pricePick:hover span[aria-hidden] { transform:translate(2px,-2px) }
 .sales a:focus-visible,.sales summary:focus-visible { outline-color:#087371 }
 .ribbon.sales a:focus-visible { outline-color:#ffce85 }
 .rates { width:100%; font-size:var(--f); border-collapse:collapse; text-align:right; font-variant-numeric:tabular-nums }
@@ -61,7 +58,6 @@ details .rates { margin-top:26px }
   .sales .split { gap:32px }
   .sales .pricePick { gap:9px; font-size:1rem }
   .sales .pricePick strong { font-size:1.24rem }
-  .sales .guideLinks a { font-size:1.42rem }
   .rates { font-size:1rem }
   .rates a { font-size:1.15em }
 }
@@ -70,3 +66,95 @@ details .rates { margin-top:26px }
   .sales .pricePick strong { grid-column:1; grid-row:2 }
   .sales .pricePick span[aria-hidden] { grid-column:2; grid-row:1 / span 2 }
 }
+
+/* Service navigation */
+#nav .svcNav {position:relative;padding:0;border:0;margin:0}
+#nav .svcNav summary {font:inherit;letter-spacing:inherit;justify-content:start;gap:5px;color:inherit;padding:12px 0;min-height:44px}
+#nav .svcNav summary svg {width:15px;height:15px;transform:none}
+#nav .svcNav[open] summary svg {transform:rotate(180deg)}
+#nav .svcNav summary.active,#nav .svcNav[open] summary,#nav .svcNav summary:hover {color:var(--aqua)}
+#nav .svcLinks {position:absolute;top:100%;left:-21px;min-width:252px;max-height:calc(100dvh - 105px);overflow:auto;padding:9px;background:#081719f7;backdrop-filter:blur(22px);box-shadow:0 18px 54px #0008,inset 0 0 0 1px var(--edge);border-radius:16px}
+#nav .svcLinks a {display:flex;align-items:center;min-height:44px;padding:10px 13px;line-height:1.35;border-radius:9px}
+#nav .svcLinks a:first-child {color:var(--aqua);font-weight:590}
+#nav .svcLinks a:hover,#nav .svcLinks a:focus-visible,#nav .svcLinks a[aria-current] {background:#93e6e813;color:var(--aqua)}
+@media(max-width:960px) {
+  #nav .svcNav summary {justify-content:space-between;border-bottom:1px solid var(--edge)}
+  #nav .svcLinks {position:static;min-width:0;padding:5px 0 9px;max-height:none;overflow:visible;background:none;box-shadow:none}
+  #nav .svcLinks a {border:0;font-size:1rem;color:#d1e3e2}
+}
+
+/* Show the three outcomes together. The links jump down this page. */
+.goalIntro {
+  padding:clamp(126px,10vw,184px) 0 clamp(52px,5.6vw,100px);
+  background:radial-gradient(ellipse at 82% 62%,#113336,transparent 61%),var(--ink)
+}
+.goalIntro h1 {font-size:clamp(3.4rem,5.4vw,6.55rem);line-height:1.04}
+.goalPaths {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.45vw,30px);margin-top:clamp(34px,3.65vw,65px)}
+.goalPath {
+  position:relative;display:flex;align-items:end;isolation:isolate;overflow:hidden;
+  min-height:clamp(330px,30vw,540px);padding:clamp(20px,2vw,38px);border-radius:var(--r);background:#112a2e
+}
+.goalPath>img,.goalPath:before,.goalPath:after {position:absolute;inset:0;pointer-events:none}
+.goalPath>img {z-index:-2}
+.goalPath:before {content:"";z-index:-1;background:linear-gradient(180deg,#0315190c 18%,#03111338 42%,#020a0ce8 81%,#010a0bfa)}
+.goalPath:after {content:"";box-shadow:inset 0 0 0 1px #d0ffff31;border-radius:inherit}
+.goalPath .orb {position:absolute;right:20px;top:20px;background:#041b20a6;height:42px;width:42px}
+.goalPath strong {display:block;font-size:clamp(1.74rem,2.38vw,2.9rem);font-weight:510;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+.goalPath strong+span {display:block;margin-top:12px;color:#daebea;line-height:1.42;font-size:clamp(1rem,1.13vw,1.25rem);min-height:2.84em;max-width:26em;text-wrap:pretty}
+.goalPath:is(:hover,:focus-visible) .orb {background:var(--aqua);color:var(--ink);transform:translateY(3px)}
+.goalPath:is(:hover,:focus-visible) img,.goalProof:is(:hover,:focus-visible) img {scale:1.12}
+.goalBlock .split {align-items:start}
+.goalHead>.k {color:#066967}
+.ribbon .goalHead>.k {color:var(--aqua)}
+.goalProof {display:block;margin-top:30px;width:90%;font-size:1rem;line-height:1.35;font-weight:540}
+.goalProof>span:first-child {display:block;position:relative;overflow:hidden;border-radius:var(--r);aspect-ratio:2.45;margin-bottom:12px;box-shadow:0 13px 25px #06171315}
+.goalProof>span:last-child {display:flex;gap:12px;align-items:start;justify-content:space-between}
+.goalProof:is(:hover,:focus-visible)>span:last-child {text-decoration:underline;text-underline-offset:5px}
+.goalBody article+article {margin-top:36px;border-top:1px solid #18494338;padding-top:36px}
+.ribbon .goalBody article+article {border-color:var(--edge)}
+.goalBody p,.goalBody .budget {margin-top:14px}
+.goalBody .budget,.sales .rowlist .budget {font-size:clamp(1rem,1.14vw,1.22rem);line-height:1.5}
+.goalBody .budget strong,.sales .rowlist .budget strong {color:#076460;font-weight:650}
+.ribbon .goalBody strong {color:var(--aqua)}
+.goalBlock details,.goalBlock details:last-child {padding:0;margin-top:6px;border:0}
+.goalBlock summary {color:#056460;min-height:46px;font-size:1rem;font-weight:630;letter-spacing:-.015em;justify-content:start;gap:9px}
+.goalBlock summary svg {width:20px}
+.goalBlock details[open] {margin-bottom:24px}
+.goalBlock details[open] summary {border-bottom:1px solid #143c3e47}
+.goalBlock .miniPlan {margin:22px 0;padding-bottom:15px;border-bottom:1px solid #143c3e47}
+.miniPlan h4 {font-size:1.25rem;line-height:1.25}
+.goalBlock .miniPlan p {margin-top:8px;font-size:1rem}
+.goalBlock .rateJump,.goalBlock .rates .rateExample {color:#075e5b;font-size:1rem;padding:11px 0;line-height:1.36;display:block;width:fit-content;text-decoration:underline;text-underline-offset:4px}
+.goalBlock .rates .rateExample {font-size:1.28rem;padding-bottom:0}
+.goalBlock .goalHead {position:sticky;top:105px}
+.goalBlock .goalBody>.actions {margin-top:28px}
+.paper.goalBlock .btn {background:#073d3d;color:#efffff;box-shadow:0 6px 18px #062e291a}
+.paper.goalBlock .btn:hover {background:#08625f}
+@media(max-width:960px){
+  .goalIntro h1 {font-size:clamp(3rem,6.5vw,4rem)}
+  .goalPath {min-height:320px;padding:16px}
+  .goalPath strong {font-size:1.62rem}
+  .goalPath .orb {width:36px;height:36px;top:13px;right:13px}
+}
+@media(max-width:740px){
+  .goalIntro {padding:98px 0 38px}
+  .goalIntro .k+h1 {font-size:clamp(2.38rem,9.7vw,3.65rem);margin-top:10px}
+  .goalPaths {grid-template-columns:1fr;margin-top:22px;gap:10px}
+  .goalPath {min-height:clamp(126px,32vw,175px);align-items:center;padding:18px 54px 18px 18px}
+  .goalPath:before {background:linear-gradient(90deg,#02090df5 0%,#030d10df 31%,#030d109c 72%,#02101550)}
+  .goalPath>img {object-position:50% 42%}
+  .goalPath strong {font-size:clamp(1.36rem,5.5vw,1.9rem)}
+  .goalPath strong+span {margin-top:7px;font-size:.96rem;min-height:0;line-height:1.34;max-width:22em}
+  .goalPath .orb {top:auto;right:13px;width:32px;height:32px}
+  .goalPath .orb svg {width:16px}
+  .goalBlock {padding-block:50px}
+  .goalBlock .split {align-items:stretch;gap:26px}
+  .goalBlock .split > .goalHead {position:static}
+  .goalBlock .goalHead h2 {font-size:clamp(2.15rem,8.5vw,3.2rem)}
+  .goalBlock .goalBody h3 {font-size:clamp(1.47rem,5.6vw,2rem)}
+  .goalBlock .goalHead .goalProof {width:100%;margin-top:19px;font-size:.93rem}
+  .goalProof>span:first-child {aspect-ratio:3.3}
+  .goalBody article+article {margin-top:23px;padding-top:24px}
+}
+@media(max-height:680px) { .goalBlock .split > .goalHead {position:static} }
+.still .goalPath img,.still .goalProof img,.still .goalPath .orb {transition:none;transform:none;scale:1.02}
