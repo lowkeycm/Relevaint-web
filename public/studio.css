@@ -202,3 +202,32 @@ details .rates { margin-top:26px }
  .scopeGrid,.pricePair,.aftercare {margin-top:28px}
  .rateSection {padding-top:32px}
 }
+
+/* Website story and matching scopes on the price guide. */
+.webStory .split p+p {margin-top:1em}
+.webStory .split h3 {font-size:clamp(1.65rem,2.2vw,2.65rem);line-height:1.16}
+.webExample .art img {height:auto}
+.webExample .art {box-shadow:0 20px 52px #0006, 0 0 0 1px #dcfbff3d}
+.webExample h2 {font-size:clamp(2.45rem,4.1vw,5.2rem)}
+.websiteOptions .rowlist .k {color:#076460;font-weight:640}
+.websiteOptions .rowlist h3 {font-size:clamp(1.65rem,2.26vw,2.72rem);line-height:1.12;margin-top:8px}
+.websiteOptions #care {margin-top:36px;border-top:1px solid #16353438;padding-top:26px}
+.websiteOptions .btn {background:#073d3d;color:#efffff}
+.websiteOptions .btn:hover {background:#08625f}
+.priceGroup .guideHeading {display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.priceGroup .guideHeading .line {margin:0}
+.priceGroup .scope p strong {display:block;color:#123738;line-height:1.35;margin-bottom:9px}
+.priceGroup p.siteBase {margin-top:28px;max-width:62em}
+@media(max-width:740px) {
+ .webExample .art {order:1}
+ .webStory .split {gap:24px}
+ .websiteOptions .rowlist > div+div {margin-top:26px;padding-top:26px}
+}
+@media(max-height:675px){
+ .webStory .split>:first-child,.websiteOptions .split>:first-child {position:static}
+}
+[data-route="services/websites"] .editorial .leadPic img {object-position:83% 50%}
+.scope .pricePick small {text-wrap:pretty}
+@media(min-width:1061px) {
+  .scope .pricePick small {min-height:2.86em}
+}

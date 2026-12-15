@@ -88,10 +88,8 @@ test('Service pages explain business uses and keep prices on Pricing',()=>{
     assert.ok(area.includes(label))
     assert.ok(area.includes(`href="/contact?service=${id}"`))
   }
-  for(const topic of ['Service pages','Location pages','Lead capture pages','Website care']){
-    assert.ok(main.includes(topic))
-    assert.ok(html('websites').includes(topic))
-  }
+  const services=[...main.matchAll(/<article [^>]*><h3>([^<]+)<\/h3>/g)].map(m=>m[1])
+  assert.deepEqual(services,['Websites','Video production','Sales follow-up','Customer records (CRM)','Workflow automation','Consulting and training'])
   for(const [key,page] of Object.entries(pages)){
     if(key==='services'||key.startsWith('services/'))assert.doesNotMatch(page.html,/\$\d|class="rates"|class="pricePick"/,key)
     for(const [,section] of page.html.matchAll(/href="\/pricing#([\w-]+)"/g)){
@@ -102,4 +100,26 @@ test('Service pages explain business uses and keep prices on Pricing',()=>{
     if(offer.title.includes('$'))assert.ok(pages.pricing.html.includes(`offer=${id}"`),id)
   }
   assert.match(html('automation'),/offer=automation"/)
+})
+
+test('The main site connects a business problem to a service, a scope and the right price',()=>{
+  const body=markup=>markup.split('<main id="main">')[1].split('</main>')[0]
+  const overview=body(pages.services.html),solutions=body(pages.solutions.html)
+  for(const [goal,slug] of [['attract','websites'],['close','follow-up'],['simplify','automation']]){
+    assert.ok(body(pages[''].html).includes('href="/solutions#'+goal+'"'))
+    assert.ok(solutions.split(`id="${goal}"`)[1].split('</section>')[0].includes('href="/services/'+slug+'"'))
+    assert.ok(overview.includes('href="/services/'+slug+'"'))
+  }
+  const web=body(html('websites'))
+  const prices=body(pages.pricing.html).split('id="websites"')[1].split('</section>')[0]
+  assert.ok(web.includes('href="/work/total-detailing"'))
+  assert.ok(web.indexOf('id="options"')>web.indexOf('href="/work/total-detailing"'))
+  assert.ok(web.split('id="options"')[1].includes('href="/pricing#websites"'))
+  assert.ok(prices.includes('href="/services/websites#options"'))
+  assert.ok(prices.includes('href="/contact?service=web"'))
+  for (const [id,label] of [['presence','Online Presence'],['visibility','Local Visibility'],['intake','Project Intake']]){
+    const scope=prices.split('<h3>'+label+'</h3>')[1].split('</article>')[0]
+    assert.ok(web.includes(label))
+    for(const payment of ['build','managed'])assert.ok(scope.includes(`href="/contact?service=web&amp;offer=${id}-${payment}"`))
+  }
 })

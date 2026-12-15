@@ -1,12 +1,18 @@
 // All listed fees, minimums and priced inquiry links are rendered here.
 const money = amount => '$' + amount.toLocaleString('en-US')
-const sites = [
+export const sites = [
   {id:'presence',name:'Online Presence',pages:5,buy:1995,setup:499,monthly:199,
-    benefit:'Show your services, photos and reviews, with tap-to-call links and an inquiry form that goes to your inbox.'},
+    goal:'Give referrals a reason to call.',
+    why:'If most of your work comes from referrals, a simple site may be enough. We show your work and reviews and make it easy to call or send a message.',
+    benefit:'Your services, photos and reviews, with tap-to-call links and a form that sends requests to your inbox.'},
   {id:'visibility',name:'Local Visibility',pages:10,buy:3995,setup:1000,monthly:299,
-    benefit:'Add pages for the work you do and the towns you serve, Google Search Console and Analytics. Send inquiries to your inbox or one compatible CRM.'},
+    goal:'Reach people who don’t know your name.',
+    why:'We add service and location pages so people can find you by what you do and where you work. We track which pages lead to inquiries.',
+    benefit:'Online Presence plus service and location pages, Google Search Console and Analytics. Get requests by email or in one compatible customer management system (CRM).'},
   {id:'intake',name:'Project Intake',pages:20,buy:7500,setup:3500,monthly:599,
-    benefit:'Includes Local Visibility plus a guided form for budget, timing and job details. Route requests by service or area. Your team sets the price.'}
+    goal:'Get the details you need to quote.',
+    why:'We ask about the job, budget and timing on the site. The right person gets those details up front and can spend the first call discussing options.',
+    benefit:'Local Visibility plus a guided form for job details, timing and budget. Requests go to the right person based on service or area.'}
 ]
 const priceLink = (url, label, price, note, accessible) =>
   `<a class="pricePick" href="${url}" aria-label="Ask about ${accessible}">
@@ -30,8 +36,8 @@ export function priceGuide({inquiry,link,book}){
     const total = money(t.setup+12*t.monthly)
     const handoff = `${t.name} · ${once} one-time build`
     const managed = `${t.name} · ${setup} + ${amount} for 12 months`
-    return `<article class="scope"><h3>${t.name}</h3><span>Up to ${t.pages} pages</span><p>${t.benefit}</p><div class="picks">${priceLink(inquiry(t.id+'-build','web',handoff),'One-time build',once,'Build and handoff',handoff)}
-      ${priceLink(inquiry(t.id+'-managed','web',managed),'Managed plan',amount,`${setup} · ${total} in year one`,managed)}</div></article>`
+    return `<article class="scope"><h3>${t.name}</h3><span>Up to ${t.pages} pages</span><p><strong>${t.goal}</strong> ${t.benefit}</p><div class="picks">${priceLink(inquiry(t.id+'-build','web',handoff),'One-time build',once,'You manage it after launch',handoff)}
+      ${priceLink(inquiry(t.id+'-managed','web',managed),'Managed plan',amount,`${setup}<br>${total} in year one`,managed)}</div></article>`
   }
   function rateTable(video,rtv=false) {
     const count = video.id==='episode'?4:6
@@ -81,15 +87,17 @@ export function priceGuide({inquiry,link,book}){
       <div class="priceShortcuts">${shortcuts}</div>
     </div></div>
     <section class="paper sales priceGroup" id="websites"><div class="wrap">
-      <h2>Websites</h2>
-      <p>Choose a one-time build or a managed plan with a <strong>12-month commitment</strong>. Both include the same site, mobile design, search-friendly page titles, a sitemap and a contact form.</p>
+      <div class="guideHeading"><h2>Websites</h2>${link('/services/websites#options','Which website fits my business?')}</div>
+      <p>Choose a website, then decide who’ll look after it. Pay once and manage it yourself, or have us handle hosting and care with a <strong>12-month commitment</strong>.</p>
       <div class="scopeGrid">${sites.map(websiteTier).join('')}</div>
+      <p class="siteBase">Every site works on phones and includes a contact form, search-friendly page titles and a sitemap to help search engines find your pages.</p>
       <div id="care" class="aftercare">
-        <div><h3>One-time build</h3><p>We hand off the site. Arrange your own hosting or add care for <strong>$149/month</strong>. Care includes hosting, monthly form testing and up to 30 minutes of text or photo edits each month.</p>
+        <div><h3>After a one-time build</h3><p>You can arrange hosting and updates yourself or add care for <strong>$149/month</strong>. Care includes hosting, monthly form testing and up to 30 minutes of text or photo edits each month.</p>
         ${link(inquiry('website-care','care','Website care · $149/month'),'Ask about website care')}</div>
-        <div><h3>Managed plan</h3><p>Care is included. Local Visibility and Project Intake add monthly traffic and inquiry reports. Project Intake also includes one page or form improvement each month.</p></div>
+        <div><h3>With a managed plan</h3><p>The same website care is included in your monthly payment. Local Visibility and Project Intake add monthly traffic and inquiry reports. Project Intake also includes one page or form improvement each month.</p></div>
       </div>
       <p class="guideNote">An intake form collects information for your quote. We price instant estimates, booking systems and online stores separately.</p>
+      ${link('/contact?service=web','Ask about a new or existing website')}
     </div></section>
     <section class="paper sales priceGroup" id="video"><div class="wrap">
       <h2>Video production</h2>

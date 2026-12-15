@@ -1,5 +1,5 @@
 // Compile the sales routes alongside the launch pages. Only trusted site content enters the HTML.
-import {priceGuide} from './price-guide.mjs'
+import {priceGuide,sites} from './price-guide.mjs'
 import base from './content.json' with { type: 'json' }
 
 
@@ -55,32 +55,46 @@ const pricing={
   html:`${before}<main id="main">${priceGuide({inquiry,link,book})}</main>${after}`
 }
 const cost=(section,label)=>`<a class="line" id="pricing" href="/pricing#${section}">${label}</a>`
+
+const salesStory = `<section id="pages" class="paper sales webStory" data-sc-act="flow"><div class="wrap split">
+  <div><h2>Why is one estimate <em>higher?</em></h2>
+    <p>Two painters list “exterior painting” on their websites. One charges more because the crew scrapes loose paint, repairs cracks and primes bare wood.</p>
+    <p>If the homeowner can’t see that extra work, why pay more?</p>
+  </div>
+  <div>
+    <h3>We start with what you tell a customer on the phone.</h3>
+    <p>For that painter, we’d show the prep work and explain how it helps the finish last. Now the homeowner knows what to look for in each estimate.</p>
+    <p>A dedicated service page gives people searching for an exterior painter a way to find that explanation. Photos of local jobs show the crew works in their area.</p>
+    <p id="lead-capture">Anyone who clicks an ad for a free estimate can go straight to the offer, see what the visit covers and request one right there.</p>
+  </div>
+</div></section>`
+const clientSite = `<section class="ribbon sales webExample" data-sc-act="flow"><div class="wrap split">
+  <div class="art"><img src="/media/total-project.jpg" loading="lazy" alt="Total Detailing’s homepage featuring a paint protection project and a quote request button"></div>
+  <div><span class="k teal">Client website · Total Detailing</span>
+    <h2>“How much for <em>my car?</em>”</h2>
+    <p>For paint protection film, the price depends on the vehicle and which panels the driver wants covered.</p>
+    <p>We built pages that explain the options and send the driver’s request to the shop’s customer records. The team can see what the driver wants before picking up the phone.</p>
+    ${link('/work/total-detailing','See the Total Detailing project')}
+  </div>
+</div></section>`
+const websiteOptions = `<section class="paper sales websiteOptions" id="options" data-sc-act="flow"><div class="wrap split">
+  <div><h2>What’s worth <em>paying for?</em></h2>
+    <p>When you compare websites, try this on your phone. Look up the service you’d most like to sell. Can a customer see what’s included, find a job like theirs and ask for a quote?</p>
+  </div>
+  <div>
+    <div class="rowlist">${sites.map(t=>`<div><span class="k">${t.name}</span><h3>${t.goal}</h3><p>${t.why}</p></div>`).join('')}</div>
+    <p id="care">Choose a one-time build or a monthly plan that includes hosting, form testing and routine updates.</p>
+    ${actions(link('/pricing#websites','Compare website prices','btn'))}
+  </div>
+</div></section>`
 const websites = page({
-  service:'web',label:'Website design and development',title:'Websites for service businesses',
-  description:'Help customers find your services, compare options and request a quote. Learn what service pages, local pages and lead capture forms do for your business.',
-  headline:'What does a website do <em>for your business?</em>',image:'detail.jpg',
-  opening:'A website helps new customers find you and gives referrals a place to check your work. It can answer the questions your staff hears every day and take requests for estimates after you’ve closed.',
-  primary:'Discuss my website',target:'/contact?service=web',secondary:cost('websites','Website pricing'),
-  body:panel('How do people <em>find and choose you?</em>',
-    'A referral may already know your name. Someone searching for a specific service may have never heard of you. They need different information.',
-    list(
-      entry('Homepage','Tell visitors what you do, who you serve and how to reach you. A customer who heard your name from a friend can quickly check that you handle their type of job.'),
-      entry('Service pages','Give each main service its own page. Someone searching for roof repair can land on a page that explains what you fix, what affects cost and how to request an inspection. You can also send that page to a prospect instead of writing the same explanation again.'),
-      entry('Location pages','Show which services you offer in a particular town, with examples of nearby work. Local customers can check that you cover their area, and your staff spends less time answering calls about jobs outside it.'),
-      entry('Project photos and reviews','Pair a finished project with a short explanation of what the customer needed and what you did. A buyer comparing bids can see what’s included in yours.')
-    ),'pages')+
-    strip('Lead capture pages','What happens <em>after the ad?</em>',
-      'A homeowner clicks an ad for a roof inspection. A lead capture page explains what the inspection covers and lets them request one right there. They don’t have to search your site for the offer, and you get a name, contact details and a specific request.',
-      [link('/contact?service=web','Discuss a landing page')],'lead-capture')+
-    panel('How does your website <em>help your team?</em>',
-      'A useful inquiry gives your team enough information to respond while the customer is still interested.',
-      list(
-        entry('Quote requests','Ask for the few details that change the answer. For a detailing shop, the cost of paint protection film depends on the vehicle and which panels the driver wants covered. With those details in hand, the shop can discuss coverage and cost on the first call.'),
-        entry('Lead routing','Send the request to the right inbox or customer record based on the service or location. Someone can follow up without waiting for you to forward it.'),
-        entry('Search and inquiry tracking','See which searches bring people to your site and which pages lead to inquiries. If a popular page generates few requests, you know where to check the offer or the form.'),
-        entry('Website care','A broken form can look like a slow week. Regular tests check that requests still come through. Updates keep your photos and service information current.')
-      ),'care',link('/work/total-detailing','See the Total Detailing website project'))+
-    ending('Which questions do <em>customers keep asking?</em>','Tell us what you sell and how people contact you today. We’ll help you decide which pages and forms would be useful.','/contact?service=web','Discuss my website')
+  service:'web',label:'Website design and development',title:'Website design for small businesses',
+  description:'See how a website helps customers understand your work, find you locally and request an estimate. Decide when a simple site is enough and when more is worth paying for.',
+  headline:'What happens when people <em>look you up?</em>',image:'business-context.webp',
+  opening:'Whether they find you on Google or get your name from a friend, people visit your website to decide if you’re worth calling. We show them what you do, what they’re paying for and how to get an estimate.',
+  primary:'Talk about my website',target:'/contact?service=web',secondary:cost('websites','See website pricing'),
+  body:salesStory+clientSite+websiteOptions+
+    ending('Already have <em>a website?</em>','Send us the link. A few changes may be enough. Starting from scratch? Tell us how customers find you today.','/contact?service=web','Talk about my website')
 })
 
 const heroFilm = `<section class="cinema" id="one-car" data-sc-act="flow"><div class="wrap premiere promoSample">
@@ -210,36 +224,36 @@ function proof(to,img,label) {
     <span>${label} <span aria-hidden="true">↗</span></span></a>`
 }
 
-const attract=goalSection(0,'How do new customers <em>find you?</em>',
-  situation('web','Websites','When someone hears your name, they often look you up before calling. Your website shows what you do, where you work and examples of jobs like theirs. They can request an estimate even when the office is closed.',link(urls.site,'How a website helps'))+
-  situation('service-pages','Service pages','Someone searching for roof repair wants to know whether you fix leaks, what affects the cost and how to get an inspection. A page about repairs gives them those answers in one place. You can send that same page to anyone who calls with questions.')+
-  situation('locations','Location pages','Show the work you do in each town you serve, with photos of nearby projects. Local customers can confirm you cover their address before either of you spends time on a call.')+
-  situation('creative','Video production','When customers struggle to tell two packages apart, a short video can show what the extra work covers. Use it on your website, in an ad or alongside an estimate.',link(urls.creative,'What each video format does')),
-  proof('/work/total-detailing','detail.jpg','See the Total Detailing project'),'Discuss attracting customers')
-const close=goalSection(1,'How do you turn an inquiry <em>into a sale?</em>',
-  situation('lead-capture','Lead capture pages','When someone clicks an ad for a roof inspection, take them straight to a page that explains what’s included and lets them request one. You get their name, contact information and the service they want.',link(urls.site+'#lead-capture','How to collect a request'))+
-  situation('intake','Quote request forms','Ask for the details you need to price the job, like the property address, photos and timing. Your first call can focus on the work instead of chasing missing information.')+
-  situation('sales','Sales follow-up','After an estimate goes out, a reminder tells the right person when to check back. Your team can see who replied, who needs a call and which estimates are still open.',link('/services/follow-up','How follow-up works'))+
-  situation('crm','Customer records (CRM)','Keep the request, quote and last conversation together. Whoever answers the next call can pick up where a teammate left off.',link('/services/crm','How a CRM helps')),
-  proof('/services/creative#six-words','house2.webp','Watch Six Words, a film about follow-up'),'Discuss sales follow-up')
+const attract=goalSection(0,'How do people <em>decide who to call?</em>',
+  situation('web','Websites','A list of services gives customers little to compare besides price. We help local buyers find you, see what goes into the job and request an estimate.',link(urls.site,'What a good website does'))+
+  situation('creative','Video production','Some things are easier to show. A homeowner may want to see how permanent lights look in daylight before agreeing to an installation. We turn questions like that into videos you can use in ads, on your site or with an estimate.',link(urls.creative,'Which kind of video fits?')),
+  proof('/work/total-detailing','total-project.jpg','See the Total Detailing website project'),'Talk about reaching customers')
+const close=goalSection(1,'Who follows up <em>after the estimate?</em>',
+  situation('sales','Sales follow-up','A customer may be ready to buy and still have a question about timing. We set up reminders and messages based on what you quoted. When the customer replies, the reminders stop and a person takes over.',link('/services/follow-up','How follow-up works'))+
+  situation('crm','Customer records (CRM)','When the person who sent the estimate is out, can someone else pick up the call? We organize requests, quotes and past conversations in one place so the team can see what you promised and who’s responsible.',link('/services/crm','How a CRM helps')),
+  proof('/services/creative#six-words','house2.webp','Watch Six Words, a film about follow-up'),'Talk about sales follow-up')
 const simplify=goalSection(2,'Where does your team <em>lose time?</em>',
-  situation('operations','Workflow automation','If the office retypes the same address and job notes on three forms, each copy is another chance for a mistake. We connect your tools so the approved details carry over to the work order.',link('/services/automation','How automation works'))+
-  situation('advice','Consulting and training','If quotes go out late, we follow a recent request through your business to find out why. Your team can then practice a specific fix, like using AI to draft a scope of work from field notes and checking it before sending.',link(urls.consult,'Consulting and team training'))+
-  situation('care','Website care','If your contact form breaks, it can look like a slow week. Regular tests can catch a problem before more inquiries go missing. Updates keep the services and photos people see current.'),
-  proof('/work/relevaint-os','sector1.webp','See how we organize our own work'),'Discuss a process')
+  situation('operations','Workflow automation','If the office retypes an address and job notes on three forms, each copy is another chance for a mistake. We connect your tools so the details from an approved estimate carry over to the work order.',link('/services/automation','How automation works'))+
+  situation('advice','Consulting and training','If estimates keep going out late, we trace one from the first request to the moment you sent it. Once we find the delay, we can help your team change the process or learn a faster way to do the work.',link(urls.consult,'Consulting and team training')),
+  proof('/work/relevaint-os','sector1.webp','See how we organize our own work'),'Talk about your process')
 const index={...base.services,pic:'/media/sector0.webp',
   title:'Services for small businesses | RelevAInt',
   description:'Attract more customers, close more sales or simplify operations. See how websites, video, sales follow-up and automation help your business.',
   html:`${before}<main id="main">${intro}<div id="capabilities">${attract}${close}<div id="custom">${simplify}</div></div>
     ${ending('Not sure where <em>to start?</em>','Bring one missed inquiry, one stalled estimate or one task you keep putting off. We’ll work through it with you on a free 30-minute call.','/contact','Tell us what happened')}</main>${after}`
 }
+// Carry the three homepage questions into the corresponding service explanations.
+const solutions = {...base.solutions,html:base.solutions.html
+  .replace('<a href="/contact?service=creative" class="btn" >Discuss this</a>',link(urls.site,'How our websites help','btn'))
+  .replace('<a href="/contact?service=sales" class="btn" >Discuss this</a>',link('/services/follow-up','How sales follow-up works','btn'))
+  .replace('<a href="/contact?service=operations" class="btn" >Discuss this</a>',link('/services/automation','How automation works','btn'))}
 const contact = {...base.contact,html:base.contact.html
   .replace('aria-label="Clear example"','aria-label="Clear selection"')
   .replace('<script defer src="/contact.js">',`<script type="application/json" id="offers">${JSON.stringify(choices).replace(/</g,'\\u003c')}</script><script defer src="/contact.js">`)}
 
 
 const pages = {
-  ...base, services:index, pricing, contact,
+  ...base, solutions, services:index, pricing, contact,
   'services/websites':websites,
   'services/creative':creative,
   'services/animated-promo-explainer':promo,
