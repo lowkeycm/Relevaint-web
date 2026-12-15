@@ -117,7 +117,7 @@ details .rates { margin-top:26px }
 .goalBody .budget strong,.sales .rowlist .budget strong {color:#076460;font-weight:650}
 .ribbon .goalBody strong {color:var(--aqua)}
 .goalBlock details,.goalBlock details:last-child {padding:0;margin-top:6px;border:0}
-.goalBlock summary {color:#056460;min-height:46px;font-size:1rem;font-weight:630;letter-spacing:-.015em;justify-content:start;gap:9px}
+.goalBlock summary {padding-right:6px;color:#056460;min-height:46px;font-size:1rem;font-weight:630;letter-spacing:-.015em;justify-content:start;gap:9px}
 .goalBlock summary svg {width:20px}
 .goalBlock details[open] {margin-bottom:24px}
 .goalBlock details[open] summary {border-bottom:1px solid #143c3e47}
@@ -157,4 +157,4 @@ details .rates { margin-top:26px }
   .goalBody article+article {margin-top:23px;padding-top:24px}
 }
 @media(max-height:680px) { .goalBlock .split > .goalHead {position:static} }
-.still .goalPath img,.still .goalProof img,.still .goalPath .orb {transition:none;transform:none;scale:1.02}
+.still .goalPath img,.still .goalProof img,.still .goalPath .orb {transition:none;transform:none;scale:1}
