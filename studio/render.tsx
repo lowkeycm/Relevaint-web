@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import pages from './content.json';
+import pages from './pages.mjs';
 import {base} from './config';
 export type Route=keyof typeof pages;
 export function seo(path:Route):Metadata{

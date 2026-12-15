@@ -3,7 +3,7 @@ import {after} from 'next/server'
 import {enabledKinds,drain} from '@/studio/delivery.mjs'
 export const maxDuration=60
 import {preview,active,key,same,db,plan,tags} from '@/studio/inbox.mjs'
-import pages from '@/studio/content.json'
+import pages from '@/studio/pages.mjs'
 const id=z.string().uuid()
 const field=(min,max)=>z.string().trim().min(min).max(max).regex(/^[^\r\n\u0000-\u001f]+$/)
 const src={ref:z.enum(['','r7kf32','m4qp91']),source:z.enum(['email','search','direct','portfolio','website','social','paid','referral'])}

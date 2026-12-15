@@ -17,3 +17,56 @@ button:disabled{opacity:.55;cursor:wait}.launch .staging{display:none!important}
 #capabilities .actions{flex-wrap:wrap}
 @media(max-width:780px){.premiere{grid-template-columns:1fr;gap:36px}.premiere .actions{align-items:start;flex-wrap:wrap}.reel.short{width:min(90%,320px)}.premiere h2{font-size:clamp(2.7rem,10vw,4rem)}.foot{display:flex;flex-wrap:wrap}.foot span{margin-right:0}.foot a,.foot button{min-height:32px;display:flex;align-items:center}.policy{padding-top:115px}}
 
+
+/* Service comparisons follow the site's editorial split and mobile breakpoint. */
+.sales .split > div { min-width:0 }
+.sales .actions .line, .sales .actions p { margin:0 }
+.sales .actions { gap:16px 26px }
+.sales .split > div > p, .sales details p { margin-top:18px }
+.sales + #capabilities { padding-top:0 }
+.sales + #capabilities .wrap { border-top:1px solid #143c3e47; padding-top:var(--gap) }
+.sales .rowlist h3, .sales summary { overflow-wrap:anywhere }
+.sales .rowlist p { margin-top:12px }
+.sales .rowlist .line { margin-top:10px }
+.sales .rowlist > div+div { padding-top:38px; margin-top:38px }
+.sales .rowlist > div:has(.picks)+div { border-top:0; padding-top:8px }
+.sales .picks, .sales .guideLinks { border-top:1px solid #143c3e47; font-variant-numeric:tabular-nums }
+.sales .rowlist .picks { margin-top:20px }
+.sales .guideLinks a,.sales .pricePick {
+  display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center;
+  gap:15px; padding:18px 0; border-bottom:1px solid #143c3e47; font-size:var(--f);
+  line-height:1.25; font-weight:570; letter-spacing:-.02em
+}
+.sales .guideLinks a { grid-template-columns:minmax(0,1fr) auto; font-size:clamp(1.38rem,2.05vw,2.25rem); padding:23px 0; overflow-wrap:anywhere }
+.sales small { display:block; margin-top:6px; color:#405758; font-size:clamp(.91rem,1.1vw,1.05rem); letter-spacing:0; font-weight:430; line-height:1.43 }
+.sales .pricePick strong { font-size:clamp(1.33rem,2vw,2.25rem); color:#066967; letter-spacing:-.035em; font-weight:560 }
+.sales [aria-hidden="true"]:is(span) { font-size:1.23em; color:#087371; transition:transform .2s }
+.sales :is(.pricePick,.guideLinks a):hover { color:#00635f; background:#086e6e09 }
+.sales :is(.pricePick,.guideLinks a):hover span[aria-hidden] { transform:translate(2px,-2px) }
+.sales a:focus-visible,.sales summary:focus-visible { outline-color:#087371 }
+.ribbon.sales a:focus-visible { outline-color:#ffce85 }
+.rates { width:100%; font-size:var(--f); border-collapse:collapse; text-align:right; font-variant-numeric:tabular-nums }
+.rates + .rates { margin-top:36px }
+details .rates { margin-top:26px }
+.rates caption { text-align:left; font-size:clamp(1.46rem,2.15vw,2.4rem); letter-spacing:-.03em; font-weight:540; margin-bottom:14px; overflow-wrap:anywhere }
+.rates tr { border-bottom:1px solid #143c3e47 }
+.rates th { font-weight:500; padding:12px 0; text-align:left }
+.rates thead th { font-size:.92em; color:#405758 }
+.rates th + th { text-align:right }
+.rates td { padding:0 }
+.rates a { display:inline-block; color:#066967; font-weight:590; font-size:1.25em; padding:15px 0 15px 6px; text-decoration:underline; text-decoration-color:#0b717161; text-underline-offset:5px }
+.rates a:hover { color:#031c1c; text-decoration-color:currentColor }
+@media(min-width:781px) { .premiere.promoSample { grid-template-columns: .8fr 1.2fr } }
+@media(max-width:780px) {
+  .sales .split { gap:32px }
+  .sales .pricePick { gap:9px; font-size:1rem }
+  .sales .pricePick strong { font-size:1.24rem }
+  .sales .guideLinks a { font-size:1.42rem }
+  .rates { font-size:1rem }
+  .rates a { font-size:1.15em }
+}
+@media(max-width:400px) {
+  .sales .pricePick { grid-template-columns:minmax(0,1fr) auto; gap:7px }
+  .sales .pricePick strong { grid-column:1; grid-row:2 }
+  .sales .pricePick span[aria-hidden] { grid-column:2; grid-row:1 / span 2 }
+}

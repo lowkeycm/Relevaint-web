@@ -1,6 +1,10 @@
 'use strict';
 const form=$('#inquiry'),what=$('#what'),note=$('#note'),receipt=$('#receipt');
 let showStory=!!story;
+const offerList=JSON.parse($('#offers')?.textContent || '{}');
+const offerKey=params.get('offer');
+let offer=Object.hasOwn(offerList,offerKey) ? offerList[offerKey] : null;
+if(offer?.service!==service || story)offer=null;
 function selected(){
  if(!story)return;
  const info=JSON.parse($('#catalog').textContent)[Object.keys(examples).indexOf(story)];
@@ -11,13 +15,18 @@ function selected(){
  if(params.has('option'))detail=(params.get('film')==='six-words'&&story==='projects'?'Six Words · ':'')+item[0]+(story==='projects'?' · '+(warm<35?'Cool':warm>65?'Warm':'Neutral'):'')+' · $'+total.toLocaleString('en-US')+' · '+info.times[time]+' · '+['Waiting for a reply','Customer question',info.result[0],'Personal follow-up','Reply reviewed',info.result[0]][idx('outcome',6)];
 }
 selected();
-const contextText=()=>showStory?contextTitle():projects[project]||'';
+if(offer)detail=offer.title;
+const contextText=()=>showStory||offer?contextTitle():projects[project]||'';
 const contactContext=()=>{const c=contextText();$('#selection').hidden=!c;text('#picked',c)};
 contactContext();
-$('#clear').onclick=()=>{project='';showStory=false;omitExample=true;detail='';contactContext();what.focus()};
+$('#clear').onclick=()=>{project='';offer=null;showStory=false;omitExample=true;detail='';contactContext();what.focus()};
 what.value=service||'other';
-function setTopic(){service=what.value;text('#question',({attract:'Which customers are you trying to reach?',close:'Where do buyers drop off?',simplify:'What would you like to take off your team’s plate?',creative:'What should your audience see?',web:'What should the website help people do?',shop:'What do you sell online?',custom:'What would you like to build?',sales:'What happens after a new inquiry?',partner:'What needs attention each month?',care:'Which website would we look after?',system:'Which parts of the process need to work together?',operations:'Which task keeps coming back?'})[service]||'What would you like to improve?')}
-setTopic();what.onchange=setTopic;
+function setTopic(){service=what.value;text('#question',offer && ['hourly','review','workshop','consultation'].includes(offerKey)?'What would you like to work through together?':({attract:'Which customers are you trying to reach?',close:'Where do buyers drop off?',simplify:'What would you like to take off your team’s plate?',creative:'What should your audience see?',web:'What should the website help people do?',shop:'What do you sell online?',custom:'What would you like to build?',sales:'What happens after a new inquiry?',partner:'What needs attention each month?',care:'Which website would we look after?',system:'Which parts of the process need to work together?',operations:'Which task keeps coming back?'})[service]||'What would you like to improve?')}
+setTopic();
+what.onchange=()=>{
+ if(offer&&what.value!==offer.service){offer=null;detail='';contactContext()}
+ setTopic()
+};
 const firstName=$('#name');
 $('#inquiry').querySelector('button[type="submit"]').disabled=false;
 for(const e of [firstName,note])e.oninput=()=>e.setCustomValidity(e.value&&!e.value.trim()?'Please enter a few words.':'');

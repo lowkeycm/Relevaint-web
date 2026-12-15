@@ -1,0 +1,67 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {runInNewContext} from 'node:vm'
+import pages from '../studio/pages.mjs'
+const html = path => pages['services/'+path].html
+const pickJSON = pages.contact.html.match(/id="offers">([^<]+)<\/script>/)[1]
+const offers = JSON.parse(pickJSON)
+test('Every public package opens the matching form topic and is reachable from Services',()=>{
+  const seen=new Set()
+  for (const {html:markup} of Object.values(pages)) {
+    for (const [,service,id] of markup.matchAll(/href="\/contact\?service=(\w+)&amp;offer=([\w-]+)"/g)){
+      assert.equal(offers[id]?.service,service,id)
+      assert.ok(offers[id].title.length < 240)
+      seen.add(id)
+    }
+  }
+  assert.deepEqual([...seen].sort(),Object.keys(offers).sort())
+  for(const slug of ['websites','creative','animated-promo-explainer','cinematic-commercials','monthly-content','consulting']){
+    assert.ok(pages.services.html.includes('href="/services/'+slug+'"'),slug)
+    assert.match(html(slug),/id="pricing"/)
+  }
+})
+test('Website commitments, one-time builds and optional care match the menu',()=>{
+  const web=html('websites')
+  for(const rate of ['$1,995','$3,995','$7,500','$149/month','$2,887','$4,588','$10,688','12-month commitment']){
+    assert.ok(web.includes(rate),rate)
+  }
+  for(const [id,rate] of [['presence','$499 setup + $199/mo'],['visibility','$1,000 setup + $299/mo'],['intake','$3,500 setup + $599/mo']]){
+    assert.ok(offers[id+'-managed'].title.includes(rate+' for 12 months'))
+  }
+})
+test('Copy and selected amounts agree for singles, sets, cast discounts and monthly minimums',()=>{
+  for (const [id,n,one,pack,castOne,castPack] of [
+    ['promo-30',6,'$250','$1,000'],['promo-60',6,'$450','$1,750'],
+    ['film-30',6,'$650','$2,250','$585','$2,025'],['film-60',6,'$1,000','$3,500','$900','$3,150'],
+    ['episode-90',4,'$1,800','$4,000','$1,620','$3,600']
+  ]){
+    for(const [key,amount] of [['1',one],[String(n),pack],['1-cast',castOne],[n+'-cast',castPack]]){
+      if(amount)assert.ok(offers[id+'-'+key].title.endsWith(' · '+amount))
+      else assert.equal(offers[id+'-'+key],undefined)
+    }
+  }
+  for (const rate of ['$1,750/mo','$1,575/mo','$5,250','$4,725','Three-month minimum'])assert.ok(html('monthly-content').includes(rate))
+})
+test('The inquiry carries the selected offer, ignores invalid ids and clears a stale selection',async()=>{
+  const source=readFileSync('public/contact.js','utf8')
+  async function render(id,service,action){
+    const nodes = {}
+    const $=k=>k==='#demoOut'?null:nodes[k]??={value:'',textContent:'',focus(){},scrollIntoView(){},querySelector(){return {}}}
+    $('#offers').textContent=pickJSON
+    let sent
+    const context={$,text:(k,v)=>{$(k).textContent=v},service,params:new URLSearchParams({offer:id}),story:'',project:'',projects:{},topics:{},detail:'',omitExample:false,sourceTag:'',ref:'',
+      contextTitle:()=>context.detail,crypto:{randomUUID:()=> 'local'},AbortSignal,
+      fetch:async(_,req)=>{sent=JSON.parse(req.body);return {ok:true,json:async()=>({test:true})}}}
+    runInNewContext(source,context)
+    if(action==='clear')$('#clear').onclick()
+    if(action==='change'){$('#what').value='other';$('#what').onchange()}
+    await $('#inquiry').onsubmit({preventDefault(){}})
+    assert.equal($('#selection').hidden,!sent.brief.context)
+    return sent.brief.context
+  }
+  for (const [key,{service,title}] of Object.entries(offers))assert.equal(await render(key,service),title)
+  for (const key of ['__proto__','toString','unknown'])assert.equal(await render(key,'web'),'')
+  assert.equal(await render('monthly','web'),'')
+  for(const action of ['clear','change'])assert.equal(await render('monthly','creative',action),'')
+})
