@@ -81,7 +81,7 @@ export function priceGuide({inquiry,link,book}){
   const shortcuts=[
     ['websites','Websites'],['video','Video production'],['monthly','Monthly video'],['consulting','Consulting &amp; automation']
   ].map(([id,name])=>link('#'+id,name,'priceJump')).join('')
-  return `<div class="guideTop"><div class="wrap">
+  return `<div class="guideTop" data-sc-act="flow"><div class="wrap">
       <h1>Service <em>pricing</em></h1>
       <p>Choose a service to compare options. Select a price to ask about it. All prices are in US dollars.</p>
       <div class="priceShortcuts">${shortcuts}</div>

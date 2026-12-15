@@ -1,0 +1,208 @@
+/* Use the existing ScrollCraft flow progress. Zero is the composed, still layout.
+   Only children move, so section measurements and anchor destinations stay stable. */
+:root {
+  --enter:0; --pass:0; --depart:0;
+  --fold:clamp(32px,4.4vw,80px);
+  --lip:clamp(26px,3.2vw,58px);
+  --glint:linear-gradient(112deg,#57858759,#c9fffa7d 18%,#6ecdc83b 38%,#234a4f22 74%,#c5fdf668);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .sc-ready:not(.still) [data-sc-act="flow"] {
+    --enter:clamp(0,(.44 - var(--sc-p,.44))*2.55,1);
+    --pass:clamp(-1,(var(--sc-p,.5) - .5)*2,1);
+    --depart:clamp(0,(var(--sc-p,.5) - .52)*2.1,1);
+  }
+}
+
+/* The storefront recedes while the glass edge and the three services move forward. */
+.home .front {padding-bottom:var(--fold)}
+.home .front .street {translate:0 calc(var(--depart)*18%);scale:calc(1 + var(--depart)*.08)}
+.home .front .pane {translate:calc(var(--depart)*-380%) 0}
+.home .front .heroCopy>div {translate:0 calc(var(--depart)*8%)}
+.home .pressure {
+  margin-top:calc(-1 * var(--fold));overflow:visible;
+  padding-bottom:calc(var(--gap) + var(--fold));border-radius:var(--lip) var(--lip) 0 0;
+  background:linear-gradient(166deg,#132428e8,#091215 34%,#060b0d 75%);
+  box-shadow:inset 0 1px #dfffff52,0 -24px 54px -20px #000a;
+}
+.home .pressure:before,.editorial .leadPic:before,.goalIntro:before,.guideTop:before {
+  content:"";position:absolute;pointer-events:none;
+}
+.home .pressure:before {
+  z-index:-1;inset:-15px 3.8% 20px;border-radius:var(--lip) var(--lip) 0 0;
+  background:linear-gradient(#243f446e,transparent 32%),var(--glint);
+  clip-path:inset(0 0 calc(100% - 15px) 0);border-top:1px solid #d8ffff59;
+}
+.home .paths .path,.doors .door {transform-origin:50% 100%}
+.home .paths .path {translate:0 calc(var(--enter)*var(--rise,44px))}
+.home .path div {box-shadow:0 24px 35px -21px #000d;outline:1px solid #d7ffff28;outline-offset:-1px}
+.home .path:nth-child(2),.filmStrip article:nth-child(2) {--rise:95px}
+.home .path:nth-child(3),.filmStrip article:nth-child(3) {--rise:145px}
+.home .path img,.goalPath img,.filmStill img,.goalProof img {scale:1.16;transform:translateY(calc(var(--pass)*-5.8%))}
+.home .path:hover img,.goalPath:hover img {scale:1.22}
+
+/* The film sits across the section boundary. Preserve its real playback controls. */
+.cinema:has(.reel.short) {overflow:visible;background:none;border:0}
+.cinema:has(.reel.short):before {
+  inset:var(--fold) 0 0;transform:none;
+  background:linear-gradient(119deg,transparent 49%,#97ebe912 49.1%,transparent 61%),
+    radial-gradient(ellipse at 74% 78%,#175158,transparent 55%),linear-gradient(160deg,#071215,#0c2528);
+  box-shadow:inset 0 1px #d5ffff30,inset 0 -1px #d5ffff21;
+}
+.home .cinema {margin-top:calc(-1 * var(--fold))}
+.cinema:has(.reel.short) .premiere {padding-top:0}
+.cinema:has(.reel.short) .premiere>div:first-child {padding-top:var(--fold)}
+.reel.short {
+  transform-origin:50% 64%;translate:0 calc(var(--enter)*-34px);
+  transform:perspective(1650px) rotateY(calc(var(--enter)*-22deg)) rotateZ(calc(var(--enter)*4deg));
+  box-shadow:0 0 0 1px #c5fbf887,3px 5px 0 #213135,10px 27px 49px #0009;
+}
+.reel.short:has(video:playing),.reel.short:focus-within {transform:none;translate:none}
+.doors .door:first-child {--fan:1}
+.doors .door:nth-child(2) {--fan:0}
+.doors .door:last-child {--fan:-1}
+.doors .door {
+  translate:calc(var(--fan)*var(--enter)*24%) calc(var(--enter)*52px);
+  rotate:calc(var(--fan)*var(--enter)*-8deg);box-shadow:0 32px 45px -30px #000e;
+}
+.doors .door:nth-child(2) {z-index:1;translate:0 calc(var(--enter)*-12px)}
+.doors .door:focus-visible {z-index:2}
+.doors .door img {scale:1.16;transform:translateY(calc(var(--pass)*-6%))}
+.projectGrid .project:nth-child(even) {translate:0 calc(var(--pass)*-4% + 4%)}
+.projectGrid .art {box-shadow:0 26px 50px -25px #000c}
+.project .caseChip {translate:0 calc(var(--pass)*-10px)}
+.caseWide .rise {scale:1.14;transform:translateY(calc(var(--pass)*-5%))}
+.caseBody>div:first-child .minorArt,.bio .portrait {translate:0 calc(var(--pass)*-5%)}
+.bio .portrait>div {box-shadow:0 15px 30px -10px #020709a8}
+.closing {box-shadow:0 -18px 48px -32px #000c;border-top:1px solid var(--edge)}
+.closing .signature {translate:calc(var(--enter)*18%) 0;rotate:calc(var(--enter)*5deg)}
+
+/* The three goals sit across the dark-to-paper transition. Each next chapter
+   covers the preceding edge without pinning links under a later section. */
+.goalIntro,.guideTop {position:relative;isolation:isolate}
+.goalIntro {padding-bottom:0;z-index:1}
+.goalIntro:before {
+  inset:auto 0 -2px;z-index:-1;height:clamp(92px,8vw,148px);background:#edf3f1;
+  border-radius:var(--lip) var(--lip) 0 0;transform-origin:bottom;
+  transform:scaleY(calc(1 + var(--depart)*.65));
+}
+.goalPath {box-shadow:0 38px 44px -28px #07292abb}
+.goalPath:first-child {translate:0 calc(-.52 * var(--fold) * var(--depart))}
+.goalPath:nth-child(2) {translate:0 calc(var(--fold)*.34 - var(--depart)*1.24*var(--fold))}
+.goalPath:last-child {translate:0 calc(var(--fold)*var(--depart)*.26)}
+.goalPath strong {font-size:clamp(1.8rem,2.65vw,3.2rem);letter-spacing:-.027em}
+.goalBlock {position:relative;padding-bottom:calc(var(--gap) + var(--lip))}
+#close.goalBlock,#simplify.goalBlock {
+  margin-top:calc(-1 * var(--lip));border-radius:var(--lip) var(--lip) 0 0;
+  box-shadow:0 -26px 55px -23px #051e2255;
+}
+.goalBlock .goalProof>span:first-child {box-shadow:0 24px 35px -20px #061a2180}
+.goalBlock .goalProof img {transform:translateY(calc(var(--pass)*-6%))}
+.goalBody article+article {translate:0 calc(var(--enter)*40px)}
+
+/* A lit edge, a second arch and the photograph move at separate depths. */
+.editorial {position:relative;isolation:isolate;overflow:clip}
+.editorial .leadPic {
+  --arch:52% 52% 4% 4% / 30% 30% 4% 4%;
+  overflow:visible;border-radius:var(--arch);
+  translate:0 calc(var(--depart)*-10%);box-shadow:0 29px 48px -15px #020c1099;
+}
+.editorial .leadPic:before,.editorial .leadPic:after {
+  position:absolute;content:"";inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  transform-origin:bottom left;box-shadow:inset 0 1px 0 #dfffff73,inset -1px 0 #daffff2b;
+}
+.editorial .leadPic:before {
+  transform:translate(4%,-3.4%) rotate(calc(2.4deg + var(--depart)*3.8deg));
+  background:linear-gradient(130deg,#81cbcabb,#1242489c 49%,#32636966 80%),var(--glint);
+}
+.editorial .leadPic:after {
+  z-index:-2;transform:translate(8%,-6.5%) rotate(calc(5deg + var(--depart)*7deg));
+  background:linear-gradient(127deg,#65b5ba38,#0b2a3299 70%),var(--glint);
+}
+.editorial .leadPic .rise {
+  display:block;position:relative;border-radius:inherit;scale:1;
+  transform:perspective(2000px) rotateY(calc(var(--depart)*-7deg));
+  box-shadow:0 18px 38px -18px #0008;outline:1px solid #e2ffff42;outline-offset:-1px;
+}
+.editorial:has(+.paper) {padding-bottom:0;overflow-x:clip;overflow-y:visible}
+.editorial:has(+.paper):after {
+  content:"";position:absolute;bottom:-2px;left:0;right:0;z-index:-1;
+  height:calc(1.22 * var(--fold) + 1px);transform-origin:bottom;
+  transform:scaleY(calc(.74 + var(--depart)*1.12));background:#edf3f1;
+  border-radius:var(--lip) var(--lip) 0 0;
+}
+.editorial:has(+.paper) .wrap>div:first-child {align-self:center;padding-bottom:calc(2.4 * var(--fold))}
+.editorial:has(+.paper) .wrap {align-items:end}
+.editorial:has(+.paper) .leadPic {align-self:end;width:100%}
+.issue .leadPic {overflow:hidden;translate:0 calc(var(--pass)*-6%);box-shadow:0 30px 52px -20px #000b}
+.issue .rise {scale:1.14;transform:translateY(calc(var(--pass)*-5%))}
+
+/* Guide details advance with the story. Keep quotes, tables and forms stationary. */
+.pathSteps li:not(:last-child):before {transform-origin:left;transform:scaleX(calc(1 - var(--reveal,0)))}
+.pathSteps li:not(:last-child):after {right:4px;opacity:calc(.56 - var(--reveal,0))}
+.pathSteps li:first-child {--reveal:clamp(0,var(--enter)*2 - .45,1)}
+.pathSteps li:nth-child(2) {--reveal:clamp(0,var(--enter)*2.25,1)}
+.stepIcon {translate:0 calc(var(--reveal,0)*14px);scale:calc(1 - var(--reveal,0)*.16)}
+.guideBlock.ribbon,.paper.proof {position:relative;border-radius:var(--lip) var(--lip) 0 0;box-shadow:0 -22px 44px -29px #081c2666}
+.guideBlock.ribbon {background:linear-gradient(121deg,transparent 68%,#558a8e0d 68.1%,transparent 88%),radial-gradient(ellipse at 92% 83%,#11363c,transparent 65%),#0b191d}
+.guideBlock.paper:has(+.guideBlock.ribbon) {padding-bottom:calc(var(--gap) + var(--lip))}
+.guideBlock.paper+.guideBlock.ribbon {margin-top:calc(-1 * var(--lip))}
+.casePair :is(.exchange,.jobSheet),.caseScreen {
+  translate:0 calc(var(--pass)*-7%);
+  transform:perspective(1500px) rotateY(calc(var(--enter)*-12deg)) rotateX(calc(var(--enter)*8deg));
+  box-shadow:0 1px #b9dbd8,0 10px 0 -3px #d0e1de,0 11px 0 -3px #b0cbca,0 22px 0 -8px #e3ecea,0 35px 47px -24px #0a353c73;
+}
+.casePair .exchange blockquote+blockquote {translate:calc(var(--enter)*9%) 0}
+.filmStrip article {translate:0 calc(var(--enter)*var(--rise,36px))}
+.filmStrip .filmStill {box-shadow:0 24px 39px -22px #07282c88}
+.guideTop {padding-bottom:calc(var(--fold) + 3vw)}
+.guideTop:before {
+  right:3%;bottom:0;left:3%;height:var(--fold);z-index:-1;
+  border-radius:var(--lip) var(--lip) 0 0;background:var(--glint);border-top:1px solid #ceffff88;
+  transform:translateY(calc(20% - var(--depart)*16%));
+}
+.pricePage #websites {position:relative;margin-top:calc(-.48 * var(--fold));border-radius:var(--lip) var(--lip) 0 0;box-shadow:0 -18px 34px -26px #001215}
+.scope {box-shadow:0 8px 0 -4px #d6e1de,0 21px 35px -16px #03353424}
+
+@media(max-width:960px) {
+  .goalPath strong {font-size:1.76rem}
+  .goalBlock .goalHead {position:static}
+  .home .paths .path,.filmStrip article {--rise:34px}
+}
+@media(max-width:740px) {
+  :root {--fold:32px;--lip:24px}
+  .home .pressure {padding-top:42px}
+  .home .pressure:before {inset:-9px 5% 0;clip-path:inset(0 0 calc(100% - 9px) 0)}
+  .home .front .street {translate:0 calc(var(--depart)*10%)}
+  .home .front .heroCopy>div,.home .paths .path,.filmStrip article {translate:none}
+  .cinema:has(.reel.short) .premiere {padding-block:42px}
+  .cinema:has(.reel.short) .premiere>div:first-child {padding:0}
+  .cinema:has(.reel.short):before {inset:0}
+  .reel.short {translate:none;transform:perspective(1300px) rotateY(calc(var(--enter)*-14deg))}
+  .doors .door,.doors .door:nth-child(2) {translate:none;rotate:none}
+  /* Each stacked image crosses the screen at a different point in its section. */
+  :is(.paths,.doors,.filmStrip)>:first-child {--offset:.52}
+  :is(.paths,.doors,.filmStrip)>:last-child {--offset:-.68}
+  .home .path img,.doors .door img,.filmStill img {
+    --drift:clamp(-1,var(--pass)*1.95 + var(--offset,0),1);
+    transform:translateY(calc(var(--drift)*-6%));
+  }
+  .projectGrid .project:nth-child(even) {translate:none}
+  .bio .portrait {translate:0 calc(var(--pass)*-3%)}
+  .goalIntro {padding-bottom:0}
+  .goalPath strong {font-size:clamp(1.46rem,5.9vw,2rem)}
+  .goalPath:first-child,.goalPath:nth-child(2),.goalPath:last-child {translate:none}
+  .goalIntro:before {height:76px}
+  .goalBlock {padding-bottom:70px}
+  .editorial .leadPic {--arch:52% 52% 5% 5% / 30% 30% 5% 5%;width:95%;margin:12px 4% 0 1%}
+  .editorial:has(+.paper) .wrap>div:first-child {padding-bottom:0}
+  .editorial:has(+.paper) .leadPic {width:95%;align-self:start}
+  .editorial .leadPic:after {transform:translate(5%,-6%) rotate(calc(3deg + var(--depart)*4deg))}
+  .editorial .leadPic:before {transform:translate(2.5%,-3%) rotate(calc(1.5deg + var(--depart)*2deg))}
+  .guideBlock.paper:has(+.guideBlock.ribbon) {padding-bottom:74px}
+  .pathSteps li:not(:last-child):before {transform:scaleY(calc(1 - var(--reveal,0)));transform-origin:top}
+  .casePair :is(.exchange,.jobSheet),.caseScreen {translate:0 calc(var(--pass)*-3%);transform:none}
+  .guideTop {padding-bottom:60px}
+}
+.still :is(.goalProof img,.filmStill img,.home .path img,.doors .door img,.issue .rise,.caseWide .rise) {scale:1;transform:none}
+.still .cinema:before {transform:none}

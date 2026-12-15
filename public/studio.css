@@ -34,7 +34,8 @@ button:disabled{opacity:.55;cursor:wait}.launch .staging{display:none!important}
   line-height:1.25; font-weight:570; letter-spacing:-.02em
 }
 .sales small { display:block; margin-top:6px; color:#405758; font-size:clamp(.91rem,1.1vw,1.05rem); letter-spacing:0; font-weight:430; line-height:1.43 }
-.sales .pricePick strong { font-size:clamp(1.33rem,2vw,2.25rem); color:#066967; letter-spacing:-.035em; font-weight:560 }
+.pricePick span[aria-hidden],.goalProof span[aria-hidden] {font-family:"Segoe UI Symbol","Apple Symbols","DejaVu Sans","Noto Sans Symbols 2",sans-serif}
+.sales .pricePick strong { font-size:clamp(1.33rem,2vw,2.25rem); color:#066967; letter-spacing:-.035em; font-weight:600 }
 .sales [aria-hidden="true"]:is(span) { font-size:1.23em; color:#087371; transition:transform .2s }
 .sales .pricePick:hover { color:#00635f; background:#086e6e09 }
 .sales .pricePick:hover span[aria-hidden] { transform:translate(2px,-2px) }
@@ -97,7 +98,7 @@ details .rates { margin-top:26px }
 .goalPath:before {content:"";z-index:-1;background:linear-gradient(180deg,#0315190c 18%,#03111338 42%,#020a0ce8 81%,#010a0bfa)}
 .goalPath:after {content:"";box-shadow:inset 0 0 0 1px #d0ffff31;border-radius:inherit}
 .goalPath .orb {position:absolute;right:20px;top:20px;background:#041b20a6;height:42px;width:42px}
-.goalPath strong {display:block;font-size:clamp(1.74rem,2.38vw,2.9rem);font-weight:510;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+.goalPath strong {font-family:var(--heading);display:block;font-size:clamp(1.74rem,2.38vw,2.9rem);font-weight:510;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
 .goalPath strong+span {display:block;margin-top:12px;color:#daebea;line-height:1.42;font-size:clamp(1rem,1.13vw,1.25rem);min-height:2.84em;max-width:26em;text-wrap:pretty}
 .goalPath:is(:hover,:focus-visible) .orb {background:var(--aqua);color:var(--ink);transform:translateY(3px)}
 .goalPath:is(:hover,:focus-visible) img,.goalProof:is(:hover,:focus-visible) img {scale:1.12}
@@ -215,7 +216,7 @@ details .rates { margin-top:26px }
 .guideBlock {--rule:#153b3836;--accent:#066863;--soft:#0d655f0d;--tone:#334e50;padding-block:clamp(62px,6.9vw,132px)}
 .guideBlock.ribbon {--rule:#b9eef13b;--accent:var(--aqua);--tone:#d3e2e2;--soft:#8dffff0c}
 .guideBlock .k {color:var(--accent);font-weight:600;line-height:1.35;font-size:clamp(.92rem,1.11vw,1.18rem)}
-.guideBlock h2 {font-size:clamp(2.6rem,4.15vw,5.15rem);line-height:1.04;max-width:20ch}
+.guideBlock h2 {font-size:clamp(2.5rem,4.5vw,5.8rem);line-height:1.04;max-width:20ch}
 .guideBlock h3 {font-size:clamp(1.5rem,2.04vw,2.48rem);line-height:1.12}
 .guideBlock p {margin-top:13px;max-width:40em;line-height:1.5;color:var(--tone)}
 .guideBlock .guideTitle+p {margin-top:22px}
@@ -258,7 +259,7 @@ details .rates { margin-top:26px }
 .pinQuote {left:12%;top:calc(83% + .75em)}
 .stepList {margin:0}
 .stepList li {display:flex;align-items:flex-start;gap:clamp(18px,2.1vw,42px);padding:25px 0;border-bottom:1px solid var(--rule)}
-.stepList li>span {font:italic clamp(2rem,3.25vw,4rem)/.9 Instrument,Georgia,serif;color:var(--accent)}
+.stepList li>span {font:500 clamp(2rem,3.25vw,4rem)/.95 var(--heading);color:var(--accent)}
 .stepList h3 {font-size:clamp(1.48rem,1.87vw,2.34rem)}
 .fitIntro,.fitEnd {display:flex;align-items:end;justify-content:space-between;gap:22px}
 .fitIntro p {max-width:25em}
@@ -322,7 +323,7 @@ details .rates { margin-top:26px }
 }
 @media(max-width:740px) {
  .guideBlock {padding-block:48px}
- .guideBlock h2 {font-size:clamp(2.16rem,8.8vw,3.3rem)}
+ .guideBlock h2 {font-size:min(9.4vw,3.2rem)}
  .guideBlock h3 {font-size:clamp(1.45rem,5.7vw,2rem)}
  .pathSteps,.filmStrip,.planFit {grid-template-columns:1fr;gap:22px;margin-top:28px}
  .pathSteps li {padding-left:64px}
@@ -355,16 +356,11 @@ details .rates { margin-top:26px }
 }
 @media(prefers-reduced-motion:reduce){.guideLink:hover svg,.planFit a:hover svg{scale:1;transform:none}}
 
-/* Keep each business outcome on one line against the shaded edge of the storefront. */
-.front .heroCopy h1 {font-size:clamp(3rem,4.78vw,5.1rem);line-height:1.04}
-.front .heroCopy h1 em {width:auto;white-space:nowrap;font-size:1.04em}
+/* Keep supporting copy on the shaded side of the storefront. */
 .front .heroCopy p {max-width:min(31em,47vw)}
 @media(max-width:960px) {
- .front .heroCopy h1 {font-size:5.25vw}
  .front .heroCopy p {max-width:53vw}
 }
 @media(max-width:740px) {
- .front .heroCopy h1 {font-size:clamp(1.79rem,8.1vw,3.62rem)}
- .front .heroCopy h1 em {margin-top:0}
  .front .heroCopy p {max-width:30em}
 }
