@@ -84,7 +84,7 @@ function formats(urls){
 function goals(){
  const entries=[
   ['ad','Attract new customers','Social ads','A crane lifting a chocolate chip catches your eye. The final shot shows you how to order.','Watch the Traci’s Cookies ad'],
-  ['proof','Build the Value','Service pages','Drivers can’t see a clear ceramic coating. They can see how water beads up on the paint.','Watch the coating demo'],
+  ['proof','Build the Value','Service pages','Show your product or service in action. Let customers see how it solves their problem and what they gain by choosing you.','Watch an example'],
   ['follow','Help close a sale','Sales follow-up','A customer likes the quote. Can the crew install in time? See how answering that one question changes the conversation.','Watch Six Words']
  ]
  return `<section class="vp-goals paper" id="six-words" data-sc-act="flow">
