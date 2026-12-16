@@ -1,18 +1,21 @@
 // All listed fees, minimums and priced inquiry links are rendered here.
 const money = amount => '$' + amount.toLocaleString('en-US')
 export const sites = [
-  {id:'presence',name:'Online Presence',pages:5,buy:1995,setup:499,monthly:199,
-    goal:'Give referrals a reason to call.',
-    why:'Most people know your name. They want to check your work and reach you.',
-    benefit:'Your services, photos and reviews, with tap-to-call links and a form that sends requests to your inbox.'},
-  {id:'visibility',name:'Local Visibility',pages:10,buy:3995,setup:1000,monthly:299,
-    goal:'Reach people who don’t know your name.',
-    why:'Dedicated pages help local buyers find you. Tracking shows which pages bring inquiries.',
-    benefit:'Online Presence plus service and location pages, Google Search Console and Analytics. Get requests by email or in one compatible customer management system (CRM).'},
-  {id:'intake',name:'Project Intake',pages:20,buy:7500,setup:3500,monthly:599,
+  {id:'presence',name:'Starter Website',pages:5,buy:1995,setup:499,monthly:199,
+    audience:'For businesses that rely on referrals.',
+    goal:'Turn referrals into calls.',
+    features:['Mobile-friendly design, photos and reviews','Tap-to-call buttons and a contact form'],
+    benefit:'Show your services, photos and reviews. Visitors can call from their phones or send an inquiry to your inbox.'},
+  {id:'visibility',name:'Local Search Website',pages:10,buy:3995,setup:1000,monthly:299,
+    audience:'For local businesses that want more calls from Google.',
+    goal:'Help nearby customers find you.',
+    features:['Pages for your services and locations','Track which pages bring in leads','Send leads to one compatible CRM'],
+    benefit:'Everything in the Starter Website, plus service and location pages, Google Search Console and Analytics. Receive leads by email or in one compatible CRM.'},
+  {id:'intake',name:'Quote Request Website',pages:20,buy:7500,setup:3500,monthly:599,
+    audience:'For teams that price each job individually.',
     goal:'Get the details you need to quote.',
-    why:'Customers share job details, timing and budget before your first call.',
-    benefit:'Local Visibility plus a guided form for job details, timing and budget. Requests go to the right person based on service or area.'}
+    features:['Collect job details, timing and budget','Route leads by service or area'],
+    benefit:'Everything in the Local Search Website, plus a guided quote request form. Job details, timing and budget go to the right person by service or area.'}
 ]
 const priceLink = (url, label, price, note, accessible) =>
   `<a class="pricePick" href="${url}" aria-label="Ask about ${accessible}">
@@ -94,9 +97,9 @@ export function priceGuide({inquiry,link,book}){
       <div id="care" class="aftercare">
         <div><h3>After a one-time build</h3><p>You can arrange hosting and updates yourself or add care for <strong>$149/month</strong>. Care includes hosting, monthly form testing and up to 30 minutes of text or photo edits each month.</p>
         ${link(inquiry('website-care','care','Website care · $149/month'),'Ask about website care')}</div>
-        <div><h3>With a managed plan</h3><p>The same website care is included in your monthly payment. Local Visibility and Project Intake add monthly traffic and inquiry reports. Project Intake also includes one page or form improvement each month.</p></div>
+        <div><h3>With a managed plan</h3><p>The same website care is included in your monthly payment. The Local Search and Quote Request websites include monthly traffic and inquiry reports. The Quote Request Website also includes one page or form improvement each month.</p></div>
       </div>
-      <p class="guideNote">An intake form collects information for your quote. Instant estimates, booking systems and online stores require a separate quote.</p>
+      <p class="guideNote">The quote request form collects the details you need to price the job. Instant estimates, booking systems and online stores require a separate quote.</p>
       ${link('/contact?service=web','Ask about a new or existing website')}
     </div></section>
     <section class="paper sales priceGroup" id="video"><div class="wrap">

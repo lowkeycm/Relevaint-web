@@ -27,8 +27,9 @@ function inquiry(id, service, title) {
 const strip = (label, title, body, links, id='example') => `<section class="ribbon sales" id="${id}" data-sc-act="flow"><div class="wrap split">
   <div><span class="k teal">${label}</span><h2>${title}</h2></div>
   <div><p>${body}</p>${actions(...links)}</div></div></section>`
-const ending = (title,copy,href,label) => `<section class="closing" data-sc-act="flow"><div class="wrap"><div>
-  <img class="signature" src="/media/mark.webp" alt="" loading="lazy">
+const signature = '<img class="signature" src="/media/mark.webp" alt="" loading="lazy">'
+const ending = (title,copy,href,label,scene=false) => `<section class="closing${scene?' glassScene':''}" data-sc-act="flow"><div class="wrap"><div>
+  ${scene?`<span class="glassMark" aria-hidden="true">${signature}</span>`:signature}
   <h2>${title}</h2><p>${copy}</p>${actions(link(href,label,'btn'),book)}
 </div></div></section>`
 function page({title,description,service='creative',label,headline,opening,image,alt='',primary,target,secondary,body}) {
@@ -52,13 +53,13 @@ const cost=(section,label)=>`<a class="line" id="pricing" href="/pricing#${secti
 
 const websites = page({
   service:'web',label:'Website design and development',title:'Website design for small businesses',
-  description:'See how a website can help local customers find you, compare your work and request an estimate. Compare three website options for your business.',
+  description:'See how a website can help local customers find you, compare your work and request an estimate. Compare three website packages for your business.',
   headline:'Your site looks great. <em>Where are the calls?</em>',image:'painting-billboard.webp',
   alt:'A beautifully lit billboard advertising exterior painting in an empty desert.',
   opening:'A website nobody visits is a billboard in the desert. Getting found is the first step. Once people arrive, they need a reason to choose you and an easy way to reach you.',
-  primary:'Compare websites',target:'#lead-capture',secondary:cost('websites','See website pricing'),
+  primary:'Compare packages',target:'#options',secondary:cost('websites','See website pricing'),
   body:websiteGuide(sites)+
-    ending('Already have <em>a website?</em>','Share the link and the kind of work you’d like more of. A few changes may be enough. For a first site, tell us how customers find you today.','/contact?service=web','Talk about my website')
+    ending('Already have <em>a website?</em>','Let’s talk about your goals and how to improve your site.','/contact?service=web','Send a message',true)
 })
 
 const heroFilm = `<section class="cinema" id="one-car" data-sc-act="flow"><div class="wrap premiere promoSample">

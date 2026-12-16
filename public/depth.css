@@ -206,3 +206,46 @@
 }
 .still :is(.goalProof img,.filmStill img,.home .path img,.doors .door img,.issue .rise,.caseWide .rise) {scale:1;transform:none}
 .still .cinema:before {transform:none}
+
+/* Continue the mark's reflections all the way to the edges of the section.
+   The lower 16% of the same image supplies the floor without repeating the logo. */
+.glassScene {
+  --mark-size:min(43vw,742px);
+  --horizon:calc(50% + var(--mark-size)*.17);
+  background:radial-gradient(ellipse at 74% var(--horizon),#08333775,transparent 49%),
+    linear-gradient(115deg,#020506,#050e10 58%,#010304);
+}
+.glassScene:before {
+  content:"";position:absolute;z-index:-1;inset:calc(var(--horizon) - 4%) 0 0;
+  background:linear-gradient(90deg,#010c0fe6,#031114a3 38%,#03131676 63%,#030d0fa6),
+    url(/media/mark.webp) center bottom/100% 625% no-repeat;
+  mask-image:linear-gradient(transparent,#000 46%,#0009);
+  pointer-events:none;
+}
+.glassMark {
+  display:block;position:absolute;z-index:-1;width:var(--mark-size);aspect-ratio:3/2;top:50%;left:78%;
+  translate:-50% -50%;transform-origin:50% 80%;pointer-events:none;
+  transform:translateY(calc(var(--enter)*8%)) scale(calc(1 - var(--enter)*.13));
+  mix-blend-mode:screen;
+  mask-image:linear-gradient(90deg,transparent,#000 18% 82%,transparent),linear-gradient(#000 81%,transparent);
+  mask-composite:intersect;
+}
+.glassMark .signature {position:static;width:100%;height:100%;margin:0;max-height:none;rotate:none;translate:none;transform:none}
+@media(prefers-reduced-motion:no-preference){
+  .sc-ready:not(.still) .glassMark:after {
+    content:"";position:absolute;inset:0;background:url(/media/mark.webp) center/contain no-repeat;
+    mix-blend-mode:screen;filter:brightness(1.65);
+    mask-image:linear-gradient(112deg,transparent 41%,#0003 46%,#000 50%,#0002 54%,transparent 60%);
+    mask-size:350% 100%;animation:glassLight 7.5s ease-in-out infinite;
+  }
+}
+@keyframes glassLight {
+  0%,12% {mask-position:100% 50%}
+  65%,100% {mask-position:0 50%}
+}
+@media(max-width:740px) {
+  .glassScene {--mark-size:min(98vw,460px);--horizon:calc(20px + var(--mark-size)*.51);
+    background:radial-gradient(ellipse at 50% var(--horizon),#05292d,transparent 49%),#020608}
+  .glassScene:before {height:calc(var(--mark-size)*.25);mask-image:linear-gradient(transparent,#000 40%,transparent)}
+  .glassMark {position:relative;left:50%;top:auto;translate:-50% 0;margin-bottom:18px}
+}

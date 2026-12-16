@@ -117,10 +117,13 @@ test('The main site connects a business problem to a service, a scope and the ri
   assert.ok(web.split('id="options"')[1].includes('href="/pricing#websites"'))
   assert.ok(prices.includes('href="/services/websites#options"'))
   assert.ok(prices.includes('href="/contact?service=web"'))
-  for (const [id,label] of [['presence','Online Presence'],['visibility','Local Visibility'],['intake','Project Intake']]){
+  for (const [id,label] of [['presence','Starter Website'],['visibility','Local Search Website'],['intake','Quote Request Website']]){
     const scope=prices.split('<h3>'+label+'</h3>')[1].split('</article>')[0]
     assert.ok(web.includes(label))
-    for(const payment of ['build','managed'])assert.ok(scope.includes(`href="/contact?service=web&amp;offer=${id}-${payment}"`))
+    for(const payment of ['build','managed']){
+      assert.ok(scope.includes(`href="/contact?service=web&amp;offer=${id}-${payment}"`))
+      assert.ok(offers[id+'-'+payment].title.startsWith(label+' · '))
+    }
   }
 })
 
@@ -132,8 +135,30 @@ test('Each website recommendation leads to both purchase options for that plan',
     for(const choice of ['managed','build'])assert.ok(plan.includes(`offer=${id}-${choice}"`))
   }
   assert.ok(guide.includes('href="/work/total-detailing"'))
-  assert.ok(guide.includes('<th scope="col">What changes for you</th>'))
-  assert.equal(guide.match(/<th scope="row">/g).length,4)
+  assert.ok(guide.includes('href="#options"'))
+  const goals=guide.split('id="lead-capture"')[1].split('</table>')[0]
+  assert.ok(goals.includes('<th scope="col">Your goal</th>'))
+  for(const goal of ['Look professional','Explain what you offer','Get found on Google','Turn visits into leads','Follow up faster']){
+    assert.ok(goals.includes(`<th scope="row">${goal}</th>`))
+  }
+})
+
+test('Website packages show the right features on both screen layouts',()=>{
+  const guide=html('websites')
+  const desktop=guide.split('<table class="packageTable"')[1].split('</table>')[0]
+  const mobile=guide.split('class="packageList"')[1].split('</section>')[0]
+  const cards=mobile.split('<article>').slice(1)
+  assert.equal(cards.length,3)
+  for (const [i,id] of ['presence','visibility','intake'].entries()) {
+    assert.ok(cards[i].includes(`href="/pricing#${id}"`))
+    assert.ok(desktop.includes(`href="/pricing#${id}"`))
+  }
+  for(const [feature,first] of [['contact form',0],['services and locations',1],['compatible CRM',1],['timing and budget',2],['Route leads',2]]){
+    const row=desktop.split('<tr>').find(r=>r.includes(feature))
+    const marks=[...row.matchAll(/aria-label="(Included|Not included)"/g)].map(m=>m[1]==='Included')
+    assert.deepEqual(marks,[0,1,2].map(i=>i>=first),feature)
+    assert.ok(cards[first].includes(feature))
+  }
 })
 test('Sales inquiries retain their topic and the follow-up example links to the existing film',()=>{
   for(const slug of ['crm','follow-up'])assert.ok(html(slug).includes('/contact?service=sales&amp;offer=sales-setup'))

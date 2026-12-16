@@ -220,13 +220,13 @@ details .rates { margin-top:26px }
 .guideBlock h3 {font-size:clamp(1.5rem,2.04vw,2.48rem);line-height:1.12}
 .guideBlock p {margin-top:13px;max-width:40em;line-height:1.5;color:var(--tone)}
 .guideBlock .guideTitle+p {margin-top:22px}
-.guideLink,.fitPrice {display:inline-flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--accent);color:var(--accent);padding:10px 0;gap:16px;font-weight:585;line-height:1.35;max-width:100%}
+.guideLink {display:inline-flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--accent);color:var(--accent);padding:10px 0;gap:16px;font-weight:585;line-height:1.35;max-width:100%}
 .guideLink {margin-top:20px;font-size:clamp(1rem,1.12vw,1.22rem)}
-.guideLink svg,.fitPrice svg {transition:transform .24s}
-.guideLink:hover svg,.planFit a:hover svg {transform:translateX(4px)}
+.guideLink svg {transition:transform .24s}
+.guideLink:hover svg {transform:translateX(4px)}
 .guideJump {display:flex;justify-content:flex-end;margin-top:20px}
 .paper :is(.guideLink,.caseScreen):focus-visible {outline-color:#087371}
-.pathSteps,.filmStrip,.planFit,.calendarStrip {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,4vw,62px);gap:clamp(24px,3.5vw,70px)}
+.pathSteps,.filmStrip,.calendarStrip {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,4vw,62px);gap:clamp(24px,3.5vw,70px)}
 .pathSteps,.stepList {padding:0;list-style:none;margin-bottom:0}
 .pathSteps li {position:relative;isolation:isolate}
 .stepIcon {display:grid;width:clamp(50px,4.7vw,84px);aspect-ratio:1;place-items:center;border-radius:100%;background:#0c4040;color:var(--aqua);margin-bottom:25px;box-shadow:0 8px 22px #04272719}
@@ -243,9 +243,17 @@ details .rates { margin-top:26px }
 .decision tbody th {font-size:1.12em;font-weight:550;letter-spacing:-.016em}
 .decision td {color:var(--tone)}
 .decision tr>:nth-child(2) {color:var(--accent);font-weight:580;background:var(--soft)}
-.webCompare .decision th:first-child {width:23%}
-.webCompare .decision tr>:nth-child(2) {background:none;color:var(--tone);font-weight:420}
-.webCompare .decision tr>:nth-child(3) {color:var(--aqua);background:var(--soft);font-weight:550}
+.webCompare h2,.webFit h2 {max-width:none;text-wrap:balance}
+.webCompare .decision th:first-child {width:26%}
+.webCompare .decision th:nth-child(2) {width:30%}
+.webCompare .decision thead th {font-size:1em}
+.webCompare .decision tr>:last-child {padding-right:clamp(18px,1.65vw,33px)}
+.webCompare .decision tr>:nth-child(2) {background:none;color:#b9c9cc;font-weight:400}
+.webCompare .decision tr>:nth-child(3) {color:#efffff;background:var(--soft);font-weight:450}
+.webCompare .decision thead th:last-child {color:var(--aqua);border-radius:14px 14px 0 0;font-weight:600}
+.webCompare .decision thead th:first-child {color:inherit}
+.webCompare .decision tbody th {color:var(--aqua)}
+.webCompare .guideJump {margin-top:6px}
 .cellKey {display:none}
 .guideBlock p.scopeNote {max-width:72em;font-size:clamp(.98rem,1.12vw,1.2rem);margin-top:26px}
 .casePair {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%}
@@ -261,17 +269,43 @@ details .rates { margin-top:26px }
 .stepList li {display:flex;align-items:flex-start;gap:clamp(18px,2.1vw,42px);padding:25px 0;border-bottom:1px solid var(--rule)}
 .stepList li>span {font:500 clamp(2rem,3.25vw,4rem)/.95 var(--heading);color:var(--accent)}
 .stepList h3 {font-size:clamp(1.48rem,1.87vw,2.34rem)}
-.fitIntro,.fitEnd {display:flex;align-items:end;justify-content:space-between;gap:22px}
-.fitIntro p {max-width:25em}
-.planFit {gap:clamp(14px,1.65vw,32px)}
-.planFit a {border-top:1px solid var(--rule);padding:clamp(22px,2.15vw,44px) 0 10px;display:flex;flex-direction:column;align-items:start}
-.planFit a:hover {border-color:var(--accent)}
-.planFit a h3 {margin-top:16px}
-.planFit a p {margin-bottom:14px}
-.fitPrice {margin-top:auto;line-height:1.4}
-.fitEnd {border-top:1px solid var(--rule);margin-top:32px;padding-top:16px;align-items:center}
-.fitEnd p,.fitEnd .guideLink {margin:0}
-.fitEnd p {max-width:34em}
+/* Keep each package aligned with its benefits, including the link to its price. */
+.packageTable {width:100%;table-layout:fixed;border-spacing:0;text-align:center;margin-top:clamp(28px,3.2vw,52px);font-size:clamp(1rem,1.16vw,1.25rem)}
+.packageTable :is(th,td) {padding:12px 14px;font-weight:500;line-height:1.34}
+.packageTable th:first-child {width:34%;padding-left:0;text-align:left}
+.packageTable thead th {vertical-align:top;padding-block:22px}
+.packageTable thead th:first-child {vertical-align:bottom;color:var(--aqua)}
+.packageTable thead th+th {border-radius:14px 14px 0 0;background:linear-gradient(#85eee513,transparent);box-shadow:inset 0 1px #a4fff94a}
+.packageTable thead span {display:block;font:500 clamp(1.44rem,1.8vw,2.08rem)/1.1 var(--heading);letter-spacing:-.02em;text-wrap:balance}
+.packageTable thead p {font-weight:400;line-height:1.38;text-wrap:balance;margin:10px auto 0;font-size:clamp(.97rem,1.04vw,1.15rem)}
+.packageTable :is(tbody,tfoot) :is(th,td) {border-top:1px solid var(--rule)}
+.packageTable tbody td {background:#82f8f904}
+.packageTable tbody tr:hover>* {background:#97ffef0a}
+.packageTable tfoot th {font-weight:400;color:var(--tone)}
+.packageTable tfoot .guideLink {margin:0;font-size:1em;min-height:44px}
+.included,.excluded {display:grid;place-items:center;width:1.45em;height:1.45em;margin:auto}
+.included {color:var(--accent);background:#5de5de18;border-radius:50%}
+.included svg {stroke-width:2.6;width:1.04em;height:1.04em}
+.excluded {color:#99a9ab}
+.packageList {display:none}
+.packageHeading {display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.packageHeading .guideLink {margin-top:0;min-height:44px}
+@media(min-width:821px) and (max-width:1140px){
+  .packageTable :is(th,td) {padding-inline:9px}
+  .packageTable thead span {font-size:clamp(1.27rem,2.3vw,1.56rem);min-height:2.2em;max-width:13ch;margin:auto}
+  .packageTable th:first-child {width:31%}
+}
+@media(max-width:820px){
+  .packageTable {display:none}
+  .packageList {display:grid;gap:18px;margin-top:26px}
+  .packageList article {border-radius:var(--r);padding:22px;background:linear-gradient(129deg,#20424680,#08161950);border:1px solid var(--edge);box-shadow:inset 0 1px #9ef3ec25,0 18px 25px -22px #021114}
+  .packageList h3 {font-size:clamp(1.56rem,5.9vw,2.1rem)}
+  .packageList strong {display:block;color:var(--accent);margin:16px 0 10px;font-weight:500}
+  .packageList ul {list-style:none;padding:0;margin:0;display:grid;gap:9px}
+  .packageList li {display:flex;gap:10px;line-height:1.4;color:var(--tone)}
+  .packageList svg {color:var(--accent);stroke-width:2.25}
+  .packageList .guideLink {min-height:44px;margin-top:10px}
+}
 .exchange,.jobSheet {background:#fff;border-radius:var(--r);padding:clamp(22px,3.15vw,60px);box-shadow:0 25px 55px -22px #0a323338;border:1px solid #0c363523}
 .exchange blockquote {margin:26px 10% 0 0;padding:18px 24px;background:#103b3c;color:#f4ffff;font-size:var(--f);line-height:1.42;border-radius:18px 18px 18px 0}
 .exchange blockquote+blockquote {margin:14px 0 0 18%;background:#d6f3ef;color:var(--ink);border-radius:18px 18px 0 18px}
@@ -298,10 +332,6 @@ details .rates { margin-top:26px }
 .calendarStrip div:nth-last-child(-n+2) span {color:var(--aqua)}
 @media(max-width:1050px) {
  .casePair {gap:5%}
- .fitIntro,.fitEnd {align-items:start;flex-direction:column}
- .fitIntro {gap:2px}
- .fitIntro p {max-width:36em}
- .fitEnd {gap:10px}
  .decision :is(th,td){padding:16px}
  .filmStrip article {overflow-wrap:anywhere}
 }
@@ -312,7 +342,11 @@ details .rates { margin-top:26px }
  .decision :is(td,th),.decision tr>:nth-child(2),.webCompare .decision tr>:nth-child(3) {padding:0;border:0;background:none}
  .decision th:first-child,.webCompare .decision th:first-child {grid-column:1/-1;width:100%;font-size:1.3rem;line-height:1.24}
  .cellKey {display:block;font-size:.87rem;font-weight:600;color:var(--accent);margin-bottom:4px}
- .webCompare .decision td:last-child {grid-column:1/-1;padding:12px 15px;background:var(--soft);border-radius:10px}
+ .webCompare .decision tr {grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px}
+ .webCompare .decision tr>td:last-child {padding:0 0 0 14px;border-left:1px solid var(--rule)}
+ .webCompare .decision tr>td:nth-child(2) .cellKey {color:#b9c9cc}
+ .webCompare .decision .cellKey {font-size:.9rem}
+ .webCompare .decision td {text-wrap:pretty;line-height:1.4}
  .decision td {font-size:1rem}
  .decision td:nth-child(2),.webCompare .decision tr>:nth-child(3) {color:inherit;font-weight:500}
  .decision tr:last-child {border-bottom:1px solid var(--rule)}
@@ -325,7 +359,7 @@ details .rates { margin-top:26px }
  .guideBlock {padding-block:48px}
  .guideBlock h2 {font-size:min(9.4vw,3.2rem)}
  .guideBlock h3 {font-size:clamp(1.45rem,5.7vw,2rem)}
- .pathSteps,.filmStrip,.planFit {grid-template-columns:1fr;gap:22px;margin-top:28px}
+ .pathSteps,.filmStrip {grid-template-columns:1fr;gap:22px;margin-top:28px}
  .pathSteps li {padding-left:64px}
  .stepIcon {position:absolute;left:0;top:0;width:45px;height:45px}
  .pathSteps li:not(:last-child):before {top:49px;bottom:-16px;left:22px;right:auto;border-top:0;border-left:1px solid var(--accent)}
@@ -333,10 +367,6 @@ details .rates { margin-top:26px }
  .guideBlock p {margin-top:9px;font-size:1.03rem}
  .guideLink {margin-top:16px}
  .decision {margin-top:24px}
- .planFit a {padding:18px 0 0}
- .planFit a h3 {margin-top:8px}
- .planFit a p {margin-bottom:0}
- .fitEnd {margin-top:25px}
  .filmStill {margin-bottom:15px;aspect-ratio:2.1}
  .filmStrip .guideLink {margin:0}
  .filmStrip article+article {margin-top:12px}
@@ -353,8 +383,9 @@ details .rates { margin-top:26px }
 @media(max-width:380px) {
  .decision tr {display:flex;flex-direction:column;gap:11px}
  .decision td .cellKey {display:block}
+ .webCompare .decision tr>td:last-child {border-left:0;padding:0}
 }
-@media(prefers-reduced-motion:reduce){.guideLink:hover svg,.planFit a:hover svg{scale:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.guideLink:hover svg{scale:1;transform:none}}
 
 /* Keep supporting copy on the shaded side of the storefront. */
 .front .heroCopy p {max-width:min(31em,47vw)}

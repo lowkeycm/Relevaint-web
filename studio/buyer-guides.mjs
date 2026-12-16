@@ -22,6 +22,38 @@ const plates=cards=>`<div class="filmStrip">${cards.map(([pic,topic,title,desc,t
   <div class="filmStill"><img loading="lazy" class="rise" alt="" src="/media/${pic}"></div>
   <span class="k">${topic}</span><h3>${title}</h3><p>${desc}</p>${to?inlineLink(to,label):''}</article>`).join('')}</div>`
 
+// A comparison on wide screens and a short list of additions per package on phones.
+// Each item is listed once, under the first package that includes it.
+function websitePackages(sites) {
+  const price = site => `<a href="/pricing#${site.id}" class="guideLink" aria-label="See pricing for the ${site.name}">See pricing ${icon('arrow')}</a>`
+  const included = `<span class="included" role="img" aria-label="Included">${icon('check')}</span>`
+  const missing = '<span class="excluded" role="img" aria-label="Not included">–</span>'
+  const rows = sites.flatMap((site, first) => site.features.map(feature =>
+    `<tr><th scope="row">${feature}</th>${sites.map((_,i)=>`<td>${i >= first ? included : missing}</td>`).join('')}</tr>`
+  ))
+  return `<div class="packageHeading"><h2>Compare <em>website packages</em></h2>
+      <span id="care">${inlineLink('/pricing#websites','Compare all prices')}</span>
+    </div>
+    <table class="packageTable" aria-label="Website packages and included features">
+      <thead><tr><th scope="col">What’s included</th>${sites.map(s=>`<th scope="col"><span>${s.name}</span><p>${s.audience}</p></th>`).join('')}</tr></thead>
+      <tbody>
+        <tr><th scope="row">Pages included</th>${sites.map(s=>`<td>Up to ${s.pages}</td>`).join('')}</tr>
+        ${rows.join('')}
+      </tbody>
+      <tfoot><tr><th scope="row">One-time or monthly</th>${sites.map(s=>`<td>${price(s)}</td>`).join('')}</tr></tfoot>
+    </table>
+    <div class="packageList">${sites.map((s,i)=>`<article>
+      <h3>${s.name}</h3><p>${s.audience}</p>
+      <strong>Up to ${s.pages} pages</strong>
+      <ul>
+        ${i ? `<li>${icon('check')}Everything in the ${sites[i-1].name}</li>` : ''}
+        ${s.features.map(feature=>`<li>${icon('check')}${feature}</li>`).join('')}
+      </ul>
+      ${price(s)}
+    </article>`).join('')}</div>`
+}
+
+
 export function websiteGuide(sites){
   return stage('paper webRoute',
     heading('From a search to a sale','How does a search <em>turn into a call?</em>')+
@@ -30,13 +62,14 @@ export function websiteGuide(sites){
       ['proof','Get understood','Photos of scraping, repairs and primer show why your quote might be higher.'],
       ['send','Get chosen','They like your work. A button beside the photos lets them request an estimate from their phone.']
     ]),'pages')+
-    stage('ribbon webCompare',heading('Compare your own site','What does your customer <em>actually see?</em>')+
-      compare(['Customer question','A brochure site','With RelevAInt','What changes for you'],[
-        ['“Do you work near me?”','A list of towns','Local service pages with nearby projects','People can find you by the job and the town.'],
-        ['“Why pay more?”','A list of services','Photos and details of what the price covers','Buyers can compare the work behind each quote.'],
-        ['“Can I get an estimate?”','A general contact link','A quote button beside each service','Customers can ask for a price while they’re interested.'],
-        ['“What do you need from me?”','A blank message box','Guided questions about the job, timing and budget','The right person gets the details up front.']
-      ])+`<p class="scopeNote">Local pages start with Local Visibility. Guided requests and routing are part of Project Intake.</p>`,'lead-capture')+
+    stage('ribbon webCompare',`<h2>What can a website do <em>for your business?</em></h2>`+
+      compare(['Your goal','A brochure site','With RelevAInt'],[
+        ['Look professional','Your logo, colors and photos.','A mobile-friendly design highlights your work and reviews.'],
+        ['Explain what you offer','A list of services.','Real examples show buyers what they get for their money.'],
+        ['Get found on Google','People search for your name.','Local pages help people find you by service and town.'],
+        ['Turn visits into leads','A link to your contact page.','Customers can call or request a quote from a service page.'],
+        ['Follow up faster','Inquiries land in your inbox.','New leads go straight to the right person or your lead tracker (CRM).']
+      ])+jump('#options','See what each package includes'),'lead-capture')+
     stage('paper detailProof',`<div class="casePair"><div>${heading('Client website · Total Detailing','From “How much?” <em>to a specific job.</em>')}
         <a class="caseScreen" href="/work/total-detailing"><img src="/media/total-project.jpg" width="1353" height="929" loading="lazy" alt="Total Detailing website with Services and Get a Quote highlighted. See the client project."><span class="screenPin pinServices" aria-hidden="true">01</span><span class="screenPin pinQuote" aria-hidden="true">02</span></a>
       </div><div>${stepsList([
@@ -44,9 +77,7 @@ export function websiteGuide(sites){
         ['Request a quote','The driver can tell the shop which car they own and what they want covered.'],
         ['Call back prepared','The shop has the vehicle and service on file. The first call can cover options and price.']
       ])}${inlineLink('/work/total-detailing','See the client project')}</div></div>`)+
-    stage('ribbon webFit',`<div class="fitIntro">${heading('Website options','How much website <em>do you need?</em>')}<p>Start with how people find you today. A simple site may be enough.</p></div>
-      <div class="planFit">${sites.map(s=>`<a href="/pricing#${s.id}"><span class="k">${s.name}</span><h3>${s.goal}</h3><p>${s.why}</p><span class="fitPrice">See pricing ${icon('arrow')}</span></a>`).join('')}</div>
-      <div class="fitEnd" id="care"><p>Choose a one-time build or a managed plan with hosting, form checks and updates.</p>${inlineLink('/pricing#websites','Compare all website prices')}</div>`,'options')
+    stage('ribbon webFit',websitePackages(sites),'options')
 }
 export function videoGuide({urls,sixWords,series}){
   return stage('paper videoChoices',heading('Produced by RTV AI Studios','What should someone <em>do after watching?</em>')+
