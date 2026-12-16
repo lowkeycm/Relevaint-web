@@ -133,31 +133,6 @@ export function websiteGuide(sites){
       ])}${inlineLink('/work/total-detailing','See the client project')}</div></div>`)+
     stage('ribbon webFit',websitePackages(sites),'options')
 }
-export function automationGuide(){
-  return stage('paper handoff',heading('Example · Outdoor lighting','One address. <em>Three places it needs to go.</em>')+
-    pathSteps([
-      ['note','Estimate request','The homeowner enters the address, photos and timing once.'],
-      ['job','Customer record','The request creates a task for the estimator. Missing details get flagged for review.'],
-      ['team','Crew work order','After approval, the crew gets the same address and the work the customer accepted.']
-    ]),'overview')+
-    stage('ribbon',`<div class="casePair"><div>${heading('Where the handoff happens','What still needs <em>a person?</em>')}
-      ${inlineLink('/experience/projects','Try the lighting estimate')}</div>
-      <div class="roles"><div>${icon('path')}<h3>Software handles the repeat work</h3><p>Copy the details, route the request and prepare the work order.</p></div>
-      <div>${icon('team')}<h3>Your team makes the decisions</h3><p>Check unusual requests, set the price and approve what goes to the crew.</p></div></div></div>`)
-}
-export function consultingGuide(){
-  return stage('paper',heading('Choose the help you need','What do you need <em>to decide or fix?</em>')+
-    compare(['Your situation','Best fit','What you take away'],[
-      ['“Should I change software?”','Consulting','A decision based on what your tools can already do and what switching would cost.'],
-      ['“Why do estimates take days?”','Process review','A list of the delays in one workflow and which fixes to tackle first.'],
-      ['“How can my staff use AI?”','Team workshop','Hands-on practice with a task your team does, a reusable guide and a follow-up session.'],
-      ['“Who can help put this into practice?”','Ongoing partnership','Agreed priorities and regular help carrying them out.']
-    ])+jump('/pricing#consulting','Compare consulting and workshop prices'),'overview')+
-    stage('ribbon',heading('Example · A slow estimate','Does the team need <em>a new tool or a better handoff?</em>')+
-    pathSteps([['search','Find the delay','An estimator spends the morning chasing missing site photos.'],['job','Change the request','Ask for the photos when the job first comes in.'],['clock','Check the result','Compare the time from inquiry to estimate on the next few jobs.']])+
-    jump('/services/automation','See which steps you can automate'),'automation')
-}
-
 export function formatGuide(format) {
   if(format==='promo') return stage('paper',heading('Animated Promo/Explainer','What keeps coming up <em>on the phone?</em>')+
     compare(['Customer question','What the video shows','Where to use it'],[

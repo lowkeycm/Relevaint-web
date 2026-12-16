@@ -110,9 +110,12 @@ let detail='',omitExample=false,contextTitle=()=>[projects[project],omitExample?
 const dialog=$('#schedule');
 function bookCall(){
  const about=contextTitle(),s=service||'other';
- text('#schedule .k',s==='sales'||s==='close'?'Sales consultation · 30 min':'AI Consultation · 30 min');
- text('#sch-title',topics[s]||topics.other);
- text('#sch-agenda',(about?about+'. ':'')+(agendaByService[s]||agendaByService.other));
+ const consult=route==='services/consulting',automate=route==='services/automation';
+ const title=consult?'Consulting & training':automate?'Workflow automation':topics[s]||topics.other;
+ const agenda=consult?'Bring one question about a business decision, a slow process or a task your team could use AI for.':automate?'Walk through one repeated task, the tools involved and who needs to approve exceptions.':agendaByService[s]||agendaByService.other;
+ text('#schedule .k',consult||automate?'Free introduction · 30 min':s==='sales'||s==='close'?'Sales consultation · 30 min':'AI Consultation · 30 min');
+ text('#sch-title',title);
+ text('#sch-agenda',(about?about+'. ':'')+agenda);
  text('#copy','Copy agenda');$('#agenda').hidden=true;dialog.showModal();
 }
 all('[data-book]').forEach(b=>b.onclick=bookCall);

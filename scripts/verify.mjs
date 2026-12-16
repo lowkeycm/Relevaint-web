@@ -30,5 +30,6 @@ for(const page of pages){
 for(const path of ['services/animated-promo-explainer','services/cinematic-commercials','services/monthly-content','services/consulting','services/websites','services/creative','services/sales-process-lead-management','services/connected-system','services/custom-software','experience/appointments','experience/projects','experience/ecommerce','contact','privacy'])assert(pages.includes(path),path)
 for(const file of ['main','story','contact','studio','scrollcraft','coupe','video-production'])execFileSync(process.execPath,['--check','public/'+file+'.js'])
 execFileSync(process.execPath,['--check','public/sales-follow-up.mjs'])
+execFileSync(process.execPath,['--check','public/operations.mjs'])
 assert.equal((readFileSync('public/media/six-words.vtt','utf8').match(/-->/g)||[]).length,27)
 console.log('Verified',pages.length,'pages and',links,'internal links, all media, captions, scripts and legacy service paths')

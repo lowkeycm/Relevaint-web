@@ -1,6 +1,7 @@
 // Compile the sales routes alongside the launch pages. Only trusted site content enters the HTML.
 import {priceGuide,sites} from './price-guide.mjs'
-import {websiteGuide,consultingGuide,automationGuide,formatGuide,specialtyGuide} from './buyer-guides.mjs'
+import {websiteGuide,formatGuide,specialtyGuide} from './buyer-guides.mjs'
+import {automationPage,consultingPage} from './operations.mjs'
 import {salesProcessPage} from './sales-follow-up.mjs'
 import {videoPage} from './video-production.mjs'
 import base from './content.json' with { type: 'json' }
@@ -108,25 +109,11 @@ const monthly = page({
     ending('What’s coming up <em>next month?</em>','Bring an upcoming offer or the service you’d like to sell more often. Plan your first six videos around it.',inquiry('monthly-plan','creative','Monthly Content Package'),'Discuss my monthly plan')
 })
 
-const consulting = page({
-  label:'Business and AI consulting',title:'Business consulting and team AI training',service:'operations',
-  description:'Choose the right help for a business decision, a slow process or hands-on team training.',
-  headline:'Where is your team <em>losing time?</em>',image:'clay.webp',
-  opening:'A late quote could mean missing information, a slow approval or a training gap. Start with one recent job to find the delay before you spend money on software.',
-  primary:'Compare options',target:'#overview',secondary:cost('consulting','Consulting pricing'),
-  body:consultingGuide()+ending('Bring one example <em>from this week.</em>','Use a free 30-minute call to walk through what happened and decide where to start.',inquiry('consultation','other','Introductory consultation · Free 30-minute call'),'Ask a question')
-})
 function offerLink(id, label, style='line') {
   return link(`/contact?service=${choices[id].service}&amp;offer=${id}`,label,style)
 }
-const automation = page({
-  label:'Workflow automation',service:'operations',title:'Workflow automation and integrations for small businesses',
-  description:'Follow an estimate from a customer request to a work order. See what can happen automatically and where your team stays in control.',
-  headline:'How many times do you <em>type that address?</em>',image:'sector3.webp',
-  opening:'Your customer already filled out the form. The address and job details can follow the work from the first request to the crew’s schedule.',
-  primary:'Follow the job',target:'#overview',secondary:offerLink('automation','Request a quote'),
-  body:automationGuide()+ending('Which task keeps <em>coming back?</em>','Share the tools you use and where the work repeats. Your quote depends on which systems need to connect and who approves each step.','/contact?service=operations&amp;offer=automation','Request an automation quote')
-})
+const consulting=consultingPage({before,after,ending,inquiry,offerLink})
+const automation=automationPage({before,after,ending})
 const salesSetup='/contact?service=sales&amp;offer=sales-setup'
 const salesProcess = salesProcessPage({before,after,ending,salesSetup})
 const connected = page({
@@ -184,8 +171,8 @@ const close=goalSection(1,'Turn more inquiries <em>into sales.</em>',
     link(urls.sales,'Follow a customer')+`<div id="crm">${link(urls.sales+'#calculator','Try the sales calculator')}</div>`),
   proof('/services/creative#six-words','house2.webp','Watch Six Words, a film about follow-up'),'Discuss my sales process')
 const simplify=goalSection(2,'Spend less time <em>doing work twice.</em>',
-  situation('operations','Workflow automation','Carry the address and job details from a customer request to the crew’s work order without retyping them.',link('/services/automation','Follow a job from start to finish'))+
-  situation('advice','Consulting and training','Find out why work gets stuck, decide what to fix first and give your team practice using AI on everyday tasks.',link(urls.consult,'Compare consulting options')),
+  situation('operations','Workflow automation','Enter the details once. Let your tools update records and schedules, and flag the decisions your team needs to make.',link('/services/automation','Try a workflow'))+
+  situation('advice','Consulting and training','Decide whether to change software, fix a slow process or help your team use AI on everyday work.',link(urls.consult,'Find the right help')),
   proof('/work/relevaint-os','sector1.webp','See how a project stays organized'),'Discuss your workflow')
 const index={...base.services,pic:'/media/sector0.webp',
   title:'Services for small businesses | RelevAInt',
