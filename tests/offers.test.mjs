@@ -73,7 +73,7 @@ test('Every header exposes direct service links and keeps the footer overview',(
     assert.ok(links, key)
     assert.ok(header.includes('href="/pricing"'),key)
     assert.match(page.html,/<footer>[\s\S]*href="\/pricing"/)
-    for(const path of ['','/websites','/creative','/consulting','/automation','/follow-up','/crm']){
+    for(const path of ['','/websites','/creative','/consulting','/automation','/sales-process-lead-management']){
       assert.ok(links[1].includes(`href="/services${path}"`),key+path)
     }
     assert.match(page.html,/<footer>[\s\S]*href="\/services"/)
@@ -89,7 +89,7 @@ test('Service pages explain business uses and keep prices on Pricing',()=>{
     assert.ok(area.includes(`href="/contact?service=${id}"`))
   }
   const services=[...main.matchAll(/<article [^>]*><h3>([^<]+)<\/h3>/g)].map(m=>m[1])
-  assert.deepEqual(services,['Websites','Video production','Sales follow-up','Customer records (CRM)','Workflow automation','Consulting and training'])
+  assert.deepEqual(services,['Websites','Video production','Sales Process &amp; Lead Management','Workflow automation','Consulting and training'])
   for(const [key,page] of Object.entries(pages)){
     if(key==='services'||key.startsWith('services/'))assert.doesNotMatch(page.html,/\$\d|class="rates"|class="pricePick"/,key)
     for(const [,section] of page.html.matchAll(/href="\/pricing#([\w-]+)"/g)){
@@ -105,7 +105,7 @@ test('Service pages explain business uses and keep prices on Pricing',()=>{
 test('The main site connects a business problem to a service, a scope and the right price',()=>{
   const body=markup=>markup.split('<main id="main">')[1].split('</main>')[0]
   const overview=body(pages.services.html),solutions=body(pages.solutions.html)
-  for(const [goal,slug] of [['attract','websites'],['close','follow-up'],['simplify','automation']]){
+  for(const [goal,slug] of [['attract','websites'],['close','sales-process-lead-management'],['simplify','automation']]){
     assert.ok(body(pages[''].html).includes('href="/solutions#'+goal+'"'))
     assert.ok(solutions.split(`id="${goal}"`)[1].split('</section>')[0].includes('href="/services/'+slug+'"'))
     assert.ok(overview.includes('href="/services/'+slug+'"'))
@@ -181,24 +181,45 @@ test('Website packages show the right features on both screen layouts',()=>{
     assert.ok(cards[first].includes(feature))
   }
 })
-test('Sales inquiries retain their topic and the follow-up example includes the existing film and captions',()=>{
-  for(const slug of ['crm','follow-up'])assert.ok(html(slug).includes('/contact?service=sales&amp;offer=sales-setup'))
-  for(const ext of ['mp4','vtt'])assert.ok(html('follow-up').includes('/media/six-words.'+ext))
-  assert.ok(html('creative').includes('id="six-words"'))
-})
-
-test('Sales follow-up covers decisions before a quote or purchase and keeps the film optional',()=>{
-  const page=pages['services/follow-up']
+test('One sales service covers CRM, follow-up and all three levels of support',()=>{
+  const slug='sales-process-lead-management'
+  const page=pages['services/'+slug]
+  assert.ok(page.html.includes('/contact?service=sales&amp;offer=sales-setup'))
+  assert.equal(offers['sales-setup'].title,'Sales Process & Lead Management · By quote')
+  assert.equal(page.service,'sales')
+  for(const legacy of ['crm','follow-up']){
+    assert.equal(pages['services/'+legacy],undefined)
+    for(const item of Object.values(pages)) assert.ok(!item.html.includes('href="/services/'+legacy+'"'))
+  }
   const content=page.html.split('<main id="main">')[1].split('</main>')[0]
+  for(const option of ['Sales Process Assessment','Sales System Implementation','Fractional Sales Operations']){
+    assert.ok(content.includes('<h3>'+option+'</h3>'))
+  }
   const hero=content.split('class="sf-stage"')[0]
   const closing=content.split('class="closing')[1]
   assert.doesNotMatch([page.title,page.description,hero,closing].join(' '),/open quote|after an estimate|outstanding estimates|your quotes|recent estimate/i)
+  for(const ext of ['mp4','vtt'])assert.ok(page.html.includes('/media/six-words.'+ext))
+  assert.ok(html('creative').includes('id="six-words"'))
+  assert.ok(hero.includes('href="#customer-journey"'))
+  assert.ok(hero.includes('href="#calculator"'))
+  assert.ok(closing.includes('offer=sales-setup'))
+})
+
+test('Each customer journey pairs all four buying stages with an owner and a task',()=>{
+  const content=html('sales-process-lead-management')
   const labels=[...content.matchAll(/data-sf-choice="\d+"><span>\d+<\/span>([^<]+)/g)].map(match=>match[1])
   assert.equal(labels.length,3)
   assert.match(labels[0],/distracted/i)
   assert.match(labels[1],/question/i)
   assert.match(labels[2],/time/i)
-  for(const outcome of ['Class booked','Question answered','Follow-up scheduled']) assert.ok(content.includes(outcome))
-  assert.ok(content.includes('href="#calculator"'))
-  assert.ok(closing.includes('offer=sales-setup'))
+  assert.equal((content.match(/data-sf-stage=/g)||[]).length,4)
+  for(let i=0;i<labels.length;i++){
+    for(let j=0;j<4;j++){
+      const block=content.split(`id="sf-story-${i}-${j}"`)[1].split('<div class="sf-case"')[0]
+      assert.ok(block.includes('class="sf-buyer"'))
+      assert.ok(block.includes('class="sf-reply"'))
+      assert.match(block,/class="sf-task">[\s\S]*Owner <b>[^<]+<\/b>[\s\S]*<p>[^<]+<\/p>/)
+    }
+  }
+  for(const outcome of ['Class booked','Question answered','Follow-up scheduled','Call Nina on April 1','Order placed','Tour requested']) assert.ok(content.includes(outcome))
 })

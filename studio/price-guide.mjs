@@ -75,7 +75,7 @@ export function priceGuide({inquiry,link,book}){
     ['workshop','operations','Team AI workshop','From $5,000','Preparation, hands-on training, a playbook and a follow-up session.'],
     ['partnership','partner','Ongoing partnership','By quote','Regular help with agreed priorities and a defined scope.'],
     ['automation','operations','Workflow automation and integrations','By quote','Connect the tools you use and keep the approvals you need.'],
-    ['sales-setup','sales','CRM and sales follow-up','By quote','Set up customer records, assignments and reminders.']
+    ['sales-setup','sales','Sales Process & Lead Management','By quote','Choose a sales review, CRM setup and training, or ongoing sales operations support.']
   ]
   const consultation=consultRates.map(([id,service,name,rate,scope])=>{
     const title=(id==='hourly'?'Business and AI consulting':name)+' · '+rate

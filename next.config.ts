@@ -3,6 +3,8 @@ const live=process.env.VERCEL_ENV==='production' && process.env.RELEVAINT_REVIEW
 const config:NextConfig={
   poweredByHeader:false,
   async redirects(){return [
+    {source:'/services/follow-up',destination:'/services/sales-process-lead-management',permanent:true},
+    {source:'/services/crm',destination:'/services/sales-process-lead-management',permanent:true},
     {source:'/favicon.ico',destination:'/media/logo.png',permanent:false},
     {source:'/favicon-relevaint.png',destination:'/media/logo.png',permanent:false},
     {source:'/apple-touch-icon.png',destination:'/media/logo.png',permanent:false}

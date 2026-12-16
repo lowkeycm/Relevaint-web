@@ -92,6 +92,33 @@ function calculator(root){
   root.hidden=false
 }
 
+function customerJourney(root){
+  const choices=[...root.querySelectorAll('[data-sf-choice]')]
+  const stages=[...root.querySelectorAll('[data-sf-stage]')]
+  const panels=root.querySelectorAll('.sf-case')
+  const next=root.querySelector('[data-sf-next]')
+  const prev=root.querySelector('[data-sf-prev]')
+  let customer=0,step=0
+  function show(person,index){
+    customer=person
+    step=index
+    choices.forEach((choice,i)=>choice.setAttribute('aria-pressed',String(i===customer)))
+    stages.forEach((button,i)=>{
+      if(i===step)button.setAttribute('aria-current','step')
+      else button.removeAttribute('aria-current')
+      button.classList.toggle('complete',i<step)
+    })
+    panels.forEach(panel=>{panel.hidden=panel.id!=='sf-story-'+customer+'-'+step})
+    prev.disabled=step===0
+    next.querySelector('span').textContent=step===stages.length-1?'Replay':'Next step'
+    root.querySelector('[data-sf-count]').textContent=(step+1)+' of '+stages.length
+  }
+  choices.forEach((choice,i)=>choice.addEventListener('click',()=>show(i,0)))
+  stages.forEach((button,i)=>button.addEventListener('click',()=>show(customer,i)))
+  prev.addEventListener('click',()=>show(customer,Math.max(0,step-1)))
+  next.addEventListener('click',()=>show(customer,(step+1)%stages.length))
+}
+
 function init(root){
   const dialog=root.querySelector('.sf-film')
   const player=dialog.querySelector('video')
@@ -109,14 +136,7 @@ function init(root){
     dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()})
     dialog.addEventListener('close',()=>player.pause())
   }
-  const choices=root.querySelectorAll('[data-sf-choice]')
-  const panels=root.querySelectorAll('.sf-case')
-  choices.forEach((choice,index)=>choice.addEventListener('click',()=>{
-    choices.forEach((item,i)=>{
-      item.setAttribute('aria-pressed',String(index===i))
-      panels[i].hidden=index!==i
-    })
-  }))
+  customerJourney(root)
   calculator(root.querySelector('.sf-model'))
 }
 if(typeof document!=='undefined'){

@@ -1,7 +1,7 @@
 // Compile the sales routes alongside the launch pages. Only trusted site content enters the HTML.
 import {priceGuide,sites} from './price-guide.mjs'
-import {websiteGuide,consultingGuide,automationGuide,crmGuide,formatGuide,specialtyGuide} from './buyer-guides.mjs'
-import {followUpPage} from './sales-follow-up.mjs'
+import {websiteGuide,consultingGuide,automationGuide,formatGuide,specialtyGuide} from './buyer-guides.mjs'
+import {salesProcessPage} from './sales-follow-up.mjs'
 import {videoPage} from './video-production.mjs'
 import base from './content.json' with { type: 'json' }
 
@@ -15,6 +15,7 @@ const link = (to, label, style='line') => `<a href="${to}" class="${style}">${la
 const actions = (...items) => `<div class="actions">${items.join('')}</div>`
 const choices = Object.create(null)
 const urls = {
+  sales:'/services/sales-process-lead-management',
   site:'/services/websites', film:'/services/cinematic-commercials',
   promo:'/services/animated-promo-explainer', monthly:'/services/monthly-content',
   consult:'/services/consulting', creative:'/services/creative'
@@ -127,15 +128,7 @@ const automation = page({
   body:automationGuide()+ending('Which task keeps <em>coming back?</em>','Share the tools you use and where the work repeats. Your quote depends on which systems need to connect and who approves each step.','/contact?service=operations&amp;offer=automation','Request an automation quote')
 })
 const salesSetup='/contact?service=sales&amp;offer=sales-setup'
-const followUp = followUpPage({before,after,ending,salesSetup})
-const crm = page({
-  label:'Customer records (CRM)',service:'sales',title:'CRM setup and sales operations',
-  description:'Keep requests, estimates and next steps together so any teammate can pick up the conversation.',
-  headline:'One customer. <em>One place to look.</em>',image:'heritage.webp',
-  opening:'“I talked to someone last week.” Can your team find the quote, the conversation and the call you promised while the customer is still on the line?',
-  primary:'See a customer record',target:'#overview',secondary:link(salesSetup,'Request a quote'),
-  body:crmGuide()+ending('Where do you keep <em>customer details?</em>','Start with a recent sale and the tools you already have. Your quote covers the records, assignments and reminders your team needs.',salesSetup,'Discuss my sales process')
-})
+const salesProcess = salesProcessPage({before,after,ending,salesSetup})
 const connected = page({
   label:'Connected sales systems',service:'system',title:'Connect ads, orders and customer follow-up',
   description:'Connect what customers see in an ad to the choices they make at checkout and the messages they receive afterward.',
@@ -156,7 +149,7 @@ const custom = page({
 const down = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>'
 const goals=[
   ['attract','Attract more customers','Your best work is hard to find online.','sector0.webp'],
-  ['close','Close more sales','The estimate went out. Who’s following up?','sector2.webp'],
+  ['close','Close more sales','People reach out. Who follows up?','sector2.webp'],
   ['simplify','Simplify operations','Your team keeps typing the same details twice.','sector3.webp']
 ]
 const intro=`<section class="goalIntro" data-sc-act="flow"><div class="wrap">
@@ -186,24 +179,24 @@ const attract=goalSection(0,'Give buyers a reason <em>to choose you.</em>',
   situation('web','Websites','Help local buyers find your services, see what your price covers and request an estimate from their phone.',link(urls.site,'Compare websites'))+
   situation('creative','Video production','Let people see a result before they buy. One short video can answer a question you hear on every sales call.',link(urls.creative,'Choose a video format')),
   proof('/work/total-detailing','total-project.jpg','See the Total Detailing project'),'Discuss attracting customers')
-const close=goalSection(1,'Keep a good lead <em>from going quiet.</em>',
-  situation('sales','Sales follow-up','Give every open quote a next step. When the buyer replies, reminders stop and a person takes over.',link('/services/follow-up','See a follow-up conversation'))+
-  situation('crm','Customer records (CRM)','See the last quote, what you promised and who’s calling back, even when a teammate is out.',link('/services/crm','See a customer record')),
-  proof('/services/creative#six-words','house2.webp','Watch Six Words, a film about follow-up'),'Discuss sales follow-up')
+const close=goalSection(1,'Turn more inquiries <em>into sales.</em>',
+  situation('sales','Sales Process &amp; Lead Management','When a customer calls back, can anyone pick up the conversation? Give your team one place to see what the customer needs, who’s responsible and when to follow up.',
+    link(urls.sales,'Follow a customer')+`<div id="crm">${link(urls.sales+'#calculator','Try the sales calculator')}</div>`),
+  proof('/services/creative#six-words','house2.webp','Watch Six Words, a film about follow-up'),'Discuss my sales process')
 const simplify=goalSection(2,'Spend less time <em>doing work twice.</em>',
   situation('operations','Workflow automation','Carry the address and job details from a customer request to the crew’s work order without retyping them.',link('/services/automation','Follow a job from start to finish'))+
   situation('advice','Consulting and training','Find out why work gets stuck, decide what to fix first and give your team practice using AI on everyday tasks.',link(urls.consult,'Compare consulting options')),
   proof('/work/relevaint-os','sector1.webp','See how a project stays organized'),'Discuss your workflow')
 const index={...base.services,pic:'/media/sector0.webp',
   title:'Services for small businesses | RelevAInt',
-  description:'Attract more customers, close more sales or simplify operations. See how websites, video, sales follow-up and automation help your business.',
+  description:'Attract more customers, close more sales or simplify operations. Explore websites, video, lead management and automation for your business.',
   html:`${before}<main id="main">${intro}<div id="capabilities">${attract}${close}<div id="custom">${simplify}</div></div>
     ${ending('Not sure where <em>to start?</em>','Bring one missed inquiry, stalled estimate or repetitive task to a free 30-minute call.','/contact','Tell us what happened')}</main>${after}`
 }
 // Carry the three homepage questions into the corresponding service explanations.
 const solutions = {...base.solutions,html:base.solutions.html
   .replace('<a href="/contact?service=creative" class="btn" >Discuss this</a>',link(urls.site,'See how websites help','btn'))
-  .replace('<a href="/contact?service=sales" class="btn" >Discuss this</a>',link('/services/follow-up','How sales follow-up works','btn'))
+  .replace('<a href="/contact?service=sales" class="btn" >Discuss this</a>',link(urls.sales,'Explore sales process &amp; lead management','btn'))
   .replace('<a href="/contact?service=operations" class="btn" >Discuss this</a>',link('/services/automation','How automation works','btn'))}
 const contact = {...base.contact,html:base.contact.html
   .replace('aria-label="Clear example"','aria-label="Clear selection"')
@@ -219,8 +212,7 @@ const pages = {
   'services/monthly-content':monthly,
   'services/consulting':consulting,
   'services/automation':automation,
-  'services/follow-up':followUp,
-  'services/crm':crm,
+  'services/sales-process-lead-management':salesProcess,
   'services/connected-system':connected,
   'services/custom-software':custom
 }
@@ -233,8 +225,7 @@ const menuItems = [
   [urls.creative,'Video production'],
   [urls.consult,'Consulting &amp; training'],
   ['/services/automation','Automation'],
-  ['/services/follow-up','Sales follow-up'],
-  ['/services/crm','CRM &amp; sales systems']
+  [urls.sales,'Sales Process &amp; Lead Management']
 ]
 function menuFor(route) {
   const current='/'+route

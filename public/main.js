@@ -70,7 +70,7 @@ document.addEventListener('focusin',e=>{
 matchMedia('(max-width:960px)').addEventListener('change',()=>menuState(false))
 function header(){ $('header').classList.toggle('past',scrollY>20) }
 window.addEventListener('scroll',header,{passive:true});header();
-const topics={web:'Website project',creative:'Creative and video',shop:'Online store',sales:'Sales follow-up',operations:'AI and automation',custom:'Custom software',care:'Website care',system:'Connected project',partner:'Ongoing partnership',attract:'Attract more customers',close:'Close more sales',simplify:'Simplify operations',other:'Project conversation'};
+const topics={web:'Website project',creative:'Creative and video',shop:'Online store',sales:'Sales Process & Lead Management',operations:'AI and automation',custom:'Custom software',care:'Website care',system:'Connected project',partner:'Ongoing partnership',attract:'Attract more customers',close:'Close more sales',simplify:'Simplify operations',other:'Project conversation'};
 const projects={total:'Total Detailing',song:'Your Song',rtv:'RTV AI Studios',heritage:'Heritage Coach',os:'RelevAInt OS'};
 const cases={'total-detailing':'total','your-song':'song','heritage-coach':'heritage','rtv-ai-studios':'rtv','relevaint-os':'os'};
 const examples={appointments:'Apex · Paint protection',projects:'Lumen · Outdoor lighting',ecommerce:'Form · Home fitness'};
@@ -80,11 +80,11 @@ const ref=pick(referrals,params.get('ref')),inv=referrals[ref];
 const channels=['email','search','direct','portfolio','website','social','paid','referral'];
 const medium=(params.get('utm_medium')||'').toLowerCase();
 const sourceTag=channels.includes(params.get('source'))?params.get('source'):({cpc:'paid',paid_social:'paid',social:'social',organic:'search',referral:'referral',email:'email'})[pick({cpc:1,paid_social:1,social:1,organic:1,referral:1,email:1},medium)]||(inv?'referral':'');
-const aliases={'Websites & landing pages':'web','Video & ad creative':'creative','Social content & workflows':'creative','Funnels & follow-up':'sales','Sales tools & integrations':'operations','Connected system':'system','Not sure yet':'other','custom-software':'custom',websites:'web',crm:'sales','follow-up':'sales','connected-system':'system',automation:'operations',video:'creative'};
+const aliases={'Websites & landing pages':'web','Video & ad creative':'creative','Social content & workflows':'creative','Funnels & follow-up':'sales','Sales tools & integrations':'operations','Connected system':'system','Not sure yet':'other','custom-software':'custom',websites:'web',crm:'sales','follow-up':'sales','sales-process-lead-management':'sales','connected-system':'system',automation:'operations',video:'creative'};
 let service=pick(topics,params.get('service'))||aliases[pick(aliases,params.get('service'))]||document.querySelector('[data-route]').dataset.service||inv?.[1]||'';
 let project=pick(projects,params.get('project'))||cases[route.split('/')[1]]||inv?.[0]||'';
 const story=pick(examples,params.get('experience'))||pick(examples,route.split('/')[1]);
-const agendaByService={web:'What visitors need to see and what they should do next.',creative:'The customer, the product and what we should show on camera.',shop:'Where shoppers hesitate between the product page and checkout.',sales:route==='services/follow-up'?'Where customers pause, what would help them decide and when your team should follow up.':'A recent quote, who owns the next step and when follow-up should stop.',operations:'Bring one repetitive task and the tools your team uses today.',custom:'A specific workflow, its exceptions and the rules we should test.',care:'Hosting, checks and the limits of monthly support.',system:'The handoff between the marketing, the website and the team.',partner:'Who will set priorities and which improvements to plan first.',attract:'What your strongest customers value and how to show it.',close:'Who responded to your last few inquiries and what happened next.',simplify:'Where the same task gets done twice and which checks still need a person.',other:'Walk through a recent sale and one thing you would like to work better.'};
+const agendaByService={web:'What visitors need to see and what they should do next.',creative:'The customer, the product and what we should show on camera.',shop:'Where shoppers hesitate between the product page and checkout.',sales:'Walk through a recent inquiry, who handled it and where your team could use help.',operations:'Bring one repetitive task and the tools your team uses today.',custom:'A specific workflow, its exceptions and the rules we should test.',care:'Hosting, checks and the limits of monthly support.',system:'The handoff between the marketing, the website and the team.',partner:'Who will set priorities and which improvements to plan first.',attract:'What your strongest customers value and how to show it.',close:'Who responded to your last few inquiries and what happened next.',simplify:'Where the same task gets done twice and which checks still need a person.',other:'Walk through a recent sale and one thing you would like to work better.'};
 function contextLink(el){
  if(!el)return;
  const url=new URL(el.href,location.href);
@@ -110,6 +110,7 @@ let detail='',omitExample=false,contextTitle=()=>[projects[project],omitExample?
 const dialog=$('#schedule');
 function bookCall(){
  const about=contextTitle(),s=service||'other';
+ text('#schedule .k',s==='sales'||s==='close'?'Sales consultation · 30 min':'AI Consultation · 30 min');
  text('#sch-title',topics[s]||topics.other);
  text('#sch-agenda',(about?about+'. ':'')+(agendaByService[s]||agendaByService.other));
  text('#copy','Copy agenda');$('#agenda').hidden=true;dialog.showModal();

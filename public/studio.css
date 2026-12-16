@@ -72,7 +72,7 @@ details .rates { margin-top:26px }
 #nav .svcNav summary svg {width:15px;height:15px;transform:none}
 #nav .svcNav[open] summary svg {transform:rotate(180deg)}
 #nav .svcNav summary.active,#nav .svcNav[open] summary,#nav .svcNav summary:hover {color:var(--aqua)}
-#nav .svcLinks {position:absolute;top:100%;left:-21px;min-width:252px;max-height:calc(100dvh - 105px);overflow:auto;padding:9px;background:#081719f7;backdrop-filter:blur(22px);box-shadow:0 18px 54px #0008,inset 0 0 0 1px var(--edge);border-radius:16px}
+#nav .svcLinks {position:absolute;top:100%;left:-21px;min-width:308px;max-height:calc(100dvh - 105px);overflow:auto;padding:9px;background:#081719f7;backdrop-filter:blur(22px);box-shadow:0 18px 54px #0008,inset 0 0 0 1px var(--edge);border-radius:16px}
 #nav .svcLinks a {display:flex;align-items:center;min-height:44px;padding:10px 13px;line-height:1.35;border-radius:9px}
 #nav .svcLinks a:first-child {color:var(--aqua);font-weight:590}
 #nav .svcLinks a:hover,#nav .svcLinks a:focus-visible,#nav .svcLinks a[aria-current] {background:#93e6e813;color:var(--aqua)}

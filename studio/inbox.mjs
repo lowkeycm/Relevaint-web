@@ -6,7 +6,7 @@ export const active=Boolean(secret)
 export const key=value=>createHmac('sha256',secret).update(value).digest('hex')
 export const same=(a,b)=>!!a&&!!b&&Buffer.byteLength(a)===Buffer.byteLength(b)&&timingSafeEqual(Buffer.from(a),Buffer.from(b))
 export const tags=['web','creative','shop','sales','operations','custom','care','system','partner','attract','close','simplify','other']
-const titles=['Website','Creative and video','Online store','Sales follow-up','AI and automation','Custom software','Website care','Connected project','Ongoing partnership','Attract more customers','Close more sales','Simplify operations','Project conversation']
+const titles=['Website','Creative and video','Online store','Sales Process & Lead Management','AI and automation','Custom software','Website care','Connected project','Ongoing partnership','Attract more customers','Close more sales','Simplify operations','Project conversation']
 export function plan(b,id){
  const topic=titles[tags.indexOf(b.service)]
  const details=[b.name+' · '+b.company,b.email,topic,b.context,b.message,'Source · '+[b.source,b.ref].filter(Boolean).join(' / ')].filter(Boolean).join('\n\n')

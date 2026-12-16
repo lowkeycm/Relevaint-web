@@ -145,21 +145,6 @@ export function automationGuide(){
       <div class="roles"><div>${icon('path')}<h3>Software handles the repeat work</h3><p>Copy the details, route the request and prepare the work order.</p></div>
       <div>${icon('team')}<h3>Your team makes the decisions</h3><p>Check unusual requests, set the price and approve what goes to the crew.</p></div></div></div>`)
 }
-export function crmGuide(){
-  return stage('paper recordStory',`<div class="casePair">
-    <div>${heading('Customer relationship management','Anyone can pick up <em>the next call.</em>')}<p>When the person who sent the estimate is out, the customer shouldn’t have to start over. A CRM keeps the request, conversation and next step together.</p>
-      ${inlineLink('/work/heritage-coach','See how Heritage Coach handles inquiries')}</div>
-    <div class="jobSheet"><span class="k">Example customer record</span><h3>Driveway lighting</h3>
-      <dl><div><dt>Requested</dt><dd>Front walk and driveway</dd></div><div><dt>Last conversation</dt><dd>Estimate sent Tuesday</dd></div>
-      <div><dt>Open question</dt><dd>Can installation happen before Friday?</dd></div><div><dt>Assigned to</dt><dd>Jordan · Sales</dd></div>
-      <div><dt>Next step</dt><dd>Check the crew calendar and call back</dd></div></dl></div></div>`,'overview')+
-    stage('ribbon',heading('A working sales pipeline','What could slip <em>through the cracks?</em>')+
-      compare(['What to check','What can go wrong','What your team sees'],[
-        ['New inquiries','Two people assume the other replied.','One person assigned to each request.'],
-        ['Open estimates','A quote sits in an inbox.','A follow-up date and the last conversation.'],
-        ['Overdue calls','You have to ask everyone for an update.','One list of the calls that need attention.']
-      ])+jump('/experience/appointments','Follow a booking from the customer’s side'))
-}
 export function consultingGuide(){
   return stage('paper',heading('Choose the help you need','What do you need <em>to decide or fix?</em>')+
     compare(['Your situation','Best fit','What you take away'],[
