@@ -117,6 +117,7 @@
      movie.replaceChildren()
      dialog.querySelector('p').textContent=''
      find('#vp-title').textContent=a.dataset.vpTitle
+     dialog.classList.toggle('vp-portrait',a.dataset.vpOrientation==='portrait')
      movie.setAttribute('aria-label',a.dataset.vpTitle)
      movie.poster=a.dataset.vpPoster
      movie.src=a.href

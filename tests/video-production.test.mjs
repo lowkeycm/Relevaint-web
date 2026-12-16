@@ -17,6 +17,18 @@ test('The video guide offers direct examples, plus a separate pricing and contac
  assert.doesNotMatch(body,/\$\d|<video[^>]*autoplay/i)
 })
 
+test('The two ways to open each example match the stated customer goal',()=>{
+ const goals=body.split('class="vp-goals paper"')[1].split('</section>')[0]
+ assert.match(goals,/Build the Value/)
+ assert.doesNotMatch(goals,/Explain the price|gym\.mp4|home gym/i)
+ for (const file of ['vp-cookies.mp4','vp-coating.mp4','six-words.mp4']){
+   assert.equal(goals.split('href="/media/'+file+'"').length-1,2)
+ }
+ assert.equal(goals.split('data-vp-cc="/media/video/cookies.vtt"').length-1,2)
+ assert.equal(goals.split('data-vp-orientation="portrait"').length-1,4)
+ assert.ok(goals.includes('src="/media/video/cookies.webp"'))
+})
+
 test('The player opens local films with valid posters and caption tracks',()=>{
  for(const [,path] of body.matchAll(/(?:href|data-vp-loop|data-vp-cc|data-vp-poster)="(\/media\/[^"]+)"/g)){
    assert.ok(existsSync('public'+path),path)

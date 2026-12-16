@@ -70,6 +70,8 @@
 .vp-dialog button{display:flex;align-items:center;gap:10px;min-height:46px}
 .vp-dialog button span{font-size:1.7em}
 .vp-dialog video{max-height:76svh;object-fit:contain;aspect-ratio:16/9;background:black}
+.vp-dialog.vp-portrait{width:min(94vw,max(300px,42.75svh))}
+.vp-portrait video{aspect-ratio:9/16;max-height:min(76svh,calc(94svh - 76px))}
 .vp-dialog p{color:white;padding:16px}
 body:has(.vp-dialog[open]){overflow:hidden}
 @media(max-width:1020px){
@@ -138,6 +140,7 @@ body:has(.vp-dialog[open]){overflow:hidden}
 .vp-scene-frame{position:absolute;inset:0;overflow:hidden;visibility:hidden;opacity:0;scale:.97;transition:scale .45s,opacity .45s;border-radius:var(--vr);box-shadow:0 22px 60px #04171436;background:#060e11}
 .vp-scene-frame.vp-current{opacity:1;visibility:visible;scale:1}
 .vp-scene-frame img{width:100%;height:100%;object-fit:contain}
+.vp-scene-frame[data-vp-film=ad] img{object-fit:cover;object-position:50% 30%}
 .vp-scene-frame[data-vp-film=follow]{background:radial-gradient(ellipse at center,#174b50,#030708)}
 .vp-scene-frame:before{content:"";position:absolute;inset:62% 0 0;background:linear-gradient(transparent,#010809ed)}
 .vp-caption{position:absolute;bottom:5%;left:5%;font-weight:600;color:white}

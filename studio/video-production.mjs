@@ -6,15 +6,15 @@ const films = {
   story:['/media/vp-story.mp4','strategy','Video with purpose','1:06','/media/video/production.vtt'],
   animated:['/media/coach.mp4','concept','The One Car','0:30','/media/video/coach.vtt'],
   cinema:['/media/creative/comfort-solutions.mp4','comfort','RTV Comfort Solutions','0:41','/media/video/comfort.vtt'],
-  ad:['/media/gym.mp4','gym','Train on your time','0:11'],
+  ad:['/media/vp-cookies.mp4','cookies','Traci’s Cookies','0:26','/media/video/cookies.vtt','portrait'],
   proof:['/media/vp-coating.mp4','coat','Coating demo','0:08','/media/video/coating.vtt'],
-  follow:['/media/six-words.mp4','quote','Six Words','1:00','/media/six-words.vtt'],
+  follow:['/media/six-words.mp4','quote','Six Words','1:00','/media/six-words.vtt','portrait'],
   cast:['/media/creative/rtv-studio.mp4','studio','Meet the RTV cast','2:02']
 }
 function watch(id,cls,inner){
- const [src,poster,title,time,cc] = films[id]
+ const [src,poster,title,time,cc,orientation] = films[id]
  return `<a class="${cls}" href="${src}" data-vp-film="${id}" data-vp-title="${title}" data-vp-poster="${img(poster)}"
-  data-vp-cc="${cc||''}" aria-label="Watch ${title}, ${time}" aria-haspopup="dialog">${inner}</a>`
+  data-vp-cc="${cc||''}" data-vp-orientation="${orientation||'landscape'}" aria-label="Watch ${title}, ${time}" aria-haspopup="dialog">${inner}</a>`
 }
 const player = `<dialog class="vp-dialog" aria-labelledby="vp-title">
   <div><h2 id="vp-title">Watch film</h2><button type="button" aria-label="Close film" autofocus>Close <span aria-hidden="true">×</span></button></div>
@@ -83,15 +83,15 @@ function formats(urls){
 }
 function goals(){
  const entries=[
-  ['ad','Attract new customers','Social ads','Show busy customers how a home gym fits a workout into their day.','gym','Watch the home gym ad'],
-  ['proof','Explain the price','Service pages','A close-up of water beading on paint shows a driver what a ceramic coating adds to a detail.','coat','Watch the coating demo'],
-  ['follow','Help close a sale','Sales follow-up','A customer likes the quote. Can the crew install in time? See how answering that one question changes the conversation.','quote','Watch Six Words']
+  ['ad','Attract new customers','Social ads','A crane lifting a chocolate chip catches your eye. The final shot shows you how to order.','Watch the Traci’s Cookies ad'],
+  ['proof','Build the Value','Service pages','Drivers can’t see a clear ceramic coating. They can see how water beads up on the paint.','Watch the coating demo'],
+  ['follow','Help close a sale','Sales follow-up','A customer likes the quote. Can the crew install in time? See how answering that one question changes the conversation.','Watch Six Words']
  ]
  return `<section class="vp-goals paper" id="six-words" data-sc-act="flow">
   <div class="wrap">
    <div class="vp-chapters">
     <h2>Where could video <em>help you?</em></h2>
-    ${entries.map(([id,title,use,copy,,cta],i)=>`<article>
+    ${entries.map(([id,title,use,copy,cta],i)=>`<article>
       <h3><button type="button" aria-controls="vp-use-${id}" aria-expanded="${i===0}" data-scene="${i}">
        ${title}<span aria-hidden="true"></span>
       </button></h3>
@@ -101,8 +101,8 @@ function goals(){
       </div></article>`).join('')}
    </div>
    <div class="vp-scene">
-    ${entries.map(([id,,,,poster,cta],i)=>watch(id,'vp-scene-frame'+(i===0?' vp-current':''),`
-      <img src="${img(poster)}" alt="" loading="lazy">
+    ${entries.map(([id,,,,cta],i)=>watch(id,'vp-scene-frame'+(i===0?' vp-current':''),`
+      <img src="${img(films[id][1])}" alt="" loading="lazy">
       <span class="vp-ring">${play}</span><span class="vp-caption">${cta}</span>`)).join('')}
    </div>
   </div></section>`
