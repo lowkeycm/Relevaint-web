@@ -181,8 +181,8 @@ test('Website packages show the right features on both screen layouts',()=>{
     assert.ok(cards[first].includes(feature))
   }
 })
-test('Sales inquiries retain their topic and the follow-up example links to the existing film',()=>{
+test('Sales inquiries retain their topic and the follow-up example includes the existing film and captions',()=>{
   for(const slug of ['crm','follow-up'])assert.ok(html(slug).includes('/contact?service=sales&amp;offer=sales-setup'))
-  assert.ok(html('follow-up').includes('/services/creative#six-words'))
+  for(const ext of ['mp4','vtt'])assert.ok(html('follow-up').includes('/media/six-words.'+ext))
   assert.ok(html('creative').includes('id="six-words"'))
 })

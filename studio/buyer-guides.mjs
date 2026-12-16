@@ -145,20 +145,6 @@ export function automationGuide(){
       <div class="roles"><div>${icon('path')}<h3>Software handles the repeat work</h3><p>Copy the details, route the request and prepare the work order.</p></div>
       <div>${icon('team')}<h3>Your team makes the decisions</h3><p>Check unusual requests, set the price and approve what goes to the crew.</p></div></div></div>`)
 }
-export function followGuide(){
-  return stage('paper replyStory',`<div class="casePair">
-    <div>${heading('Example · An open estimate','The price was fine. <em>The timing wasn’t clear.</em>')}
-    <p>A homeowner needs lights installed before a party. A generic reminder leaves the one real question unanswered.</p>
-    ${inlineLink('/services/creative#six-words','Watch the film about a missed sale')}</div>
-    <div class="exchange"><span class="k">A follow-up that uses the estimate</span>
-      <blockquote>“Are you still hoping to have the patio lights up before your party?”</blockquote>
-      <blockquote>“Yes. Could the crew come before Friday?”</blockquote>
-      <div>${icon('check')}<span><strong>Reminders stop.</strong> The salesperson gets the reply and checks availability before promising a date.</span></div></div>
-    </div>`,'overview')+
-    stage('ribbon',heading('From quote to reply','Every open quote has <em>a next step.</em>')+
-      pathSteps([['job','Quote sent','Assign the person responsible and set a follow-up date.'],['clock','No reply yet','Send a relevant question or remind the salesperson to call.'],['note','Customer responds','Pause automatic messages and hand the conversation to the owner.']])+
-      jump('/experience/projects','Try the lighting estimate'))
-}
 export function crmGuide(){
   return stage('paper recordStory',`<div class="casePair">
     <div>${heading('Customer relationship management','Anyone can pick up <em>the next call.</em>')}<p>When the person who sent the estimate is out, the customer shouldn’t have to start over. A CRM keeps the request, conversation and next step together.</p>

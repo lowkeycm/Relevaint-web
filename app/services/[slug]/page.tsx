@@ -14,5 +14,6 @@ export async function generateMetadata(props:Props){return seo(await route(props
 export default async function Service(props:Props){
  const path=await route(props)
  if(path==='services/creative')preinit('/video-production.css',{as:'style',precedence:'production'})
+ if(path==='services/follow-up')preinit('/sales-follow-up.css',{as:'style',precedence:'sales'})
  return <Page path={path}/>
 }

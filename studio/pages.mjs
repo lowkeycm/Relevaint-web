@@ -1,6 +1,7 @@
 // Compile the sales routes alongside the launch pages. Only trusted site content enters the HTML.
 import {priceGuide,sites} from './price-guide.mjs'
-import {websiteGuide,consultingGuide,automationGuide,followGuide,crmGuide,formatGuide,specialtyGuide} from './buyer-guides.mjs'
+import {websiteGuide,consultingGuide,automationGuide,crmGuide,formatGuide,specialtyGuide} from './buyer-guides.mjs'
+import {followUpPage} from './sales-follow-up.mjs'
 import {videoPage} from './video-production.mjs'
 import base from './content.json' with { type: 'json' }
 
@@ -126,15 +127,7 @@ const automation = page({
   body:automationGuide()+ending('Which task keeps <em>coming back?</em>','Share the tools you use and where the work repeats. Your quote depends on which systems need to connect and who approves each step.','/contact?service=operations&amp;offer=automation','Request an automation quote')
 })
 const salesSetup='/contact?service=sales&amp;offer=sales-setup'
-const followUp = page({
-  label:'Sales follow-up',service:'sales',title:'Sales follow-up for outstanding estimates',
-  description:'Keep estimates from going quiet with useful reminders, a clear owner for every quote and a handoff when a customer replies.',
-  headline:'The estimate went out. <em>Then what?</em>',image:'house3.webp',
-  opening:'A customer may be ready to buy and still have one unanswered question. A timely follow-up gives them an easy way to ask it.',
-  primary:'See a conversation',target:'#overview',secondary:link(salesSetup,'Request a quote'),
-  body:followGuide()+strip('Client work','What happens <em>after a driver asks for a price?</em>','At Total Detailing, the request stays with the vehicle details so the team can follow up on the right service.',[link('/work/total-detailing','See the Total Detailing project')],'client')+
-    ending('Which estimates are <em>still open?</em>','Bring a typical quote and how you follow up today. Pricing depends on your sales tools and the reminders you need.',salesSetup,'Discuss follow-up')
-})
+const followUp = followUpPage({before,after,ending,salesSetup})
 const crm = page({
   label:'Customer records (CRM)',service:'sales',title:'CRM setup and sales operations',
   description:'Keep requests, estimates and next steps together so any teammate can pick up the conversation.',
