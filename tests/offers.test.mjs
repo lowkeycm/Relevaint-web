@@ -186,3 +186,19 @@ test('Sales inquiries retain their topic and the follow-up example includes the 
   for(const ext of ['mp4','vtt'])assert.ok(html('follow-up').includes('/media/six-words.'+ext))
   assert.ok(html('creative').includes('id="six-words"'))
 })
+
+test('Sales follow-up covers decisions before a quote or purchase and keeps the film optional',()=>{
+  const page=pages['services/follow-up']
+  const content=page.html.split('<main id="main">')[1].split('</main>')[0]
+  const hero=content.split('class="sf-stage"')[0]
+  const closing=content.split('class="closing')[1]
+  assert.doesNotMatch([page.title,page.description,hero,closing].join(' '),/open quote|after an estimate|outstanding estimates|your quotes|recent estimate/i)
+  const labels=[...content.matchAll(/data-sf-choice="\d+"><span>\d+<\/span>([^<]+)/g)].map(match=>match[1])
+  assert.equal(labels.length,3)
+  assert.match(labels[0],/distracted/i)
+  assert.match(labels[1],/question/i)
+  assert.match(labels[2],/time/i)
+  for(const outcome of ['Class booked','Question answered','Follow-up scheduled']) assert.ok(content.includes(outcome))
+  assert.ok(content.includes('href="#calculator"'))
+  assert.ok(closing.includes('offer=sales-setup'))
+})
