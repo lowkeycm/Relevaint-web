@@ -133,14 +133,6 @@ export function websiteGuide(sites){
       ])}${inlineLink('/work/total-detailing','See the client project')}</div></div>`)+
     stage('ribbon webFit',websitePackages(sites),'options')
 }
-export function videoGuide({urls,sixWords,series}){
-  return stage('paper videoChoices',heading('Produced by RTV AI Studios','What should someone <em>do after watching?</em>')+
-    plates([
-      ['auto3.webp','Animated Promo/Explainer','Understand the difference','Show which panels each protection package covers before a driver compares prices.',urls.promo,'See animated videos'],
-      ['house2.webp','Cinematic commercial','Picture the result','Take a homeowner from a dark walkway to guests arriving under the lights.',urls.film,'Explore commercials'],
-      ['studio.webp','Monthly content','Keep your business in mind','Answer four customer questions and show your service in action in two commercials each month.',urls.monthly,'See a sample month']
-    ])+jump('/pricing#video','Compare video prices'),'overview')+sixWords+series
-}
 export function automationGuide(){
   return stage('paper handoff',heading('Example · Outdoor lighting','One address. <em>Three places it needs to go.</em>')+
     pathSteps([

@@ -6,6 +6,11 @@
   sent.add(event);
   fetch('/api/studio',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({op:'event',page:route||'home',event,source:sourceTag||'direct',ref})}).catch(()=>{});
  }
+ const player=$('.vp-dialog video');
+ if(player){
+   player.addEventListener('play',()=>track('film_play'));
+   player.addEventListener('ended',()=>track('film_complete'));
+ }
  const movie=$('.cinema video');
  if(movie){
   $('[data-watch]').onclick=()=>{if(!movie.paused){movie.pause();return}movie.scrollIntoView({block:'center'});movie.focus({preventScroll:true});movie.play().catch(()=>{})};

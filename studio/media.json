@@ -18,5 +18,25 @@
   "coach.mp4": {
     "size": 10954767,
     "sha": "e872813a185425ded3cab545307783c6502c9bc96fce0b6839c9cf89d60e2a08"
+  },
+  "vp-reel.mp4": {
+    "size": 1655517,
+    "sha": "c20bf3c255087d2aafbf977c76ae27923f5c2dbfcf095d5e8376d3a7daa69864"
+  },
+  "vp-sell.mp4": {
+    "size": 1576436,
+    "sha": "2dda98dfbad6306cfe8b0f98799124f74c04e821cb5ed41928d620a2257d5d39"
+  },
+  "vp-show.mp4": {
+    "size": 1136224,
+    "sha": "38c56257c448c99f59796df67c302053fd665aa3f1f117855892fb8df99fbe8b"
+  },
+  "vp-story.mp4": {
+    "size": 10977983,
+    "sha": "178cbc1d42392a204c892d68081ea9d8e847ce05ddae8d050d351e80045e98b2"
+  },
+  "vp-coating.mp4": {
+    "size": 831180,
+    "sha": "5d87ab5002cbe6097d474e10df79cafc04d5b2cce5d47a5935d5fddf04200b4c"
   }
 }

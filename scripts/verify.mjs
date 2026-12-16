@@ -18,12 +18,16 @@ for(const page of pages){
   const u=new URL(href.replaceAll('&amp;','&'),'https://www.relevaint.io/'+page)
   if(u.origin!=='https://www.relevaint.io')continue
   const path=u.pathname.slice(1)
+  if (path.startsWith('media/') && path.endsWith('.mp4')){
+   assert(existsSync('public/'+path),page+' missing film '+path)
+   continue
+  }
   assert(pages.includes(path),page+' to '+path)
   if(u.hash)assert(data[path].html.includes('id="'+u.hash.slice(1)+'"'),u.hash)
   links++
  }
 }
 for(const path of ['services/animated-promo-explainer','services/cinematic-commercials','services/monthly-content','services/consulting','services/websites','services/creative','services/crm','services/follow-up','services/connected-system','services/custom-software','experience/appointments','experience/projects','experience/ecommerce','contact','privacy'])assert(pages.includes(path),path)
-for(const file of ['main','story','contact','studio','scrollcraft','coupe'])execFileSync(process.execPath,['--check','public/'+file+'.js'])
+for(const file of ['main','story','contact','studio','scrollcraft','coupe','video-production'])execFileSync(process.execPath,['--check','public/'+file+'.js'])
 assert.equal((readFileSync('public/media/six-words.vtt','utf8').match(/-->/g)||[]).length,27)
 console.log('Verified',pages.length,'pages and',links,'internal links, all media, captions, scripts and legacy service paths')

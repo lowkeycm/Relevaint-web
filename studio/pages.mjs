@@ -1,6 +1,7 @@
 // Compile the sales routes alongside the launch pages. Only trusted site content enters the HTML.
 import {priceGuide,sites} from './price-guide.mjs'
-import {websiteGuide,videoGuide,consultingGuide,automationGuide,followGuide,crmGuide,formatGuide,specialtyGuide} from './buyer-guides.mjs'
+import {websiteGuide,consultingGuide,automationGuide,followGuide,crmGuide,formatGuide,specialtyGuide} from './buyer-guides.mjs'
+import {videoPage} from './video-production.mjs'
 import base from './content.json' with { type: 'json' }
 
 
@@ -72,15 +73,7 @@ const heroFilm = `<section class="cinema" id="one-car" data-sc-act="flow"><div c
 const series = strip('Brand characters and series','When would you <em>reuse a character?</em>',
   'When you run ads regularly, the same face and voice can help viewers recognize your business. A Brand Avatar gives you a recurring spokesperson. A Cinematic Universe gives you a cast, a setting and connected stories for an ongoing series.',
   [link('/pricing#series','Character and episode pricing')],'series')
-const creative = page({
-  label:'Video production',title:'Video production, commercials and monthly content',
-  description:'Choose animated explainers, cinematic commercials or monthly video based on what buyers need to see. Produced by RTV AI Studios.',
-  headline:'Let customers see <em>what they’re buying.</em>',image:'house2.webp',
-  opening:'“Will those lights be visible in daylight?” A close-up of the roofline followed by the house at night answers that in seconds.',
-  primary:'Choose a video',target:'#overview',secondary:cost('video','Video pricing'),
-  body:videoGuide({urls,sixWords,series})+
-    ending('What do your buyers <em>ask to see?</em>','Tell us what you sell and where you plan to use the video.','/contact?service=creative','Discuss a video')
-})
+const creative = videoPage({before,after,urls,ending})
 const promo = page({
   label:'Animated Promo/Explainer',title:'Animated promo and explainer videos',
   description:'Use photos, animation and narration to answer customer questions, compare services or promote an offer.',

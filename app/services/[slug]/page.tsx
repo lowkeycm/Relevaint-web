@@ -1,3 +1,4 @@
+import {preinit} from 'react-dom';
 import {notFound} from 'next/navigation';
 import {seo,Page,type Route} from '@/studio/render';
 import pages from '@/studio/pages.mjs';
@@ -10,4 +11,8 @@ async function route({params}:Props){
  return path as Route;
 }
 export async function generateMetadata(props:Props){return seo(await route(props))}
-export default async function Service(props:Props){return <Page path={await route(props)}/>}
+export default async function Service(props:Props){
+ const path=await route(props)
+ if(path==='services/creative')preinit('/video-production.css',{as:'style',precedence:'production'})
+ return <Page path={path}/>
+}
