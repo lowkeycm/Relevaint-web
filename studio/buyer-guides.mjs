@@ -8,6 +8,9 @@ const icons={
  clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',
  team:'M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M13 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M17 4q6 3 0 7m1 4q4 1 3 6',
  path:'M5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5Zm0 0v7q0 4 4 4h6m0 0-3-3m3 3-3 3M10 6h6q3 0 3 3v5m0 0 3-3m-3 3-3-3',
+ spark:'M10 3 12.5 10 20 12.5 12.5 15 10 22 7.5 15 1 12.5 7.5 10ZM19 2v6m-3-3h6',
+ phone:'M5 3h4l2 5-3 2a16 16 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z',
+ cross:'M6 6l12 12M6 18 18 6',
  check:'M4 12l5 5L20 6',arrow:'M4 12h16m-6-6 6 6-6 6'
 }
 const icon=key=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[key]}"/></svg>`
@@ -54,6 +57,64 @@ function websitePackages(sites) {
 }
 
 
+// Compare two concrete examples. The check means the page supports the action,
+// not that a search ranking, inquiry or sale is guaranteed.
+function websiteGoals(sites) {
+  const groups = [
+    ['presence', [
+      ['spark', 'Look professional', true],
+      ['proof', 'Show what the price covers', false],
+      ['phone', 'Let visitors call in one tap', false]
+    ]],
+    ['visibility', [
+      ['search', 'Get found by service and town', false],
+      ['team', 'Send leads to your CRM', false]
+    ]],
+    ['intake', [
+      ['job', 'Get detailed quote requests', false],
+      ['path', 'Route leads to the right person', false]
+    ]]
+  ]
+  const mark = yes => `<span class="goalMark" role="img" aria-label="${yes?'Yes':'No'}">${icon(yes?'check':'cross')}</span>`
+  const rows = groups.map(([id,goals])=>{
+    const site = sites.find(s=>s.id===id)
+    const label = site.name.replace(/ Website$/,'')
+    return `<tbody>${goals.map(([symbol,goal,basic],i)=>`<tr>
+      <th scope="row"><span>${icon(symbol)}${goal}</span></th>
+      <td>${mark(basic)}</td><td>${mark(true)}</td>
+      ${i===0?`<td class="firstPlan" rowspan="${goals.length}"><a href="/pricing#${site.id}" aria-label="See pricing for the ${site.name}">${label}${icon('arrow')}</a></td>`:''}
+    </tr>`).join('')}</tbody>`
+  }).join('')
+  return `<div class="goalShowcase">
+    <div class="goalHeadline"><h2 id="goalTitle">Which site <em>gets the call?</em></h2>
+      ${inlineLink('#options','Compare packages')}
+    </div>
+    <div class="paintSites" role="img" aria-label="Two sample websites for the same painter. The basic site lists services. The RelevAInt site shows the town, what the job includes and how to call or request a quote.">
+      <div class="paintDemo paintBasic">
+        <div class="paintBar"><i></i><b>Oak Hill Painting</b></div>
+        <div class="paintBody">
+          <img src="/media/house0.webp" loading="lazy" alt="">
+          <span>Our services</span><small>Interior &amp; exterior painting</small>
+        </div>
+      </div>
+      <div class="paintDemo paintFull">
+        <div class="paintBar"><i></i><b>Oak Hill Painting</b><span>${icon('phone')}Call</span></div>
+        <div class="paintBody">
+          <img src="/media/house1.webp" loading="lazy" alt="">
+          <small>Pottstown, PA</small><span>Exterior painting</span>
+          <small>Prep · Primer · Two coats</small>
+          <b>Request a quote ${icon('arrow')}</b>
+        </div>
+      </div>
+    </div>
+  </div>
+  <table class="goalMatrix" aria-labelledby="goalTitle">
+    <thead><tr><th scope="col">Your goal</th><th scope="col">Basic site</th><th scope="col">RelevAInt</th><th scope="col">Starting package</th></tr></thead>
+    ${rows}
+  </table>`
+}
+
+
 export function websiteGuide(sites){
   return stage('paper webRoute',
     heading('From a search to a sale','How does a search <em>turn into a call?</em>')+
@@ -62,14 +123,7 @@ export function websiteGuide(sites){
       ['proof','Get understood','Photos of scraping, repairs and primer show why your quote might be higher.'],
       ['send','Get chosen','They like your work. A button beside the photos lets them request an estimate from their phone.']
     ]),'pages')+
-    stage('ribbon webCompare',`<h2>What can a website do <em>for your business?</em></h2>`+
-      compare(['Your goal','A brochure site','With RelevAInt'],[
-        ['Look professional','Your logo, colors and photos.','A mobile-friendly design highlights your work and reviews.'],
-        ['Explain what you offer','A list of services.','Real examples show buyers what they get for their money.'],
-        ['Get found on Google','People search for your name.','Local pages help people find you by service and town.'],
-        ['Turn visits into leads','A link to your contact page.','Customers can call or request a quote from a service page.'],
-        ['Follow up faster','Inquiries land in your inbox.','New leads go straight to the right person or your lead tracker (CRM).']
-      ])+jump('#options','See what each package includes'),'lead-capture')+
+    stage('ribbon webCompare',websiteGoals(sites),'lead-capture')+
     stage('paper detailProof',`<div class="casePair"><div>${heading('Client website · Total Detailing','From “How much?” <em>to a specific job.</em>')}
         <a class="caseScreen" href="/work/total-detailing"><img src="/media/total-project.jpg" width="1353" height="929" loading="lazy" alt="Total Detailing website with Services and Get a Quote highlighted. See the client project."><span class="screenPin pinServices" aria-hidden="true">01</span><span class="screenPin pinQuote" aria-hidden="true">02</span></a>
       </div><div>${stepsList([

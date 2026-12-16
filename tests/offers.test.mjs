@@ -136,12 +136,33 @@ test('Each website recommendation leads to both purchase options for that plan',
   }
   assert.ok(guide.includes('href="/work/total-detailing"'))
   assert.ok(guide.includes('href="#options"'))
-  const goals=guide.split('id="lead-capture"')[1].split('</table>')[0]
+})
+
+test('Website examples make capability gaps and the first eligible packages explicit',()=>{
+  const goals=html('websites').split('id="lead-capture"')[1].split('</section>')[0]
+  assert.ok(goals.includes('href="#options"'))
   assert.ok(goals.includes('<th scope="col">Your goal</th>'))
-  for(const goal of ['Look professional','Explain what you offer','Get found on Google','Turn visits into leads','Follow up faster']){
-    assert.ok(goals.includes(`<th scope="row">${goal}</th>`))
+  const groups=[...goals.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].map(match=>match[1])
+  const expected=[
+    ['presence',['Look professional','Show what the price covers','Let visitors call in one tap']],
+    ['visibility',['Get found by service and town','Send leads to your CRM']],
+    ['intake',['Get detailed quote requests','Route leads to the right person']]
+  ]
+  assert.equal(groups.length,expected.length)
+  for(const [i,group] of groups.entries()){
+    const [id,labels]=expected[i]
+    assert.ok(group.includes(`rowspan="${labels.length}"`))
+    assert.ok(group.includes(`href="/pricing#${id}"`))
+    const rows=group.split('<tr>').slice(1)
+    assert.equal(rows.length,labels.length)
+    for(const [j,row] of rows.entries()){
+      assert.ok(row.includes(labels[j]))
+      const statuses=[...row.matchAll(/aria-label="(Yes|No)"/g)].map(m=>m[1])
+      assert.deepEqual(statuses,[i===0&&j===0?'Yes':'No','Yes'],labels[j])
+    }
   }
 })
+
 
 test('Website packages show the right features on both screen layouts',()=>{
   const guide=html('websites')
