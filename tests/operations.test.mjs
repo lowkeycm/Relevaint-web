@@ -1,7 +1,24 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import pages from '../studio/pages.mjs'
 import {timeSaved} from '../public/operations.mjs'
+
+test('The workflow film is an on-demand choice next to the original demo and calculator',()=>{
+  const page=pages['services/automation'].html
+  assert.match(page,/class="op-ticket" href="\/media\/workflow-automation\.mp4"[^>]*aria-controls="op-film"/)
+  assert.match(page,/id="op-film"[^>]*vp-dialog/)
+  const video=page.match(/<video\b[^>]*>/)[0]
+  assert.match(video,/playsinline controls preload="none" poster="\/media\/workflow-automation\.webp"/)
+  assert.doesNotMatch(video,/\b(?:autoplay|src|muted)\b/)
+  assert.match(page,/<track kind="captions" src="\/media\/workflow-automation\.vtt" srclang="en"/)
+  const captions=readFileSync('public/media/workflow-automation.vtt','utf8')
+  assert.match(captions,/^WEBVTT/)
+  assert.equal((captions.match(/-->/g)||[]).length,32)
+  assert.match(page,/href="#overview"/)
+  assert.match(page,/href="#time"/)
+  assert.doesNotMatch(pages['services/consulting'].html,/id="op-film"|workflow-automation\.mp4/)
+})
 
 test('Time estimates retain review work and handle zero volume and fractional minutes',()=>{
   assert.deepEqual(timeSaved(40,8,2),{now:320,later:80,saved:240})

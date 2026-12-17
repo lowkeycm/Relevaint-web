@@ -10,7 +10,7 @@
 .op-photo,.op-shop:after{position:absolute;right:0;top:0;width:81%;height:100%;object-position:63% 50%;z-index:-2}
 .op-photo{transform:translateY(calc(var(--pass)*32px)) scale(1.09)}
 .op-shop:after{content:"";width:100%;background:linear-gradient(0deg,#051013e6 1%,transparent 46%,transparent 73%,#030c10cf),linear-gradient(94deg,#050e10 21%,#051214f5 32%,#07181cba 48%,#06151725 68%,transparent);z-index:-1}
-.op-ticket{width:clamp(252px,23vw,389px);align-self:end;justify-self:center;position:relative;color:#192325;transform:rotate(-5deg) translateY(calc(25px - var(--pass)*38px));filter:drop-shadow(0 24px 28px #03121461)}
+.op-ticket{width:clamp(252px,23vw,389px);align-self:end;justify-self:center;position:relative;color:#192325;transform:rotate(-5deg) translateY(calc(10px - var(--pass)*32px));filter:drop-shadow(0 24px 28px #03121461)}
 .op-receipt,.op-docket{background:linear-gradient(123deg,#eee8d9,#fffcf0 55%,#f7f3e6);color:#112829}
 .op-receipt{padding:7% 8%;border-radius:5px;mask:radial-gradient(circle at 5px 0,transparent 2.6px,#000 3px) 0 0/10px 51% repeat-x,radial-gradient(circle at 5px 100%,transparent 2.6px,#000 3px) 0 100%/10px 51% repeat-x}
 .op-receipt-top,.op-receipt-foot,.op-docket>div,.op-meter,.op-time-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -20,8 +20,19 @@
 .op-cut{margin:7% -10% 6%;border-top:2px dashed #293b3640}
 .op-receipt-foot{font-size:.9rem}
 .op-receipt-foot i{width:32%;height:24px;background:repeating-linear-gradient(90deg,#122323 0 2px,transparent 2px 4px,#122323 4px 5px,transparent 5px 8px,#122323 8px 12px,transparent 12px 15px)}
-.op-seal{position:absolute;right:-23%;bottom:-24%;display:flex;align-items:center;gap:10px;padding:13px 21px;border:1px solid #befff753;color:#a9fff2;background:linear-gradient(123deg,#124346f7,#081a21ed);border-radius:50px;box-shadow:inset 0 1px #d2ffff38,0 12px 28px #02151670;font-weight:500;transform:rotate(6deg) translateY(calc(var(--pass)*-7px));backdrop-filter:blur(13px)}
-.op-seal svg{background:#90f3e6;color:#06292a;width:24px;height:24px;border-radius:50%;padding:3px}
+.op-seal{position:absolute;right:-23%;bottom:-47px;display:flex;align-items:center;gap:10px;white-space:nowrap;line-height:1.2;padding:9px 19px 9px 10px;border:1px solid #befff753;color:#fff;background:linear-gradient(123deg,#124346f7,#081a21ed);border-radius:50px;box-shadow:inset 0 1px #d2ffff38,0 12px 28px #02151670;font-weight:500;transform:rotate(6deg) translateY(calc(var(--pass)*-7px));backdrop-filter:blur(13px)}
+.op-seal svg{background:#90f3e6;color:#06292a;width:34px;height:34px;border-radius:50%;padding:4px}
+.op-seal span{color:#a9fff2;font-size:.86em;font-variant-numeric:tabular-nums;border-left:1px solid #a9fff255;padding-left:10px}
+.op-ticket:is(:hover,:focus-visible) .op-seal{background:#0a4143;border-color:var(--aqua)}
+.op-ticket:is(:hover,:focus-visible) svg{background:white}
+body:has(.op-film[open]){overflow:hidden}
+.op-film{width:min(1120px,95vw,calc((96dvh - 58px)*16/9));max-width:95vw;max-height:96dvh;padding:0;border:1px solid #badfdb47;border-radius:17px;color:white;background:#061317}
+.op-film::backdrop{background:#020b0eed}
+.op-film>div{display:flex;justify-content:space-between;align-items:center;padding:0 16px;height:54px;gap:8px;font-size:clamp(.88rem,3.5vw,1rem)}
+.op-film button{display:flex;align-items:center;gap:8px;min-height:44px;color:#99f7eb}
+.op-film button span{font-size:1.6rem}
+.op-film video{aspect-ratio:16/9;object-fit:contain;background:black}
+.op-page .op-film :focus-visible{outline:2px solid var(--aqua);outline-offset:-2px}
 .op-page .op-fold{padding:var(--gap) 0 calc(var(--gap) + var(--fold));margin-top:calc(-1 * var(--fold));border-radius:var(--lip) var(--lip) 0 0;box-shadow:0 -22px 52px #04151d24}
 .op-milk{background:radial-gradient(ellipse at 77% 36%,#c0e3de,transparent 53%),#eff4f1}
 .op-milk .k{color:#066561}
@@ -91,7 +102,7 @@
  .op-photo{width:100%;height:clamp(460px,102vw,580px);top:auto;bottom:0;object-position:63% 24%}
  .op-shop:after{background:linear-gradient(0deg,#031215cc,transparent 37%,#050f11 clamp(440px,95vw,550px))}
  .op-ticket{margin:clamp(158px,39vw,250px) 0 0 6%;width:clamp(217px,54vw,280px);justify-self:start}
- .op-seal{font-size:.85rem;padding:10px 14px;right:-18%;bottom:-29%}
+ .op-seal{font-size:.9rem;padding:7px 14px 7px 8px;right:-18%;bottom:-32%}
  .op-receipt strong{margin:8px 0;font-size:1.65rem}
  .op-receipt-top,.op-receipt-foot{font-size:.8rem}
  .op-milk h2,.op-night h2{font-size:clamp(2.25rem,9.6vw,3.35rem)}

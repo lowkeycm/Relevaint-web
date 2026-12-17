@@ -10,15 +10,25 @@ const paths={
 }
 const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`
 const quote='/contact?service=operations&amp;offer=automation'
-const ticket=`<div class="op-ticket" aria-hidden="true">
-  <div class="op-receipt">
+const film='/media/workflow-automation.mp4'
+const ticket=`<a class="op-ticket" href="${film}" aria-label="Watch video: How workflow automation works, 1 minute 9 seconds" aria-haspopup="dialog" aria-controls="op-film">
+  <div class="op-receipt" aria-hidden="true">
     <div class="op-receipt-top"><span>Flower delivery</span> #1048</div>
     <strong>Spring bouquet</strong>
     <div class="op-cut"></div>
     <div class="op-receipt-foot"><span>Friday · 2–4 pm</span><i></i></div>
   </div>
-  <span class="op-seal">${icon('check')}Delivery scheduled</span>
-</div>`
+  <span class="op-seal">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.7a1 1 0 0 1 1.52-.85l10 6.3a1 1 0 0 1 0 1.7l-10 6.3A1 1 0 0 1 8 18.3z"/></svg>
+    Watch video <span>1:09</span>
+  </span>
+</a>`
+const filmDialog=`<dialog id="op-film" class="op-film vp-dialog" aria-labelledby="op-film-title">
+  <div><span id="op-film-title">Workflow automation</span><button type="button" aria-label="Close video">Close <span aria-hidden="true">×</span></button></div>
+  <video playsinline controls preload="none" poster="/media/workflow-automation.webp" aria-label="How workflow automation works">
+    <track kind="captions" src="/media/workflow-automation.vtt" srclang="en" label="English">
+  </video>
+</dialog>`
 const autoHero=`<section class="op-hero op-shop" ${flow}>
   <img class="op-photo" src="/media/follow-through.webp" alt="" fetchpriority="high" width="1536" height="1024">
   <div class="wrap"><div class="op-start">
@@ -106,7 +116,7 @@ export function automationPage({before,after,ending}){
  return {cls:'servicePage op-page',service:'operations',title:'Workflow Automation & Integrations | RelevAInt',
   description:'Connect your business tools, cut repeat data entry and keep important decisions with your team. Try a sample workflow and estimate how much time you could save.',
   pic:'/media/follow-through.webp',
-  html:`${before}<main id="main">${autoHero}${workflow}${capacity}${proof}${close}</main>${after}${script}`}
+  html:`${before}<main id="main">${autoHero}${workflow}${capacity}${proof}${close}</main>${filmDialog}${after}${script}`}
 }
 
 const proof=`<section class="op-fold op-milk paper op-proof" ${flow}>

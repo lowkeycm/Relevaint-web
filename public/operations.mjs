@@ -60,7 +60,23 @@ function calculator(root){
  root.querySelector('[data-reset]').addEventListener('click',()=>{inputs.forEach(i=>{i.value=i.defaultValue});calculate()})
  calculate()
 }
+function setupFilm(dialog){
+ if(!dialog?.showModal)return
+ const link=document.querySelector('.op-ticket')
+ const player=dialog.querySelector('video')
+ link.addEventListener('click',event=>{
+  if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+  event.preventDefault()
+  if(!player.src)player.src=link.href
+  dialog.showModal()
+  player.play().catch(()=>{if(dialog.open)player.focus()})
+ })
+ dialog.querySelector('button').addEventListener('click',()=>dialog.close())
+ dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()})
+ dialog.addEventListener('close',()=>player.pause())
+}
 if(typeof document!=='undefined'){
+ setupFilm(document.getElementById('op-film'))
  const check=document.querySelector('[data-op-check]')
  if(check)check.addEventListener('click',()=>{
   const expanded=check.getAttribute('aria-expanded')==='true'
