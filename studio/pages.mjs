@@ -49,9 +49,9 @@ function page({title,description,service='creative',label,headline,opening,image
 
 
 const pricing={
-  cls:'pricePage',service:'',pic:'/media/sector0.webp',title:'Website, video and consulting pricing | RelevAInt',
-  description:'Compare one-time and managed websites, video packages, consulting and team training. Find out which services require a custom quote.',
-  html:`${before}<main id="main">${priceGuide({inquiry,link,book})}</main>${after}`
+  cls:'pricePage',service:'',pic:'/media/sector0.webp',title:'Website, video, consulting and automation pricing | RelevAInt',
+  description:'Compare one-time and managed websites, video packages, consulting, training and automation. Find out which services require a custom quote.',
+  html:`${before}<main id="main">${priceGuide({inquiry,link,book})}</main>${after}<script defer src="/pricing.js"></script>`
 }
 const cost=(section,label)=>`<a class="line" id="pricing" href="/pricing#${section}">${label}</a>`
 
@@ -73,9 +73,6 @@ const heroFilm = `<section class="cinema" id="one-car" data-sc-act="flow"><div c
   </div><div class="reel wideReel"><video controls playsinline preload="none" poster="/media/coach.webp" aria-label="The One Car, a Heritage Coach campaign concept" src="/media/coach.mp4"></video></div>
 </div></section>`
 
-const series = strip('Brand characters and series','When would you <em>reuse a character?</em>',
-  'When you run ads regularly, the same face and voice can help viewers recognize your business. A Brand Avatar gives you a recurring spokesperson. A Cinematic Universe gives you a cast, a setting and connected stories for an ongoing series.',
-  [link('/pricing#series','Character and episode pricing')],'series')
 const creative = videoPage({before,after,urls,ending})
 const promo = page({
   label:'Animated Promo/Explainer',title:'Animated promo and explainer videos',
@@ -89,12 +86,12 @@ const promo = page({
 })
 const commercials = page({
   label:'Cinematic commercials',title:'Cinematic commercials and character-driven video ads',
-  description:'See how a skit, spokesperson or product story can show customers what your business does. Explore original characters and ongoing series.',
+  description:'See how a skit, spokesperson or product story can show customers what your business does.',
   headline:'How would a customer <em>use what you sell?</em>',image:'house3.webp',
   opening:'An outdoor lighting company can show guests arriving at a house with a dark walkway, then show the same path with lighting. Customers see what would change at their own home.',
   primary:'Watch Six Words',target:'#six-words',secondary:cost('commercials','Commercial pricing'),
   body:formatGuide('commercial')+
-    sixWords+series+
+    sixWords+
     ending('Where will the <em>ad run?</em>','Tell us what you sell, who you want to reach and what you’d like viewers to do.',inquiry('commercial','creative','Cinematic Commercial'),'Plan my commercial')
 })
 const monthly = page({
@@ -163,17 +160,17 @@ function proof(to,img,label) {
 }
 
 const attract=goalSection(0,'Give buyers a reason <em>to choose you.</em>',
-  situation('web','Websites','Help local buyers find your services, see what your price covers and request an estimate from their phone.',link(urls.site,'Compare websites'))+
-  situation('creative','Video production','Let people see a result before they buy. One short video can answer a question you hear on every sales call.',link(urls.creative,'Choose a video format')),
+  situation('web','Websites','Help local buyers find your services, see what your price covers and request an estimate from their phone.',link(urls.site+'#options','Compare websites'))+
+  situation('creative','Video production','Let people see a result before they buy. One short video can answer a question you hear on every sales call.',link(urls.creative+'#formats','Choose a video format')),
   proof('/work/total-detailing','total-project.jpg','See the Total Detailing project'),'Discuss attracting customers')
 const close=goalSection(1,'Turn more inquiries <em>into sales.</em>',
   situation('sales','Sales Process &amp; Lead Management','When a customer calls back, can anyone pick up the conversation? Give your team one place to see what the customer needs, who’s responsible and when to follow up.',
-    link(urls.sales,'Follow a customer')+`<div id="crm">${link(urls.sales+'#calculator','Try the sales calculator')}</div>`),
-  proof('/services/creative#six-words','house2.webp','Watch Six Words, a film about follow-up'),'Discuss my sales process')
+    link(urls.sales+'#customer-journey','Follow a customer')+`<div id="crm">${link(urls.sales+'#calculator','Try the sales calculator')}</div>`),
+  proof('/services/cinematic-commercials#six-words','house2.webp','Watch Six Words, a film about follow-up'),'Discuss my sales process')
 const simplify=goalSection(2,'Spend less time <em>doing work twice.</em>',
-  situation('operations','Workflow automation','Enter the details once. Let your tools update records and schedules, and flag the decisions your team needs to make.',link('/services/automation','Try a workflow'))+
-  situation('advice','Consulting and training','Decide whether to change software, fix a slow process or help your team use AI on everyday work.',link(urls.consult,'Find the right help')),
-  proof('/work/relevaint-os','sector1.webp','See how a project stays organized'),'Discuss your workflow')
+  situation('operations','Workflow automation','Enter the details once. Let your tools update records and schedules, and flag the decisions your team needs to make.',link('/services/automation#overview','Try a workflow'))+
+  situation('advice','Consulting and training','Decide whether to change software, fix a slow process or help your team use AI on everyday work.',link(urls.consult+'#overview','Find the right help')),
+  proof('/work/relevaint-os#walkthrough','sector1.webp','See how a project stays organized'),'Discuss your workflow')
 const index={...base.services,pic:'/media/sector0.webp',
   title:'Services for small businesses | RelevAInt',
   description:'Attract more customers, close more sales or simplify operations. Explore websites, video, lead management and automation for your business.',
@@ -184,7 +181,7 @@ const index={...base.services,pic:'/media/sector0.webp',
 const solutions = {...base.solutions,html:base.solutions.html
   .replace('<a href="/contact?service=creative" class="btn" >Discuss this</a>',link(urls.site,'See how websites help','btn'))
   .replace('<a href="/contact?service=sales" class="btn" >Discuss this</a>',link(urls.sales,'Explore sales process &amp; lead management','btn'))
-  .replace('<a href="/contact?service=operations" class="btn" >Discuss this</a>',link('/services/automation','How automation works','btn'))}
+  .replace('<a href="/contact?service=operations" class="btn" >Discuss this</a>',link('/services/automation#overview','How automation works','btn'))}
 const contact = {...base.contact,html:base.contact.html
   .replace('aria-label="Clear example"','aria-label="Clear selection"')
   .replace('<script defer src="/contact.js">',`<script type="application/json" id="offers">${JSON.stringify(choices).replace(/</g,'\\u003c')}</script><script defer src="/contact.js">`)}
@@ -223,7 +220,16 @@ function menuFor(route) {
 for(const [route,item] of Object.entries(pages)){
 
   const pricingLink = `<a href="/pricing"${route==='pricing'?' class="active" aria-current="page"':''}>Pricing</a>`
+  // Link actions to the part of the destination that fulfills their promise.
   const html=item.html
+    .replace('<section class="paper proof"', '<section id="walkthrough" class="paper proof"')
+    .replace('<div><h3>An ongoing partnership', '<div id="partnership"><h3>An ongoing partnership')
+    .replace('href="/how-we-work" class="line" >Compare ways', 'href="/how-we-work#scope" class="line" >Compare ways')
+    .replace('href="/contact?service=partner" class="line" >Explore ongoing support', 'href="/how-we-work#partnership" class="line" >Explore ongoing support')
+    .replace('href="/work/relevaint-os" class="line" >Explore our internal','href="/work/relevaint-os#walkthrough" class="line" >Explore our internal')
+    .replace('<details ><summary>03 &nbsp; Approval','<details id="approval"><summary>03 &nbsp; Approval')
+    .replaceAll('href="/experience/projects?film=six-words"', 'href="/experience/projects?film=six-words#try"')
+    .replace('href="/experience/projects" class="line" >Try a project estimate','href="/experience/projects#try" class="line" >Try a project estimate')
     .replace(/<a href="\/services"[^>]*>Services<\/a>/,()=>menuFor(route)+pricingLink)
     .replace(/(<nav aria-label="Footer">)([\s\S]*?)<a href="\/services"[^>]*>Services<\/a>/,(_,nav,first)=>nav+first+'<a href="/services">Services</a>'+pricingLink)
   pages[route]={...item,html}

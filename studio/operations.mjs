@@ -115,7 +115,7 @@ const proof=`<section class="op-fold op-milk paper op-proof" ${flow}>
       <span class="k">Inside RelevAInt OS</span>
       <h2>Who approves <em>the final version?</em></h2>
       <p>A project can start with an email, voice note or link. In our own business, RelevAInt OS turns that request into a proposed job and keeps the drafts together. A person reviews the work and decides what’s ready.</p>
-      <a class="line" href="/work/relevaint-os">See the approval process</a>
+      <a class="line" href="/work/relevaint-os#approval">See the approval process</a>
     </div>
     <div class="op-work">
       <img src="/media/sector1.webp" alt="Two colleagues reviewing a project together" loading="lazy">

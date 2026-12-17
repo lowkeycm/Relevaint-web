@@ -8,7 +8,7 @@ const body = page.split('<main id="main">')[1].split('</main>')[0]
 test('The video guide offers direct examples, plus a separate pricing and contact route',()=>{
  const films = new Set([...body.matchAll(/data-vp-film="([\w-]+)"/g)].map(m=>m[1]))
  for(const id of ['story','animated','cinema','follow','cast']) assert.ok(films.has(id),id)
- for(const to of ['pricing#video','pricing#monthly','pricing#series','services/animated-promo-explainer',
+ for(const to of ['pricing#video','pricing#monthly','pricing#commercials','services/animated-promo-explainer',
    'services/cinematic-commercials','services/monthly-content','contact?service=creative']){
    assert.ok(body.includes('href="/'+to+'"'),to)
  }

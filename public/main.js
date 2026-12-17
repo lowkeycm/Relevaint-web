@@ -92,6 +92,7 @@ function contextLink(el){
  if(ref)url.searchParams.set('ref',ref);
  if(sourceTag)url.searchParams.set('source',sourceTag);
  if(url.pathname==='/contact'){
+   if(!url.hash)url.hash='inquiry';
    if(!url.searchParams.get('project')&&project)url.searchParams.set('project',project);
    if(!url.searchParams.get('service')&&service)url.searchParams.set('service',service);
    if(story)url.searchParams.set('experience',story);
@@ -105,6 +106,23 @@ if(inv&&$('#invited')){
  tryIt.href=inv[0]==='total'?'/experience/appointments':'/experience/ecommerce';tryIt.textContent=inv[0]==='total'?'Try the booking example':'Try the store example';row.append(tryIt,a);area.append(name,p,row)
 }
 all('a[href^="/"]').forEach(contextLink);
+// Keep cross-page destinations aligned after fonts and interactive content settle.
+function alignSection(){
+ if(!location.hash||route==='pricing')return;
+ const target=document.getElementById(location.hash.slice(1));
+ if(!target||!target.closest('main'))return;
+ if(target.matches('details'))target.open=true;
+ const view=target.matches('.cinema')?target.querySelector('.reel'):target;
+ view?.scrollIntoView({block:target.matches('.cinema')?'center':'start',behavior:'instant'});
+}
+window.addEventListener('hashchange',alignSection);
+if(location.hash && performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+ const initialHash=location.hash;
+ const initialY=scrollY;
+ document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+   if(location.hash===initialHash && (scrollY===initialY||initialY===0))alignSection();
+ }));
+}
 if((location.hash==='#contact'||(!route&&params.has('service')&&!ref))&&route!=='contact')location.replace('/contact'+location.search);
 let detail='',omitExample=false,contextTitle=()=>[projects[project],omitExample?'':examples[story],detail].filter(Boolean).join(' · ');
 const dialog=$('#schedule');

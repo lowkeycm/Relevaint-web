@@ -34,7 +34,6 @@ test('Copy and selected amounts agree for singles, sets, cast discounts and mont
   for (const [id,n,one,pack,castOne,castPack] of [
     ['promo-30',6,'$250','$1,000'],['promo-60',6,'$450','$1,750'],
     ['film-30',6,'$650','$2,250','$585','$2,025'],['film-60',6,'$1,000','$3,500','$900','$3,150'],
-    ['episode-90',4,'$1,800','$4,000','$1,620','$3,600']
   ]){
     for(const [key,amount] of [['1',one],[String(n),pack],['1-cast',castOne],[n+'-cast',castPack]]){
       if(amount)assert.ok(offers[id+'-'+key].title.endsWith(' · '+amount))
@@ -107,8 +106,8 @@ test('The main site connects a business problem to a service, a scope and the ri
   const overview=body(pages.services.html),solutions=body(pages.solutions.html)
   for(const [goal,slug] of [['attract','websites'],['close','sales-process-lead-management'],['simplify','automation']]){
     assert.ok(body(pages[''].html).includes('href="/solutions#'+goal+'"'))
-    assert.ok(solutions.split(`id="${goal}"`)[1].split('</section>')[0].includes('href="/services/'+slug+'"'))
-    assert.ok(overview.includes('href="/services/'+slug+'"'))
+    assert.ok(solutions.split(`id="${goal}"`)[1].split('</section>')[0].includes('href="/services/'+slug+(goal==='simplify'?'#overview':'')+'"'))
+    assert.ok(overview.includes('href="/services/'+slug+'#'+({websites:'options',automation:'overview','sales-process-lead-management':'customer-journey'})[slug]+'"'))
   }
   const web=body(html('websites'))
   const prices=body(pages.pricing.html).split('id="websites"')[1].split('</section>')[0]

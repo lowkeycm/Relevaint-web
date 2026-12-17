@@ -154,11 +154,11 @@ export function formatGuide(format) {
 export function specialtyGuide(system){
   if(system) return stage('paper',heading('One order across three steps','Keep the promise <em>from the ad.</em>')+
     pathSteps([['proof','The offer matches','The ad opens the exact product or package the shopper saw.'],['job','The choices stay','The options they picked carry over to the order.'],['note','The right email goes out','A completed purchase stops checkout reminders and starts confirmation.']])+
-    jump('/work/your-song','See the Your Song purchase flow'),'overview')
+    jump('/work/your-song#walkthrough','See the Your Song purchase flow'),'overview')
   return stage('paper',heading('Example · Quoting a job','Can your team trust <em>the number?</em>')+
     compare(['Before rollout','What to check','Why it matters'],[
       ['Pricing rules','Minimums, labor, materials and travel','The estimate reflects how you charge.'],
       ['Real jobs','Compare estimates against past quotes.','You can spot a mismatch before a customer does.'],
       ['Exceptions','Flag unusual work for a person to review.','Your team decides what can go out.']
-    ])+jump('/work/relevaint-os','See a working example of custom software'),'overview')
+    ])+jump('/work/relevaint-os#walkthrough','See a working example of custom software'),'overview')
 }

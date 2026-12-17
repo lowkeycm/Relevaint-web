@@ -144,10 +144,8 @@ function cast(){
    <div class="vp-options"><h2>Give your brand <em>a familiar face.</em></h2>
     <dl>
      <div><dt>RTV characters</dt><dd>Feature Truth, YOLO or another RTV regular in your commercial and save 10%.</dd></div>
-     <div><dt>Brand Avatar</dt><dd>Give your business a recurring spokesperson with a distinct look and voice.</dd></div>
-     <div><dt>Cinematic Universe</dt><dd>Bring customers back for the next episode with your own cast, setting and storyline.</dd></div>
     </dl>
-    ${action('/pricing#series','Character and episode pricing')}
+    ${action('/pricing#commercials','See commercial pricing')}
    </div>
   </div>
  </section>`

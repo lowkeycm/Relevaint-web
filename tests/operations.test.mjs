@@ -19,7 +19,7 @@ test('Each automated order exception can be resolved and replayed',()=>{
     assert.ok(markup.includes('data-op-fix="'+key+'"'))
     assert.ok(markup.includes('data-op-state="'+key+'-done"'))
   }
-  assert.ok(markup.includes('href="/work/relevaint-os"'))
+  assert.ok(markup.includes('href="/work/relevaint-os#approval"'))
   assert.ok(markup.includes('service=operations&amp;offer=automation'))
 })
 test('Advice and training connect four needs to the corresponding inquiry and existing rates',()=>{
