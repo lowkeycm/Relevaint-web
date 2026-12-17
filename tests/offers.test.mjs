@@ -222,3 +222,30 @@ test('Each customer journey pairs all four buying stages with an owner and a tas
   }
   for(const outcome of ['Class booked','Question answered','Follow-up scheduled','Call Nina on April 1','Order placed','Tour requested']) assert.ok(content.includes(outcome))
 })
+
+test('Only business video packages appear on RelevAInt and every configuration has a matching offer',()=>{
+  for(const [route,page] of Object.entries(pages)){
+    assert.doesNotMatch(page.html,/cinematic universe|brand universe|episode-90|pricing#series/i,route)
+  }
+  const prices=pages.pricing.html
+  for(const name of ['websites','video','consulting','automations']){
+    assert.ok(prices.includes('href="#'+name+'"'))
+    assert.ok(prices.includes('class="pr-panel" id="'+name+'"'))
+  }
+  for(const [name,count] of [['animated',4],['commercials',8],['monthly',2]]){
+    const card=prices.split('id="'+name+'"')[1].split('</article>')[0]
+    const keys=[...card.matchAll(/data-rate="([^"]+)"/g)].map(m=>m[1])
+    assert.equal(new Set(keys).size,count)
+    assert.equal((card.match(/offer=/g)||[]).length,count)
+  }
+})
+test('Specific actions link to the relevant sections',()=>{
+  for(const [page,destinations] of [
+    ['', ['/how-we-work#scope','/experience/projects?film=six-words#try']],
+    ['services',['/services/creative#formats','/services/consulting#overview','/services/cinematic-commercials#six-words']],
+    ['solutions',['/how-we-work#partnership','/experience/projects#try']],
+    ['services/automation',['/work/relevaint-os#approval']]
+  ]){
+    for(const dest of destinations)assert.ok(pages[page].html.includes('href="'+dest+'"'),dest)
+  }
+})

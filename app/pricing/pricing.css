@@ -87,3 +87,14 @@
   .pr-panel {padding:22px 0}
   .pr-card {padding:24px 18px}
 }
+.pricePage .pr-shell #websites {margin-top:0;box-shadow:none;border-radius:0}
+.pr-tab[aria-current]:hover {color:#031819}
+.pr-shell #visibility .pr-action:hover {background:#a4fff6}
+@media(min-width:1001px){
+  #video .pr-card>h3 {min-height:2.28em}
+  #video .pr-card>p {min-height:4.5em}
+}
+@media(scripting:enabled){
+  .pr-shell:not([data-ready]) .pr-panel:not(#websites),
+  .pr-shell:not([data-ready]) [data-rate]:not(:first-child) {display:none}
+}

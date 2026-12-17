@@ -37,5 +37,6 @@
  }
  window.addEventListener('hashchange',show)
  tabs.forEach(tab=>tab.addEventListener('click',()=>{if(tab.hash===location.hash)show()}))
+ root.dataset.ready=""
  show()
 })()
