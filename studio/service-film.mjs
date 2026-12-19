@@ -3,7 +3,10 @@ export function serviceFilm({id, file, title, label, seconds}) {
   const media = '/media/' + file
   const minutes = Math.floor(seconds / 60)
   const duration = minutes + ':' + String(seconds % 60).padStart(2, '0')
-  const spoken = minutes + (minutes === 1 ? ' minute ' : ' minutes ') + seconds % 60 + ' seconds'
+  const spoken = [
+    minutes && minutes + (minutes === 1 ? ' minute' : ' minutes'),
+    seconds % 60 && seconds % 60 + (seconds % 60 === 1 ? ' second' : ' seconds')
+  ].filter(Boolean).join(' ')
   return {
     trigger(className, artwork) {
       return `<a class="${className}" href="${media}.mp4" aria-label="Watch video: ${label}, ${spoken}" aria-haspopup="dialog" aria-controls="${id}" data-service-film>

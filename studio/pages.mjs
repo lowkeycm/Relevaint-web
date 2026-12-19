@@ -33,8 +33,10 @@ const strip = (label, title, body, links, id='example') => `<section class="ribb
   <div><span class="k teal">${label}</span><h2>${title}</h2></div>
   <div><p>${body}</p>${actions(...links)}</div></div></section>`
 const signature = '<img class="signature" src="/media/mark.webp" alt="" loading="lazy">'
-const ending = (title,copy,href,label,scene=false) => `<section class="closing${scene?' glassScene':''}" data-sc-act="flow"><div class="wrap"><div>
-  ${scene?`<span class="glassMark" aria-hidden="true">${signature}</span>`:signature}
+// Compiled pages and the original launch templates share one closing scene.
+const glassOpening = `<section class="closing glassScene" data-sc-act="flow"><div class="wrap"><div>
+  <span class="glassMark" aria-hidden="true">${signature}</span>`
+const ending = (title,copy,href,label) => `${glassOpening}
   <h2>${title}</h2><p>${copy}</p>${actions(link(href,label,'btn'),book)}
 </div></div></section>`
 function page({title,description,service='creative',label,headline,opening,image,alt='',film,primary,target,secondary,body}) {
@@ -70,7 +72,7 @@ const websites = page({
   opening:'A website nobody visits is a billboard in the desert. Getting found is the first step. Once people arrive, they need a reason to choose you and an easy way to reach you.',
   primary:'Compare packages',target:'#options',secondary:cost('websites','See website pricing'),
   body:websiteGuide(sites)+
-    ending('Already have <em>a website?</em>','Let’s talk about your goals and how to improve your site.','/contact?service=web','Send a message',true)
+    ending('Already have <em>a website?</em>','Let’s talk about your goals and how to improve your site.','/contact?service=web','Send a message')
 })
 
 const heroFilm = `<section class="cinema" id="one-car" data-sc-act="flow"><div class="wrap premiere promoSample">
@@ -194,8 +196,17 @@ const contact = {...base.contact,html:base.contact.html
   .replace('<script defer src="/contact.js">',`<script type="application/json" id="offers">${JSON.stringify(choices).replace(/</g,'\\u003c')}</script><script defer src="/contact.js">`)}
 
 
+const founderFilm = serviceFilm({
+  id:'founder-film', file:'half-my-job', title:'Half My Job',
+  label:'Meet Clay Mallory, founder of RelevAInt', seconds:47
+})
+const about = {...base.about,html:base.about.html
+  .replace(/<div class="portrait">(<img [^>]+><div>.*?<\/div>)<\/div>/,
+    (_,portrait)=>founderFilm.trigger('portrait founder-film',portrait))
+  .replace('</main>', '</main>'+founderFilm.dialog)}
+
 const pages = {
-  ...base, solutions, services:index, pricing, contact,
+  ...base, about, solutions, services:index, pricing, contact,
   'services/websites':websites,
   'services/creative':creative,
   'services/animated-promo-explainer':promo,
@@ -229,6 +240,7 @@ for(const [route,item] of Object.entries(pages)){
   const pricingLink = `<a href="/pricing"${route==='pricing'?' class="active" aria-current="page"':''}>Pricing</a>`
   // Link actions to the part of the destination that fulfills their promise.
   const html=item.html
+    .replace('<section class="closing" data-sc-act="flow"><div class="wrap"><div>'+signature,glassOpening)
     .replace('<section class="paper proof"', '<section id="walkthrough" class="paper proof"')
     .replace('<div><h3>An ongoing partnership', '<div id="partnership"><h3>An ongoing partnership')
     .replace('href="/how-we-work" class="line" >Compare ways', 'href="/how-we-work#scope" class="line" >Compare ways')

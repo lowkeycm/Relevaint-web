@@ -163,7 +163,7 @@ function steps(){
 }
 
 export function videoPage({before,after,urls,ending}){
- const contact=ending('What would you like <em>to sell more of?</em>','Let’s talk about your goals and the video that could help.','/contact?service=creative','Discuss a video',true)
+ const contact=ending('What would you like <em>to sell more of?</em>','Let’s talk about your goals and the video that could help.','/contact?service=creative','Discuss a video')
  return {
   cls:'servicePage vp-page',service:'creative',title:'Video production, commercials and monthly content | RelevAInt',
   description:'Compare two edits of the same ad, watch animated promos and cinematic commercials, and see what a month of videos could look like for your business.',

@@ -72,7 +72,6 @@ nav{gap:clamp(17px,2vw,42px);font-weight:500;letter-spacing:-.012em;font-size:cl
 .caption{font-size:.9rem;margin-top:18px;color:#acbdbe}
 .closing{background:#020405;padding:var(--gap) 0}
 .closing .wrap>div{width:52%}.closing h2{max-width:10em}.closing p{max-width:28em;margin-top:22px}
-.signature{position:absolute;z-index:-1;right:-2%;height:145%;width:48%;top:-23%;object-fit:contain;transform:translateY(calc((.5 - var(--sc-p,.5))*20%))}
 footer{border-top:1px solid var(--edge)}footer .bar{min-height:156px}
 .foot{padding:27px 0;border-top:1px solid var(--edge);font-size:.94rem;color:#bccbca;flex-wrap:wrap}
 .foot span{margin-right:auto}
@@ -111,7 +110,7 @@ dialog h2{font-size:2.7rem}dialog p{color:#31494c;margin-top:15px;font-size:1.04
  .paths{grid-template-columns:1fr;gap:34px}.path h3{margin-top:18px}.pressure{padding-top:52px}
  .choose.full{padding-top:105px}.choose .head h1,.choose .head h2{font-size:clamp(2.75rem,11.4vw,4.2rem)}.doors{display:grid;grid-template-columns:1fr;gap:16px}
  .door{padding:22px;min-height:310px;aspect-ratio:1.15;width:100%}.door p{font-size:1rem;max-width:22em}.door:before{background:linear-gradient(transparent 25%,#02080ae6 90%)}
- .signature{position:relative;width:85%;margin:0 auto 10px;right:auto;max-height:280px}.closing{padding-top:20px}.closing h2{font-size:2.95rem}
+ .closing{padding-top:20px}.closing h2{font-size:2.95rem}
  footer .bar{display:grid;grid-template-columns:auto auto;align-items:center;row-gap:20px}footer nav{grid-area:2/1/3/3;gap:0 30px}footer .bar .line{justify-self:end}
  .foot{display:grid;grid-template-columns:auto auto;font-size:.85rem;gap:16px;justify-content:space-between}.foot button{text-align:left}
  dialog{padding:32px 22px}
@@ -177,7 +176,7 @@ summary::-webkit-details-marker{display:none}summary svg{width:26px;transition:t
 details[open] summary,summary:hover{color:#007574}.paper details .line{margin-top:0}
 .contactPage{background:radial-gradient(ellipse at 66% 50%,#134144,transparent 55%),#040809}
 .contact{grid-template-columns:48fr 46fr;gap:6%;padding-bottom:var(--gap)}
-.contact h1{max-width:11em}.contactMark{width:60%;mask-image:radial-gradient(ellipse,black 50%,transparent 74%);margin:24px 0 0 -5%}
+.contact h1{max-width:11em}.contactMark{width:60%;mix-blend-mode:screen;mask-image:radial-gradient(ellipse,black 50%,transparent 74%);margin:24px 0 0 -5%}
 .sheet{background:linear-gradient(135deg,#1a3338,#0d1b1e);padding:clamp(24px,3.5vw,65px);border-radius:26px;border:1px solid #dcffff45;box-shadow:0 15px 70px #0006,inset 0 0 1px #fff9;min-width:0}
 .sheet h2{font-size:clamp(2rem,2.6vw,3rem)}.sheet label{display:grid;gap:8px;font-size:.99rem;margin-top:20px;min-width:0}
 .sheet input,.sheet select,.sheet textarea{min-width:0;width:100%;border-radius:10px;border:1px solid #ffffff40;background-color:#0a1619;padding:13px;color:#fff;font-size:1rem}

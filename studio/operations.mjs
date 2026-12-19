@@ -104,7 +104,7 @@ const capacity=`<section class="op-fold op-night" id="time" ${flow}>
 </section>`
 const script='<script type="module" src="/operations.mjs"></script>'
 export function automationPage({before,after,ending}){
- const close=ending('Which task would you <em>hand off?</em>','Tell us where the work repeats. We’ll check which tools can connect and agree on the steps that need your approval before quoting the work.',quote,'Discuss my workflow',true)
+ const close=ending('Which task would you <em>hand off?</em>','Tell us where the work repeats. We’ll check which tools can connect and agree on the steps that need your approval before quoting the work.',quote,'Discuss my workflow')
  return {cls:'servicePage op-page',service:'operations',title:'Workflow Automation & Integrations | RelevAInt',
   description:'Connect your business tools, cut repeat data entry and keep important decisions with your team. Try a sample workflow and estimate how much time you could save.',
   pic:'/media/follow-through.webp',
@@ -206,7 +206,7 @@ const practice=`<section class="op-fold op-night" id="workshop" ${flow}>
 </section>`
 export function consultingPage({before,after,ending,inquiry,offerLink}){
  const intro=inquiry('consultation','other','Introductory consultation · Free 30-minute call')
- const close=ending('Let’s talk through <em>one decision.</em>','Bring a question about sales, operations or AI to a free 30-minute call with Clay.',intro,'Ask Clay a question',true)
+ const close=ending('Let’s talk through <em>one decision.</em>','Bring a question about sales, operations or AI to a free 30-minute call with Clay.',intro,'Ask Clay a question')
  const bridge=`<div class="op-bridge" id="automation"><div class="wrap"><span>Already know which task keeps repeating?</span><a class="line" href="/services/automation">Explore workflow automation</a></div></div>`
  return {cls:'servicePage op-page',service:'operations',title:'Business Consulting & Team AI Training | RelevAInt',
   description:'Decide whether to switch software, improve a process or train your team to use AI. Try a sample workshop exercise and compare the help available.',

@@ -20,9 +20,9 @@ test('The website explainer keeps package and pricing links in the hero',()=>{
   assert.equal((cues.match(/-->/g)||[]).length,35)
 })
 
-test('Only the website and automation pages have service film triggers',()=>{
+test('Founder and service pages share the on-demand player',()=>{
   const active=Object.keys(pages).filter(key=>pages[key].html.includes('data-service-film'))
-  assert.deepEqual(active.sort(),['services/automation','services/websites'])
+  assert.deepEqual(active.sort(),['about','services/automation','services/websites'])
   for(const key of active){
     const {html}=pages[key]
     const id=html.match(/aria-controls="([^"]+)" data-service-film/)[1]
@@ -30,4 +30,39 @@ test('Only the website and automation pages have service film triggers',()=>{
     assert.ok(html.includes('src="/studio.js"'))
     assert.equal((html.match(/data-service-film/g)||[]).length,1)
   }
+})
+
+test('About pairs the biography with the captioned 47-second founder film',()=>{
+  const {html}=pages.about
+  const intro=html.match(/<section class="bio [\s\S]*?<\/section>/)[0]
+  assert.match(intro,/class="portrait founder-film" href="\/media\/half-my-job.mp4"/)
+  assert.match(intro,/Watch video: Meet Clay Mallory, founder of RelevAInt, 47 seconds/)
+  assert.match(intro,/Watch video <span>0:47<\/span>/)
+  assert.match(intro,/16 years in sales and operations/)
+  assert.match(intro,/href="\/contact".*Talk to Clay/)
+  assert.match(intro,/data-book/)
+  const video=html.match(/<video\b[^>]*>/)[0]
+  assert.match(video,/playsinline controls preload="none" poster="\/media\/half-my-job.webp"/)
+  assert.doesNotMatch(video,/\b(?:src|autoplay|muted)\b/)
+  assert.match(html,/kind="captions" src="\/media\/half-my-job.vtt" srclang="en"/)
+  const captions=readFileSync('public/media/half-my-job.vtt','utf8')
+  assert.match(captions,/^WEBVTT/)
+  assert.match(captions,/I’ve only done half my job\./)
+  assert.equal((captions.match(/-->/g)||[]).length,20)
+})
+
+test('Every closing on both launch and service pages uses the blended glass mark',()=>{
+  const withClosing=[]
+  for (const [route,{html}] of Object.entries(pages)) {
+    const closing=html.match(/<section class="closing\b[\s\S]*?<\/section>/g) || []
+    if(closing.length) withClosing.push(route)
+    assert.equal((html.match(/class="signature"/g)||[]).length,closing.length,route)
+    for (const block of closing) {
+      assert.match(block,/class="closing glassScene" data-sc-act="flow"/,route)
+      assert.match(block,/<span class="glassMark" aria-hidden="true"><img class="signature" src="\/media\/mark.webp"/,route)
+      assert.match(block,/<h2>/,route)
+      assert.match(block,/class="actions"/,route)
+    }
+  }
+  assert.ok(withClosing.includes('') && withClosing.includes('about') && withClosing.includes('services/websites'))
 })

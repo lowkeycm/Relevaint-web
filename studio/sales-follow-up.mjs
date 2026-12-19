@@ -227,7 +227,7 @@ const setup=`<section class="sf-setup paper" id="client" data-sc-act="flow">
 
 
 export function salesProcessPage({before,after,ending,salesSetup}){
-  const closing=ending('Turn more interest <em>into sales.</em>','Let’s look at where your leads stall and what would help your team close more sales. Pricing is by quote.',salesSetup,'Discuss my sales process',true)
+  const closing=ending('Turn more interest <em>into sales.</em>','Let’s look at where your leads stall and what would help your team close more sales. Pricing is by quote.',salesSetup,'Discuss my sales process')
   return {
     cls:'servicePage sf-page',service:'sales',title:'Sales Process & Lead Management | RelevAInt',
     description:'Follow a customer from inquiry to decision. Explore sales process reviews, CRM setup, team training and fractional sales operations for your business.',

@@ -481,7 +481,7 @@ details .rates { margin-top:26px }
  .front .heroCopy p {max-width:30em}
 }
 
-/* Website and workflow explainers share the same controls and on-demand player. */
+/* Founder and service films share the same controls and on-demand player. */
 .film-play{position:absolute;display:flex;align-items:center;gap:10px;white-space:nowrap;line-height:1.2;padding:9px 19px 9px 10px;border:1px solid #befff753;color:#fff;background:linear-gradient(123deg,#124346f7,#081a21ed);border-radius:50px;box-shadow:inset 0 1px #d2ffff38,0 12px 28px #02151670;font-weight:500;backdrop-filter:blur(13px)}
 .film-play svg{background:#90f3e6;color:#06292a;width:34px;height:34px;border-radius:50%;padding:4px}
 .film-play span{color:#a9fff2;font-size:.86em;font-variant-numeric:tabular-nums;border-left:1px solid #a9fff255;padding-left:10px}
@@ -494,8 +494,33 @@ body:has(.service-film[open]){overflow:hidden}
 .service-film button{display:flex;align-items:center;gap:8px;min-height:44px;color:#99f7eb}
 .service-film button span{font-size:1.6rem}
 .service-film video{aspect-ratio:16/9;object-fit:contain;background:black}
-.servicePage .service-film :focus-visible{outline:2px solid var(--aqua);outline-offset:-2px}
+.service-film :focus-visible{outline:2px solid var(--aqua);outline-offset:-2px}
 .website-film .film-play{bottom:10%;left:50%;translate:-50% 0}
 @media(max-width:760px){
  .film-play{font-size:.9rem;padding:7px 14px 7px 8px}
+}
+
+/* Use the founder portrait as the player cover. The name and play control
+   stay together, clear of the face, as the portrait moves with ScrollCraft. */
+.bio .founder-film {
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end;
+  gap:16px; padding:clamp(18px,2.2vw,34px); overflow:hidden; color:white;
+}
+.founder-film img {position:absolute; inset:0; z-index:-2}
+.founder-film:before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(transparent 43%,#0413186b 62%,#031015eb 100%);
+}
+.bio .founder-film>div {
+  position:static; transform:none; padding:0; border:none; background:none;
+  box-shadow:none; backdrop-filter:none; gap:2px;
+}
+.founder-film strong {font:500 clamp(1.9rem,3.2vw,3.1rem)/1.05 var(--heading);letter-spacing:-.025em}
+.founder-film .film-play {position:static; color:white; font-size:1rem}
+.founder-film .film-play span {color:#a9fff2; font-size:.88em}
+@media (max-width:740px) {
+  .bio.fore .founder-film {width:100%; max-width:400px; aspect-ratio:4/5; gap:10px}
+  .founder-film img {object-position:center 19%}
+  .founder-film:before {background:linear-gradient(24deg,#021115f7 4%,#021115ac 33%,transparent 61%)}
+  .founder-film .film-play {font-size:.89rem}
 }
