@@ -11,6 +11,22 @@
    player.addEventListener('play',()=>track('film_play'));
    player.addEventListener('ended',()=>track('film_complete'));
  }
+ // Keep the native video link for modified clicks and browsers without dialog support.
+ const trigger=$('[data-service-film]');
+ const film=trigger && document.getElementById(trigger.getAttribute('aria-controls'));
+ if(film?.showModal){
+   const video=film.querySelector('video');
+   trigger.addEventListener('click',event=>{
+     if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+     event.preventDefault();
+     if(!video.src)video.src=trigger.href;
+     film.showModal();
+     video.play().catch(()=>{if(film.open)video.focus()});
+   });
+   film.querySelector('button').addEventListener('click',()=>film.close());
+   film.addEventListener('click',event=>{if(event.target===film)film.close()});
+   film.addEventListener('close',()=>video.pause());
+ }
  const movie=$('.cinema video');
  if(movie){
   $('[data-watch]').onclick=()=>{if(!movie.paused){movie.pause();return}movie.scrollIntoView({block:'center'});movie.focus({preventScroll:true});movie.play().catch(()=>{})};

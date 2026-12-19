@@ -3,6 +3,7 @@ import {priceGuide,sites} from './price-guide.mjs'
 import {websiteGuide,formatGuide,specialtyGuide} from './buyer-guides.mjs'
 import {automationPage,consultingPage} from './operations.mjs'
 import {salesProcessPage} from './sales-follow-up.mjs'
+import {serviceFilm} from './service-film.mjs'
 import {videoPage} from './video-production.mjs'
 import base from './content.json' with { type: 'json' }
 
@@ -36,15 +37,17 @@ const ending = (title,copy,href,label,scene=false) => `<section class="closing${
   ${scene?`<span class="glassMark" aria-hidden="true">${signature}</span>`:signature}
   <h2>${title}</h2><p>${copy}</p>${actions(link(href,label,'btn'),book)}
 </div></div></section>`
-function page({title,description,service='creative',label,headline,opening,image,alt='',primary,target,secondary,body}) {
+function page({title,description,service='creative',label,headline,opening,image,alt='',film,primary,target,secondary,body}) {
   const pic = '/media/'+image
+  const artwork = `<img class="rise" src="${pic}" alt="${alt}" fetchpriority="high">`
+  const lead = film ? film.trigger('leadPic website-film',artwork) : `<div class="leadPic">${artwork}</div>`
   const hero = `<section class="editorial" data-sc-act="flow"><div class="wrap">
     <div><span class="k teal">${label}</span><h1>${headline}</h1><p>${opening}</p>
     ${actions(link(target,primary,'btn'),secondary || book)}</div>
-    <div class="leadPic"><img class="rise" src="${pic}" alt="${alt}" fetchpriority="high"></div>
+    ${lead}
   </div></section>`
   return {cls:'servicePage',service,title:title+' | RelevAInt',description,pic,
-    html:`${before}<main id="main">${hero}${body}</main>${after}`}
+    html:`${before}<main id="main">${hero}${body}</main>${film?.dialog || ''}${after}`}
 }
 
 
@@ -56,6 +59,10 @@ const pricing={
 const cost=(section,label)=>`<a class="line" id="pricing" href="/pricing#${section}">${label}</a>`
 
 const websites = page({
+  film:serviceFilm({
+    id:'website-film', file:'websites', title:'Website design and development',
+    label:'How a website turns searches into calls', seconds:80
+  }),
   service:'web',label:'Website design and development',title:'Website design for small businesses',
   description:'See how a website can help local customers find you, compare your work and request an estimate. Compare three website packages for your business.',
   headline:'Your site looks great. <em>Where are the calls?</em>',image:'painting-billboard.webp',

@@ -1,3 +1,4 @@
+import {serviceFilm} from './service-film.mjs'
 // Primary offers in the Simplify operations section. Keep prices in the shared guide.
 const flow='data-sc-act="flow"'
 const paths={
@@ -10,15 +11,16 @@ const paths={
 }
 const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`
 const quote='/contact?service=operations&amp;offer=automation'
-const ticket=`<div class="op-ticket" aria-hidden="true">
-  <div class="op-receipt">
+const film=serviceFilm({
+  id:'op-film', file:'workflow-automation', title:'Workflow automation',
+  label:'How workflow automation works', seconds:69
+})
+const ticket=film.trigger('op-ticket',`<div class="op-receipt" aria-hidden="true">
     <div class="op-receipt-top"><span>Flower delivery</span> #1048</div>
     <strong>Spring bouquet</strong>
     <div class="op-cut"></div>
     <div class="op-receipt-foot"><span>Friday · 2–4 pm</span><i></i></div>
-  </div>
-  <span class="op-seal">${icon('check')}Delivery scheduled</span>
-</div>`
+  </div>`)
 const autoHero=`<section class="op-hero op-shop" ${flow}>
   <img class="op-photo" src="/media/follow-through.webp" alt="" fetchpriority="high" width="1536" height="1024">
   <div class="wrap"><div class="op-start">
@@ -106,7 +108,7 @@ export function automationPage({before,after,ending}){
  return {cls:'servicePage op-page',service:'operations',title:'Workflow Automation & Integrations | RelevAInt',
   description:'Connect your business tools, cut repeat data entry and keep important decisions with your team. Try a sample workflow and estimate how much time you could save.',
   pic:'/media/follow-through.webp',
-  html:`${before}<main id="main">${autoHero}${workflow}${capacity}${proof}${close}</main>${after}${script}`}
+  html:`${before}<main id="main">${autoHero}${workflow}${capacity}${proof}${close}</main>${film.dialog}${after}${script}`}
 }
 
 const proof=`<section class="op-fold op-milk paper op-proof" ${flow}>
