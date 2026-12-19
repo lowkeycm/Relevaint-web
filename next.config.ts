@@ -2,6 +2,10 @@ import type { NextConfig } from 'next'
 const live=process.env.VERCEL_ENV==='production' && process.env.RELEVAINT_REVIEW!=='1'
 const config:NextConfig={
   poweredByHeader:false,
+  // Old campaign pages can still request the original ScrollCraft URL.
+  async rewrites() {
+    return [{source:'/vendor/scrollcraft/scrollcraft.js',destination:'/scrollcraft.js'}]
+  },
   async redirects(){return [
     {source:'/services/follow-up',destination:'/services/sales-process-lead-management',permanent:true},
     {source:'/services/crm',destination:'/services/sales-process-lead-management',permanent:true},
