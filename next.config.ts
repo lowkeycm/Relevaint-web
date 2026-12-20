@@ -14,7 +14,9 @@ const config:NextConfig={
     {source:'/apple-touch-icon.png',destination:'/media/logo.png',permanent:false}
   ]},
   async headers(){
-    return [{source:'/:path*',headers:[
+    return [{source:'/media/:asset*',headers:[
+      {key:'Cache-Control',value:'public, max-age=3600, must-revalidate'}
+    ]},{source:'/:path*',headers:[
       {key:'Referrer-Policy',value:'no-referrer'},
       {key:'X-Content-Type-Options',value:'nosniff'},
       {key:'Permissions-Policy',value:'camera=(), microphone=(), geolocation=()'},
