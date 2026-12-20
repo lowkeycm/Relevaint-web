@@ -22,7 +22,7 @@ test('The website explainer keeps package and pricing links in the hero',()=>{
 
 test('Founder and service pages share the on-demand player',()=>{
   const active=Object.keys(pages).filter(key=>pages[key].html.includes('data-service-film'))
-  assert.deepEqual(active.sort(),['about','services/automation','services/websites'])
+  assert.deepEqual(active.sort(),['','about','services/automation','services/websites'])
   for(const key of active){
     const {html}=pages[key]
     const id=html.match(/aria-controls="([^"]+)" data-service-film/)[1]
@@ -65,4 +65,16 @@ test('Every closing on both launch and service pages uses the blended glass mark
     }
   }
   assert.ok(withClosing.includes('') && withClosing.includes('about') && withClosing.includes('services/websites'))
+})
+
+test('Homepage offers the captioned overview, booking and the original short film',()=>{
+  const {html}=pages['']
+  assert.ok(html.includes('class="movieLink" href="/media/overview.mp4"'))
+  assert.ok(html.includes('Watch the overview · 4:00'))
+  const player=html.split('<dialog id="overview-film"')[1].split('</dialog>')[0]
+  assert.ok(player.includes('preload="none" poster="/media/overview.webp"'))
+  assert.ok(player.includes('kind="captions" src="/media/overview.vtt"'))
+  assert.ok(player.includes('data-book>Book a free 30-minute call'))
+  assert.ok(html.includes('/media/six-words.mp4'))
+  assert.ok(html.includes('href="/experience"'))
 })

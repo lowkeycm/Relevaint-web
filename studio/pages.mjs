@@ -205,8 +205,21 @@ const about = {...base.about,html:base.about.html
     (_,portrait)=>founderFilm.trigger('portrait founder-film',portrait))
   .replace('</main>', '</main>'+founderFilm.dialog)}
 
+const overview = serviceFilm({
+  id:'overview-film', file:'overview', seconds:240,
+  title:'How RelevAInt helps', label:'How RelevAInt helps your business'
+})
+const home = {
+  ...base[''],
+  html:base[''].html
+    .replace('<a href="/experience" class="movieLink">', '<a class="movieLink" href="/media/overview.mp4" aria-label="Watch video: How RelevAInt helps your business, 4 minutes" aria-haspopup="dialog" aria-controls="overview-film" data-service-film>')
+    .replace('<small>Interactive experiences</small>Step inside a business', '<small>Watch the overview · 4:00</small>How RelevAInt helps')
+    .replace('</main>', '</main>' + overview.dialog.replace('</dialog>',
+      '<div class="overview-action"><button type="button" data-book>Book a free 30-minute call <span aria-hidden="true">→</span></button></div></dialog>'))
+}
+
 const pages = {
-  ...base, about, solutions, services:index, pricing, contact,
+  ...base, '':home, about, solutions, services:index, pricing, contact,
   'services/websites':websites,
   'services/creative':creative,
   'services/animated-promo-explainer':promo,

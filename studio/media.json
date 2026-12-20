@@ -54,5 +54,9 @@
   "half-my-job.mp4": {
     "size": 27867167,
     "sha": "40a175bdcae65a3054ce40e853fe631549c9a21655c086c33629a665d0d29f7b"
+  },
+  "overview.mp4": {
+    "size": 35385232,
+    "sha": "f9941322b3fe13274679ddffe891e177e0b6f4a1e3874524ef666f2e7263f6e2"
   }
 }
