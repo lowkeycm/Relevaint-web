@@ -24,7 +24,7 @@
  let pair=false, frozen=false, visible=false
  // The silent reel is optional. Never force it on a data-saving or motion-reduced browser.
  function updateLoop(){
-   const allowed=!still() && !navigator.connection?.saveData
+   const allowed=!still() && !navigator.connection?.saveData && !["slow-2g","2g","3g"].includes(navigator.connection?.effectiveType)
    motion.hidden=!allowed
    if(!allowed || frozen || !visible || dialog.open || document.hidden) {
      preview.pause()
@@ -108,7 +108,15 @@
  }
  const compareView=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting && (pair || resumeBoth || clips.some(c=>!c.paused)))stop(true)})
  compareView.observe(find('.vp-edits'))
+ // Prepare one requested film only. Do not start the entire gallery.
+ function prepareFilm(a){
+   if(dialog.open || movie.src || navigator.connection?.saveData ||
+     ['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType))return
+   movie.preload='metadata'
+   movie.src=a.href
+ }
  for(const a of root.querySelectorAll('[data-vp-film]')){
+   for(const type of ['pointerenter','focus','pointerdown'])a.addEventListener(type,()=>prepareFilm(a))
    a.addEventListener('click',e=>{
      if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !dialog.showModal)return
      e.preventDefault()
@@ -120,7 +128,7 @@
      dialog.classList.toggle('vp-portrait',a.dataset.vpOrientation==='portrait')
      movie.setAttribute('aria-label',a.dataset.vpTitle)
      movie.poster=a.dataset.vpPoster
-     movie.src=a.href
+     if(movie.src!==a.href || movie.error)movie.src=a.href
      if(a.dataset.vpCc){
        const track=document.createElement('track')
        Object.assign(track,{kind:'captions',src:a.dataset.vpCc,srclang:'en',label:'English'})

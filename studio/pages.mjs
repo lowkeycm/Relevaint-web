@@ -1,3 +1,4 @@
+import {tuneImages} from './media-policy.mjs'
 // Compile the sales routes alongside the launch pages. Only trusted site content enters the HTML.
 import {priceGuide,sites} from './price-guide.mjs'
 import {websiteGuide,formatGuide,specialtyGuide} from './buyer-guides.mjs'
@@ -267,7 +268,7 @@ for(const [route,item] of Object.entries(pages)){
     .replace('href="/experience/projects" class="line" >Try a project estimate','href="/experience/projects#try" class="line" >Try a project estimate')
     .replace(/<a href="\/services"[^>]*>Services<\/a>/,()=>menuFor(route)+pricingLink)
     .replace(/(<nav aria-label="Footer">)([\s\S]*?)<a href="\/services"[^>]*>Services<\/a>/,(_,nav,first)=>nav+first+'<a href="/services">Services</a>'+pricingLink)
-  pages[route]={...item,html}
+  pages[route]={...item,html:tuneImages(html)}
 }
 
 export default pages

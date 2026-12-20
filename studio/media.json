@@ -58,5 +58,17 @@
   "overview.mp4": {
     "size": 35385232,
     "sha": "f9941322b3fe13274679ddffe891e177e0b6f4a1e3874524ef666f2e7263f6e2"
+  },
+  "half-my-job-720.mp4": {
+    "size": 9408522,
+    "sha": "84b32a367a5ea7dcf9eaa200c9a213f5f84e0a733049a87fdd429da5aba9c6ed"
+  },
+  "websites-720.mp4": {
+    "size": 14068455,
+    "sha": "c9793ca3c9172b471e8bd3fd1c5c980d9ce89719d4f3be8e0ae8ea96ddcabb9a"
+  },
+  "workflow-automation-720.mp4": {
+    "size": 11929826,
+    "sha": "40977c4b1c85e3e6756a0b9992404487caf0bc9862b6fbe6fb11ca2a69c7c941"
   }
 }
