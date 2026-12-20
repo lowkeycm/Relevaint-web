@@ -524,3 +524,9 @@ body:has(.service-film[open]){overflow:hidden}
   .founder-film:before {background:linear-gradient(24deg,#021115f7 4%,#021115ac 33%,transparent 61%)}
   .founder-film .film-play {font-size:.89rem}
 }
+
+.movieLink[data-service-film] .play svg{background:transparent}
+#overview-film{width:min(1120px,95vw,calc((96dvh - 112px)*16/9))}
+#overview-film video{display:block;width:100%;height:auto}
+#overview-film .overview-action{justify-content:center;border-top:1px solid #badfdb30}
+#overview-film .overview-action button:hover{text-decoration:underline}

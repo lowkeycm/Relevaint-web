@@ -23,6 +23,7 @@
      film.showModal();
      video.play().catch(()=>{if(film.open)video.focus()});
    });
+   film.querySelector('[data-book]')?.addEventListener('click',()=>film.close(),true);
    film.querySelector('button').addEventListener('click',()=>film.close());
    film.addEventListener('click',event=>{if(event.target===film)film.close()});
    film.addEventListener('close',()=>video.pause());
