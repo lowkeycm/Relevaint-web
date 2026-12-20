@@ -70,7 +70,10 @@ test('Every closing on both launch and service pages uses the blended glass mark
 test('Homepage offers the captioned overview, booking and the original short film',()=>{
   const {html}=pages['']
   assert.ok(html.includes('class="movieLink" href="/media/overview.mp4"'))
-  assert.ok(html.includes('Watch the overview · 4:00'))
+  const hero=html.split('</section>')[0]
+  assert.match(hero,/<div class="actions"><a class="movieLink"/)
+  assert.ok(hero.includes('Watch how RelevAInt helps</span><small>4:00</small>'))
+  assert.match(hero,/overview-links.*Explore services.*See our work/)
   const player=html.split('<dialog id="overview-film"')[1].split('</dialog>')[0]
   assert.ok(player.includes('preload="none" poster="/media/overview.webp"'))
   assert.ok(player.includes('kind="captions" src="/media/overview.vtt"'))

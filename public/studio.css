@@ -530,3 +530,42 @@ body:has(.service-film[open]){overflow:hidden}
 #overview-film video{display:block;width:100%;height:auto}
 #overview-film .overview-action{justify-content:center;border-top:1px solid #badfdb30}
 #overview-film .overview-action button:hover{text-decoration:underline}
+
+/* Keep the video invitation in the reading order, above the photo on phones. */
+.home .heroCopy .actions{flex-flow:row wrap;gap:18px 30px}
+.home .overview-links{display:flex;align-items:center;gap:24px}
+.home .movieLink{
+  position:static;display:inline-flex;justify-content:center;gap:12px;
+  padding:10px 22px 10px 11px;min-height:62px;line-height:1.2;
+  font-size:clamp(1rem,1.21vw,1.2rem);font-weight:650;white-space:nowrap
+}
+.home .movieLink,
+#studio [data-service-film] .film-play,#studio .sf-play,#studio .vp-ring,
+#studio .btn:is([data-vp-film],[data-watch]){
+  color:#032426;background:linear-gradient(160deg,#b7fff2,#56ece0 65%,#42d4cf);
+  border:1px solid #affff4;box-shadow:0 0 0 3px #041c20b8,0 6px 26px #08dfcd42;
+  text-shadow:none
+}
+.home .movieLink .play,#studio [data-service-film] .film-play svg{
+  color:#96fff1;background:#06292c;border:0;flex:none
+}
+.home .movieLink .play{width:42px;height:42px}
+.home .movieLink .play svg{width:22px;height:22px}
+.home .movieLink small,#studio [data-service-film] .film-play span{
+  color:#064143;border-left:1px solid #08636469;padding-left:12px;
+  margin:0;font-size:.88em;font-weight:600;font-variant-numeric:tabular-nums
+}
+#studio :is(.movieLink,.btn[data-watch],.btn[data-vp-film]):is(:hover,:focus-visible),
+#studio :is([data-service-film],[data-vp-film],[data-sf-play]):is(:hover,:focus-visible) :is(.film-play,.vp-ring,.sf-play){
+  background:#c7fff7;color:#032426
+}
+#studio :is([data-service-film],[data-vp-film],[data-sf-play],[data-watch]):focus-visible{outline:3px solid white;outline-offset:5px}
+@media(max-width:740px){
+  .home .heroCopy .actions{display:grid;justify-items:start;gap:10px}
+  .home .movieLink{width:min(100%,390px);font-size:clamp(.86rem,4vw,1.05rem);gap:9px;padding:8px 14px 8px 9px;min-height:56px}
+  .home .movieLink .play{width:36px;height:36px}
+  .home .movieLink small{padding-left:9px}
+  .home .overview-links{width:min(100%,390px);justify-content:center}
+}
+#studio .line[data-sf-play]{border:1px solid #7df3e6;color:#a6fff4;border-radius:40px;padding:11px 15px;min-height:46px;background:#052527}
+#studio .line[data-sf-play]:is(:hover,:focus-visible){color:#032426;background:#a6fff4}

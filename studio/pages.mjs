@@ -212,8 +212,11 @@ const overview = serviceFilm({
 const home = {
   ...base[''],
   html:base[''].html
-    .replace('<a href="/experience" class="movieLink">', '<a class="movieLink" href="/media/overview.mp4" aria-label="Watch video: How RelevAInt helps your business, 4 minutes" aria-haspopup="dialog" aria-controls="overview-film" data-service-film>')
-    .replace('<small>Interactive experiences</small>Step inside a business', '<small>Watch the overview · 4:00</small>How RelevAInt helps')
+    .replace(/(<div class="actions">)([^<]*<a href="\/services".*?<\/a><a href="\/work".*?<\/a>)<\/div><\/div>\s*<a href="\/experience" class="movieLink">(<span class="play">.*?<\/span>).*?<\/a>/,
+      (_, actions, links, play) => actions +
+        `<a class="movieLink" href="/media/overview.mp4" aria-label="Watch how RelevAInt helps, 4 minutes" aria-haspopup="dialog" aria-controls="overview-film" data-service-film>
+          ${play}<span>Watch how RelevAInt helps</span><small>4:00</small>
+        </a><div class="overview-links">${links.replace('class="btn"', 'class="line"')}</div></div></div>`)
     .replace('</main>', '</main>' + overview.dialog.replace('</dialog>',
       '<div class="overview-action"><button type="button" data-book>Book a free 30-minute call <span aria-hidden="true">→</span></button></div></dialog>'))
 }
